@@ -1,0 +1,78 @@
+from decimal import Decimal
+from typing import Any
+
+import httpx
+import pytest
+from pydantic import SecretStr
+
+from concord.adapters.base import to_cents, to_dollars, to_uuid
+from concord.adapters.gateway import DEFAULT_LIMITS, _retry_after
+from concord.adapters.wordpress import sign_request
+from concord.models import System
+
+
+@pytest.mark.parametrize(
+    ("amount", "cents"),
+    [
+        ("450000", 45_000_000),
+        ("450000.50", 45_000_050),
+        (450000.1, 45_000_010),  # a float that binary can't represent exactly
+        (0.29, 29),
+        ("", None),
+        (None, None),
+        ("12.345", "12.345"),  # can't be whole cents: passed on for validation to refuse
+        ("lots", "lots"),
+        ("NaN", "NaN"),
+        ("Infinity", "Infinity"),
+    ],
+)
+def test_dollars_become_whole_cents(amount: Any, cents: Any) -> None:
+    assert to_cents(amount) == cents
+
+
+def test_every_price_survives_the_trip_through_a_float() -> None:
+    for cents in (1, 29, 45_000_010, 99_999_999_999):
+        dollars = to_dollars(cents)
+        assert dollars is not None
+        assert to_cents(float(dollars)) == cents
+    assert to_dollars(45_000_050) == Decimal("450000.5")
+
+
+@pytest.mark.parametrize("value", [None, "", "not-a-uuid", 7])
+def test_anything_but_a_uuid_is_no_deal_id(value: Any) -> None:
+    assert to_uuid(value) is None
+
+
+@pytest.mark.parametrize(
+    ("header", "seconds"), [("120", 120), ("0", 0), ("", 0), ("-5", 0), ("Wed, 21 Oct 2026", 0)]
+)
+def test_retry_after(header: str, seconds: float) -> None:
+    assert _retry_after(httpx.Response(429, headers={"Retry-After": header})) == seconds
+
+
+def test_default_limits_fit_the_documented_ones() -> None:
+    crm, lists = DEFAULT_LIMITS[System.CRM], DEFAULT_LIMITS[System.LISTS]
+
+    assert crm.burst + crm.rate * 10 <= 100  # requests in any 10 seconds
+    assert lists.burst + lists.rate * 60 <= 1_250  # resource units in any minute
+
+
+def test_a_signature_covers_everything_that_matters() -> None:
+    request: dict[str, Any] = {
+        "secret": SecretStr("one-secret-of-16+"),
+        "timestamp": "1800000000",
+        "method": "PUT",
+        "path": "/properties/1",
+        "body": b"{}",
+    }
+    changes: list[dict[str, Any]] = [
+        {"secret": SecretStr("another-secret-16+")},
+        {"timestamp": "1800000001"},
+        {"method": "POST"},
+        {"path": "/properties/2"},
+        {"body": b"{ }"},
+    ]
+
+    signatures = {sign_request(**(request | change)) for change in [{}, *changes]}
+
+    assert len(signatures) == 6
