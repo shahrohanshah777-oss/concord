@@ -1,0 +1,83 @@
+name: concord
+
+services:
+  postgres:
+    image: postgres:16.16-bookworm
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?run make secrets}
+      POSTGRES_USER: ${POSTGRES_USER:?run make secrets}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run make secrets}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    healthcheck:
+      # Over TCP on purpose: the temporary server used during first-time init
+      # listens on the Unix socket only, and must not count as ready.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  mysql:
+    image: mysql:8.4.13
+    # It only serves one small WordPress site, so trade speed for memory.
+    command: ["--performance-schema=OFF", "--innodb-buffer-pool-size=64M", "--skip-log-bin"]
+    environment:
+      MYSQL_DATABASE: wordpress
+      MYSQL_USER: wordpress
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?run make secrets}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?run make secrets}
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - MYSQL_PWD="$$MYSQL_PASSWORD" mysql -h 127.0.0.1 -u "$$MYSQL_USER" -e "SELECT 1" "$$MYSQL_DATABASE"
+      interval: 5s
+      timeout: 3s
+      retries: 40
+
+  wordpress:
+    image: wordpress:7.2.0-php8.2-apache
+    environment:
+      WORDPRESS_DB_HOST: mysql
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: ${MYSQL_PASSWORD:?run make secrets}
+    volumes:
+      - wordpress-data:/var/www/html
+    ports:
+      - "127.0.0.1:${WORDPRESS_PORT:-8080}:80"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    healthcheck:
+      # This page answers 500 when WordPress cannot reach its database.
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://localhost/wp-admin/install.php"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  crm-sim:
+    build:
+      context: ..
+      dockerfile: simulators/Dockerfile
+      args:
+        SIMULATOR: crm_sim
+    ports:
+      - "127.0.0.1:${CRM_SIM_PORT:-8081}:8000"
+
+  lists-sim:
+    build:
+      context: ..
+      dockerfile: simulators/Dockerfile
+      args:
+        SIMULATOR: lists_sim
+    ports:
+      - "127.0.0.1:${LISTS_SIM_PORT:-8082}:8000"
+
+volumes:
+  postgres-data:
+  mysql-data:
+  wordpress-data:
