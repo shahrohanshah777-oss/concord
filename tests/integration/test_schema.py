@@ -1,5 +1,6 @@
 """The database itself must refuse states that would lose or duplicate work."""
 
+import re
 from typing import Any
 from uuid import UUID, uuid4
 
@@ -8,7 +9,7 @@ from alembic import command
 from alembic.autogenerate import compare_metadata
 from alembic.config import Config
 from alembic.migration import MigrationContext
-from sqlalchemy import CheckConstraint, Connection, Engine, Table, func, inspect, select
+from sqlalchemy import CheckConstraint, Connection, Engine, Enum, Table, func, inspect, select
 from sqlalchemy.exc import IntegrityError
 
 from concord.db.schema import deals, dlq, inbox, jobs, mappings, metadata, outbox
@@ -61,8 +62,16 @@ def test_every_check_constraint_reached_the_database(connection: Connection) -> 
             for check in table.constraints
             if isinstance(check, CheckConstraint)
         }
-        actual = {check["name"] for check in inspector.get_check_constraints(table.name)}
-        assert actual == declared
+        actual = {
+            str(check["name"]): check["sqltext"]
+            for check in inspector.get_check_constraints(table.name)
+        }
+        assert set(actual) == declared
+
+        for column in table.columns:
+            if isinstance(column.type, Enum):
+                allowed = set(re.findall(r"'(\w+)'", actual[f"ck_{table.name}_{column.name}"]))
+                assert allowed == set(column.type.enums)
 
 
 def test_the_same_event_is_stored_once_per_source(connection: Connection) -> None:
@@ -83,11 +92,31 @@ def test_an_external_record_belongs_to_one_deal(connection: Connection) -> None:
 
 
 def test_the_same_write_cannot_be_queued_twice(connection: Connection) -> None:
-    deal_id = new_deal(connection)
-    new_write(connection, deal_id=deal_id)
+    new_write(connection, deal_id=new_deal(connection))
 
     with pytest.raises(IntegrityError, match="uq_outbox_idempotency_key"):
-        new_write(connection, deal_id=deal_id)
+        new_write(connection, deal_id=new_deal(connection))
+
+
+@pytest.mark.parametrize("state", ["pending", "sending"])
+def test_a_record_has_one_write_waiting_and_one_in_flight(
+    connection: Connection, state: str
+) -> None:
+    values: dict[str, Any] = {"deal_id": new_deal(connection), "state": state}
+    if state == "sending":
+        values |= {"claimed_by": "w1", "claimed_until": func.now()}
+    new_write(connection, **values)
+
+    with pytest.raises(IntegrityError, match=f"uq_outbox_{state}_record"):
+        new_write(connection, idempotency_key="other", **values)
+
+
+def test_a_record_has_one_running_job(connection: Connection) -> None:
+    claim = {"state": "running", "claimed_by": "w1", "claimed_until": func.now()}
+    new_job(connection, **claim)
+
+    with pytest.raises(IntegrityError, match="uq_jobs_running_resource"):
+        new_job(connection, **claim)
 
 
 @pytest.mark.parametrize(

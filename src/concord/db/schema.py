@@ -16,6 +16,7 @@ from sqlalchemy import (
     CheckConstraint,
     Column,
     DateTime,
+    Double,
     Enum,
     ForeignKey,
     Identity,
@@ -49,6 +50,9 @@ class JobKind(StrEnum):
     # Microsoft Graph reports that a list changed, not which item did, so this job asks the
     # source for its changes and enqueues one SYNC_RECORD job per changed record.
     PULL_CHANGES = "pull_changes"
+    # Writes Concord's current copy of a deal to one system. Here `source` is the system to write to
+    # and `resource_id` is the deal_id.
+    PUSH_RECORD = "push_record"
 
 
 class JobState(StrEnum):
@@ -62,7 +66,14 @@ class OutboxState(StrEnum):
     PENDING = "pending"
     SENDING = "sending"
     DELIVERED = "delivered"
+    SUPERSEDED = "superseded"  # a newer write for the same record replaced it
     DEAD = "dead"
+
+
+class BreakerState(StrEnum):
+    CLOSED = "closed"
+    OPEN = "open"
+    HALF_OPEN = "half_open"  # one request is testing whether the system works again
 
 
 class DlqState(StrEnum):
@@ -112,6 +123,8 @@ mappings = Table(
     Column("last_applied_version", BigInteger),
     # Hash of the fields Concord writes here, as of the last confirmed write (0004).
     Column("last_written_hash", Text),
+    # Only set for the CRM: the deal was deleted there, so there is nothing left to write to.
+    Column("deleted_at", DateTime(timezone=True)),
     _timestamp("updated_at"),
     UniqueConstraint("system", "external_id"),
 )
@@ -141,7 +154,9 @@ jobs = Table(
     Column("correlation_id", Uuid, nullable=False),
     Column("state", _enum(JobState, "state"), nullable=False, server_default=JobState.QUEUED),
     Column("attempts", Integer, nullable=False, server_default=text("0")),
-    Column("last_error", Text),
+    Column("attempt_log", JSONB, nullable=False, server_default=text("'[]'::jsonb")),
+    # Another job for the same record that started later, and so already covered this one.
+    Column("absorbed_by", ForeignKey("jobs.id")),
     _timestamp("run_after"),
     Column("claimed_by", Text),
     Column("claimed_until", DateTime(timezone=True)),
@@ -153,6 +168,20 @@ jobs = Table(
     ),
     Index("ix_jobs_queued", "run_after", "id", postgresql_where=text("state = 'queued'")),
     Index("ix_jobs_running", "claimed_until", postgresql_where=text("state = 'running'")),
+    # One job at a time per record, so a state fetched earlier can't be applied after a later one.
+    Index(
+        "uq_jobs_running_resource",
+        "source",
+        "resource_id",
+        unique=True,
+        postgresql_where=text("state = 'running'"),
+    ),
+    Index(
+        "ix_jobs_queued_resource",
+        "source",
+        "resource_id",
+        postgresql_where=text("state = 'queued'"),
+    ),
 )
 
 outbox = Table(
@@ -181,15 +210,23 @@ outbox = Table(
         name="claimed_while_sending",
     ),
     CheckConstraint("(state = 'delivered') = (delivered_at IS NOT NULL)", name="delivered_at_set"),
-    # Finds the next due write, and the older unfinished write that must go first for a deal.
     Index("ix_outbox_pending", "next_attempt_at", "id", postgresql_where=text("state = 'pending'")),
     Index("ix_outbox_sending", "claimed_until", postgresql_where=text("state = 'sending'")),
+    Index("ix_outbox_record", "deal_id", "target", "delivered_at"),
+    # For each record: at most one write in flight, and at most one waiting behind it.
     Index(
-        "ix_outbox_unfinished",
+        "uq_outbox_pending_record",
         "deal_id",
         "target",
-        "id",
-        postgresql_where=text("state IN ('pending', 'sending')"),
+        unique=True,
+        postgresql_where=text("state = 'pending'"),
+    ),
+    Index(
+        "uq_outbox_sending_record",
+        "deal_id",
+        "target",
+        unique=True,
+        postgresql_where=text("state = 'sending'"),
     ),
 )
 
@@ -233,6 +270,35 @@ audit_log = Table(
     Column("details", JSONB, nullable=False, server_default=text("'{}'::jsonb")),
     Column("correlation_id", Uuid),
     Index("ix_audit_log_deal_id_at", "deal_id", "at"),
+)
+
+# Where to continue reading each source's change feed.
+source_cursors = Table(
+    "source_cursors",
+    metadata,
+    Column("source", _enum(System, "source"), primary_key=True),
+    Column("resource_id", Text, primary_key=True),
+    Column("cursor", Text, nullable=False),
+    _timestamp("updated_at"),
+)
+
+# Rate limit and circuit breaker of each system, shared by every worker process. One row each.
+target_health = Table(
+    "target_health",
+    metadata,
+    Column("system", _enum(System, "system"), primary_key=True),
+    Column("tokens", Double, nullable=False, server_default=text("0")),
+    _timestamp("refilled_at"),
+    Column(
+        "breaker",
+        _enum(BreakerState, "breaker"),
+        nullable=False,
+        server_default=BreakerState.CLOSED,
+    ),
+    Column("failures", Integer, nullable=False, server_default=text("0")),  # in a row
+    Column("failed_probes", Integer, nullable=False, server_default=text("0")),  # in a row
+    # No requests before this time: the breaker is open, or the system told us to slow down.
+    Column("blocked_until", DateTime(timezone=True)),
 )
 
 reconcile_runs = Table(
