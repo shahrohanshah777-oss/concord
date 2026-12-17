@@ -4,6 +4,7 @@ from dataclasses import dataclass, field
 from datetime import UTC, date, datetime, timedelta
 from itertools import count
 from random import Random
+from time import time
 from uuid import uuid4
 
 from simulators.shared.faults import Faults, Rate
@@ -69,7 +70,8 @@ PERSON = {"user": {"displayName": "Adele Vance"}}
 class ItemStore:
     items: dict[int, Item] = field(default_factory=dict)  # includes deleted items
     last_change: int = 0
-    _ids: "count[int]" = field(default_factory=lambda: count(1))
+    # Like the real list, never use an id twice. Starting at the clock ensures that across restarts.
+    _ids: "count[int]" = field(default_factory=lambda: count(int(time())))
 
     def get(self, item_id: int) -> Item | None:
         item = self.items.get(item_id)

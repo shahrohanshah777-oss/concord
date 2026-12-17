@@ -7,7 +7,8 @@ documentation behind it, and what we had to assume:
 - [CRM simulator](../simulators/crm_sim/README.md), modelled on HubSpot
 - [Microsoft Lists simulator](../simulators/lists_sim/README.md), modelled on Microsoft Graph
 
-Both keep their data in memory, so a restart empties them.
+Both keep their data in memory, so a restart empties them. New records never get an id that was used
+before the restart.
 
 ## Switching faults on
 

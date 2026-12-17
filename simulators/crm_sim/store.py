@@ -5,6 +5,7 @@ from datetime import UTC, datetime
 from decimal import Decimal, InvalidOperation
 from itertools import count
 from random import Random
+from time import time
 
 STAGES = ("lead", "under_review", "listed", "under_contract", "sold", "withdrawn")
 DD_STATUSES = ("not_started", "in_progress", "passed", "failed")
@@ -62,7 +63,8 @@ class Deal:
 @dataclass
 class DealStore:
     deals: dict[str, Deal] = field(default_factory=dict)
-    _ids: "count[int]" = field(default_factory=lambda: count(9_000_000_001))
+    # Like the real CRM, never use an id twice. Starting at the clock ensures that across restarts.
+    _ids: "count[int]" = field(default_factory=lambda: count(int(time() * 1000)))
 
     def find(self, value: str, id_property: str | None = None) -> Deal | None:
         if id_property is None:
