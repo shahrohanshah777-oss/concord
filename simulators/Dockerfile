@@ -19,4 +19,4 @@ USER app
 
 HEALTHCHECK --interval=5s --timeout=3s --retries=10 \
     CMD ["python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=2)"]
-CMD ["sh", "-c", "exec uvicorn simulators.${SIMULATOR}.app:app --host 0.0.0.0 --port 8000"]
+CMD ["sh", "-c", "exec uvicorn --factory simulators.${SIMULATOR}.app:create_app --host 0.0.0.0 --port 8000"]

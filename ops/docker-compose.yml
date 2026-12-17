@@ -65,6 +65,10 @@ services:
       dockerfile: simulators/Dockerfile
       args:
         SIMULATOR: crm_sim
+    environment:
+      CRM_API_TOKEN: ${CRM_API_TOKEN:?run make secrets}
+      CRM_WEBHOOK_SECRET: ${CRM_WEBHOOK_SECRET:?run make secrets}
+      CRM_WEBHOOK_URL: ${CRM_WEBHOOK_URL:-}
     ports:
       - "127.0.0.1:${CRM_SIM_PORT:-8081}:8000"
 
@@ -74,6 +78,8 @@ services:
       dockerfile: simulators/Dockerfile
       args:
         SIMULATOR: lists_sim
+    environment:
+      LISTS_API_TOKEN: ${LISTS_API_TOKEN:?run make secrets}
     ports:
       - "127.0.0.1:${LISTS_SIM_PORT:-8082}:8000"
 

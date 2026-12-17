@@ -4,6 +4,9 @@ import os
 
 import httpx
 import pytest
+from dotenv import dotenv_values
+
+from simulators.lists_sim.app import ITEMS
 
 pytestmark = pytest.mark.integration
 
@@ -19,6 +22,23 @@ def test_simulator_answers(port_variable: str, default_port: str, service: str) 
 
     assert response.status_code == 200
     assert response.json()["service"] == service
+
+
+@pytest.mark.parametrize(
+    ("port_variable", "default_port", "token_variable", "path"),
+    [
+        ("CRM_SIM_PORT", "8081", "CRM_API_TOKEN", "/crm/v3/objects/deals"),
+        ("LISTS_SIM_PORT", "8082", "LISTS_API_TOKEN", ITEMS),
+    ],
+)
+def test_simulator_accepts_only_the_configured_token(
+    port_variable: str, default_port: str, token_variable: str, path: str
+) -> None:
+    url = f"http://127.0.0.1:{os.environ.get(port_variable, default_port)}{path}"
+    token = dotenv_values(".env")[token_variable]
+
+    assert httpx.get(url).status_code == 401
+    assert httpx.get(url, headers={"Authorization": f"Bearer {token}"}).status_code == 200
 
 
 def test_wordpress_reaches_its_database() -> None:
