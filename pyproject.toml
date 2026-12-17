@@ -8,7 +8,12 @@ license-files = ["LICENSE"]
 authors = [{ name = "Rohan Shah" }]
 requires-python = "==3.12.*"
 dependencies = [
+    "alembic",
     "fastapi",
+    "psycopg[binary]",
+    "pydantic[email]",
+    "pydantic-settings",
+    "sqlalchemy",
     "uvicorn",
 ]
 
@@ -28,6 +33,10 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/concord"]
+
+[tool.alembic]
+script_location = "migrations"
+file_template = "%%(rev)s_%%(slug)s"
 
 [tool.ruff]
 line-length = 100
@@ -49,6 +58,7 @@ select = [
 "tests/**" = ["S101"]
 
 [tool.mypy]
+plugins = ["pydantic.mypy"]
 strict = true
 files = ["src", "simulators", "tests"]
 
