@@ -11,10 +11,12 @@ dependencies = [
     "alembic",
     "fastapi",
     "httpx",
+    "prometheus-client",
     "psycopg[binary]",
     "pydantic[email]",
     "pydantic-settings",
-    "sqlalchemy",
+    "sqlalchemy[asyncio]",
+    "structlog",
     "uvicorn",
 ]
 
@@ -55,7 +57,7 @@ select = [
 ]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**" = ["S101"]
+"tests/**" = ["S101", "S105", "S106", "S107"]  # asserts, and secrets that aren't secret
 
 [tool.mypy]
 plugins = ["pydantic.mypy"]

@@ -6,13 +6,13 @@ from alembic import command
 from alembic.config import Config
 from sqlalchemy import URL, Connection, Engine, create_engine, text
 
-from concord.settings import Settings
+from concord.settings import DatabaseSettings
 
 
 @pytest.fixture(scope="session")
 def database_url() -> Iterator[URL]:
     """An empty throwaway database, so tests never touch local development data."""
-    configured = Settings().database_url
+    configured = DatabaseSettings().database_url
     name = f"concord_test_{uuid4().hex}"
     admin = create_engine(configured, isolation_level="AUTOCOMMIT")
     with admin.connect() as connection:
