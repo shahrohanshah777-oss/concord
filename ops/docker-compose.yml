@@ -22,6 +22,20 @@ x-concord: &concord
     LISTS_RESOURCE: ${LISTS_RESOURCE:?run make secrets}
     WORDPRESS_API_URL: http://wordpress
 
+x-wordpress-environment: &wordpress-environment
+  WORDPRESS_DB_HOST: mysql
+  WORDPRESS_DB_NAME: wordpress
+  WORDPRESS_DB_USER: wordpress
+  WORDPRESS_DB_PASSWORD: ${MYSQL_PASSWORD:?run make secrets}
+  # WordPress normally starts its background work by calling its own public address. That is a port
+  # of the host, which doesn't exist inside the container, so wordpress-cron does it instead.
+  WORDPRESS_CONFIG_EXTRA: define('DISABLE_WP_CRON', true);
+
+x-wordpress-volumes: &wordpress-volumes
+  - wordpress-data:/var/www/html
+  - ../wordpress-plugin/concord-sync:/var/www/html/wp-content/plugins/concord-sync:ro
+  - ./wordpress:/ops:ro
+
 services:
   migrate:
     <<: *concord
@@ -54,6 +68,8 @@ services:
     restart: unless-stopped
     depends_on:
       migrate:
+        condition: service_completed_successfully
+      wordpress-setup:
         condition: service_completed_successfully
     healthcheck:
       test:
@@ -103,14 +119,9 @@ services:
       retries: 40
 
   wordpress:
-    image: wordpress:7.2.0-php8.2-apache
-    environment:
-      WORDPRESS_DB_HOST: mysql
-      WORDPRESS_DB_NAME: wordpress
-      WORDPRESS_DB_USER: wordpress
-      WORDPRESS_DB_PASSWORD: ${MYSQL_PASSWORD:?run make secrets}
-    volumes:
-      - wordpress-data:/var/www/html
+    image: wordpress:7.2.0-php8.3-apache
+    environment: *wordpress-environment
+    volumes: *wordpress-volumes
     ports:
       - "127.0.0.1:${WORDPRESS_PORT:-8080}:80"
     depends_on:
@@ -122,6 +133,32 @@ services:
       interval: 5s
       timeout: 5s
       retries: 20
+
+  wordpress-setup:
+    image: wordpress:cli-3.0.1-php8.3
+    command: ["sh", "/ops/setup.sh"]
+    user: "33:33" # www-data in the wordpress image; this one numbers it differently
+    environment:
+      <<: *wordpress-environment
+      SITE_URL: http://localhost:${WORDPRESS_PORT:-8080}
+      LOGIN_PASSWORD: ${WORDPRESS_LOGIN_PASSWORD:?run make secrets}
+      CONCORD_ENDPOINT: http://ingress:8000/webhooks/wordpress
+      WORDPRESS_SHARED_SECRET: ${WORDPRESS_SHARED_SECRET:?run make secrets}
+    volumes: *wordpress-volumes
+    depends_on:
+      wordpress:
+        condition: service_healthy
+
+  wordpress-cron:
+    image: wordpress:cli-3.0.1-php8.3
+    command: ["sh", "-c", "while sleep 2; do curl -fsS -m 60 http://wordpress/wp-cron.php; done"]
+    init: true
+    user: "33:33"
+    environment: *wordpress-environment
+    volumes: *wordpress-volumes # for WP-CLI: docker compose exec wordpress-cron wp ...
+    depends_on:
+      wordpress-setup:
+        condition: service_completed_successfully
 
   crm-sim:
     build:
