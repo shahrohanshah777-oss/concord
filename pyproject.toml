@@ -17,8 +17,12 @@ dependencies = [
     "pydantic-settings",
     "sqlalchemy[asyncio]",
     "structlog",
+    "typer",
     "uvicorn",
 ]
+
+[project.scripts]
+concord = "concord.cli:app"
 
 [dependency-groups]
 dev = [
@@ -57,7 +61,8 @@ select = [
 ]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**" = ["S101", "S105", "S106", "S107"]  # asserts, and secrets that aren't secret
+# Asserts, secrets that aren't secret, and waiting for a state that other processes change.
+"tests/**" = ["S101", "S105", "S106", "S107", "ASYNC110"]
 
 [tool.mypy]
 plugins = ["pydantic.mypy"]

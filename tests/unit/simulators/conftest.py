@@ -62,7 +62,7 @@ class Simulator:
     async def webhooks(self) -> list[Any]:
         """Wait until every webhook is delivered or given up on, then return the bodies."""
         async with asyncio.timeout(10):
-            while (await self.status())["pending"]:  # noqa: ASYNC110  # only visible over HTTP
+            while (await self.status())["pending"]:  # only visible over HTTP
                 await asyncio.sleep(0.01)
         return [delivery.json for delivery in self.receiver.deliveries]
 

@@ -12,3 +12,5 @@ WEBHOOK_REQUESTS_FAILED = Counter(
     "Webhook requests that were refused or couldn't be stored, by reason.",
     ["source", "reason"],
 )
+JOBS = Counter("concord_jobs_total", "Jobs worked on, by outcome.", ["source", "outcome"])
+WRITES = Counter("concord_writes_total", "Delivery attempts, by outcome.", ["target", "outcome"])

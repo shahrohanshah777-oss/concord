@@ -1,12 +1,14 @@
-from collections.abc import Iterator
+from collections.abc import AsyncIterator, Iterator
 from uuid import uuid4
 
 import pytest
 from alembic import command
 from alembic.config import Config
 from sqlalchemy import URL, Connection, Engine, create_engine, text
+from sqlalchemy.ext.asyncio import create_async_engine
 
 from concord.settings import DatabaseSettings
+from tests.world import World, create_world, wipe
 
 
 @pytest.fixture(scope="session")
@@ -46,3 +48,14 @@ def connection(engine: Engine) -> Iterator[Connection]:
     with engine.connect() as connection:
         yield connection
         connection.rollback()
+
+
+@pytest.fixture
+async def world(engine: Engine) -> AsyncIterator[World]:
+    """Concord, the simulators and the WordPress stand-in, sharing a freshly emptied database."""
+    database = create_async_engine(engine.url, pool_size=20, max_overflow=20)
+    await wipe(database)
+    async with create_world(database) as world:
+        yield world
+    await wipe(database)
+    await database.dispose()

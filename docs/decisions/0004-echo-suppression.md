@@ -25,7 +25,8 @@ For the fields Concord **writes** there:
 | Fetched values | Meaning | Action |
 |---|---|---|
 | Same as our copy | Echo of our own write | None |
-| Different, but match `last_written_hash` | Our next write hasn't arrived yet | None, the outbox will deliver it |
+| Different, and a write of ours is unfinished or was confirmed after we started reading | Can't tell yet | Look again a second later |
+| Different, but match `last_written_hash` | Our newer write failed for good | None, it waits in the dead-letter queue |
 | Different from both | Someone edited a field this system doesn't own | Correct it and record a conflict |
 
 An event where neither group needs action is dropped and counted as an echo.
@@ -37,8 +38,9 @@ An event where neither group needs action is dropped and counted as an echo.
   fetched state already equals our copy.
 - An echo that also contains a user's edit isn't dropped, because owned fields are checked
   separately.
-- The second row of the lower table matters. Without it, every edit made while a write is in flight
-  would be reported as a conflict.
+- The second row of the lower table matters. Assuming that the unfinished write will fix the
+  difference is wrong: it may have arrived already, and a person edited the record after it. Assuming
+  a conflict is wrong too, because we may simply have read before our write arrived.
 - Systems may reformat what we send, such as trimmed text or re-encoded HTML. Adapters must
   normalise values before comparing, or each write would look like a conflict.
 

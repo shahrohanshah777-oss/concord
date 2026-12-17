@@ -1,0 +1,134 @@
+"""Stands in for WordPress with the concord-sync plugin, which doesn't exist yet.
+
+It implements docs/decisions/0007, and the real plugin has to pass the same contract tests. It sends
+a webhook for every save, including Concord's own, because that is the hardest case for us.
+"""
+
+import hmac
+import json
+import time
+from collections import deque
+from dataclasses import dataclass, field
+from typing import Any
+from uuid import uuid4
+
+import httpx
+from fastapi import FastAPI, Request, Response
+from fastapi.responses import JSONResponse
+from pydantic import SecretStr
+
+from concord.adapters.wordpress import API, sign_request
+from concord.ingress.verification import sign_wordpress
+
+OWNED = {"public_description": "", "photo_urls": []}
+SYNCED = {"address", "asking_price", "stage", "published"}
+
+
+@dataclass
+class Post:
+    post_id: int
+    deal_id: str
+    fields: dict[str, Any]
+    version: int
+
+    def render(self) -> dict[str, Any]:
+        return {
+            "post_id": self.post_id,
+            "deal_id": self.deal_id,
+            "version": self.version,
+            "fields": self.fields,
+        }
+
+
+@dataclass
+class WordPress:
+    secret: SecretStr
+    concord: httpx.AsyncClient
+    posts: dict[int, Post] = field(default_factory=dict)
+    # Every request that passed the signature check: method, path and body.
+    requests: list[tuple[str, str, str]] = field(default_factory=list)
+    # Statuses to answer next, before doing anything.
+    failures: deque[int] = field(default_factory=deque)
+    # How many of the next writes to carry out and then answer as if the response got lost.
+    lost_responses: int = 0
+    retry_after: int | None = None
+    _answers: dict[str, dict[str, Any]] = field(default_factory=dict)
+    _next_id: int = 1
+
+    def post_for(self, deal_id: str) -> Post | None:
+        return next((post for post in self.posts.values() if post.deal_id == deal_id), None)
+
+    async def edit(self, post_id: int, **changes: Any) -> None:
+        """A person saves the post in wp-admin."""
+        post = self.posts[post_id]
+        post.fields = post.fields | changes
+        await self._saved(post, "property.updated")
+
+    async def delete(self, post_id: int) -> None:
+        await self._saved(self.posts.pop(post_id), "property.deleted")
+
+    async def _saved(self, post: Post, event: str) -> None:
+        post.version = max(post.version + 1, int(time.time() * 1000))
+        body = json.dumps({"event_id": str(uuid4()), "event": event, "post_id": post.post_id})
+        timestamp = str(int(time.time()))
+        signature = sign_wordpress(self.secret, timestamp, body.encode())
+        headers = {"X-Concord-Timestamp": timestamp, "X-Concord-Signature": signature}
+        response = await self.concord.post("/webhooks/wordpress", content=body, headers=headers)
+        assert response.status_code == 202, response.text
+
+    async def upsert(self, deal_id: str, body: dict[str, Any], key: str) -> dict[str, Any]:
+        if key in self._answers:
+            return self._answers[key]
+        post = self.post_for(deal_id)
+        if post is None:
+            post = Post(self._next_id, deal_id, OWNED | body["on_create"], version=0)
+            self.posts[post.post_id] = post
+            self._next_id += 1
+        post.fields = post.fields | body["fields"]
+        await self._saved(post, "property.updated")
+        self._answers[key] = {"post_id": post.post_id}
+        return self._answers[key]
+
+
+def create_wordpress(site: WordPress) -> FastAPI:
+    app = FastAPI()
+
+    def error(status: int, message: str) -> Response:
+        headers = {} if site.retry_after is None else {"Retry-After": str(site.retry_after)}
+        return JSONResponse({"message": message}, status, headers)
+
+    async def rejection(request: Request) -> Response | None:
+        body = await request.body()
+        timestamp = request.headers.get("x-concord-timestamp", "0")
+        expected = sign_request(site.secret, timestamp, request.method, request.url.path, body)
+        signature = request.headers.get("x-concord-signature", "")
+        if not hmac.compare_digest(signature, expected) or abs(time.time() - int(timestamp)) > 300:
+            return error(401, "bad signature")
+        site.requests.append((request.method, request.url.path, body.decode()))
+        if site.failures:
+            return error(site.failures.popleft(), "injected failure")
+        return None
+
+    @app.get(API + "/posts/{post_id}", response_model=None)
+    async def get_post(post_id: int, request: Request) -> Any:
+        if refused := await rejection(request):
+            return refused
+        post = site.posts.get(post_id)
+        return post.render() if post else error(404, "no such post")
+
+    @app.put(API + "/properties/{deal_id}", response_model=None)
+    async def put_property(deal_id: str, request: Request) -> Any:
+        if refused := await rejection(request):
+            return refused
+        body, key = await request.json(), request.headers.get("idempotency-key")
+        if not key:
+            return error(400, "Idempotency-Key is required")
+        if set(body["fields"]) != SYNCED or not set(body["on_create"]) <= set(OWNED):
+            return error(400, "unexpected fields")
+        answer = await site.upsert(deal_id, body, key)
+        if site.lost_responses:
+            site.lost_responses -= 1
+            return error(504, "gateway timeout")
+        return answer
+
+    return app
