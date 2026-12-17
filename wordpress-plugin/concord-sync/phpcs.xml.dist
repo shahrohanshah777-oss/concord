@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<ruleset name="Concord Sync">
+	<description>WordPress Coding Standards.</description>
+
+	<file>.</file>
+	<exclude-pattern>/vendor/*</exclude-pattern>
+	<arg value="sp"/>
+	<arg name="extensions" value="php"/>
+
+	<config name="minimum_wp_version" value="6.9"/>
+
+	<rule ref="WordPress">
+		<!-- Our own tables have no other API, and a cached queue would be wrong. -->
+		<exclude name="WordPress.DB.DirectDatabaseQuery"/>
+	</rule>
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="concord_sync"/>
+			</property>
+		</properties>
+		<exclude-pattern>/tests/*</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="concord-sync"/>
+			</property>
+		</properties>
+	</rule>
+
+	<!-- PHPUnit wants a file to be named exactly like its class. -->
+	<rule ref="WordPress.Files.FileName">
+		<exclude-pattern>/tests/*</exclude-pattern>
+	</rule>
+	<!-- The name of a test says what it checks. -->
+	<rule ref="Squiz.Commenting">
+		<exclude-pattern>/tests/*</exclude-pattern>
+	</rule>
+	<rule ref="Generic.Commenting.DocComment.MissingShort">
+		<exclude-pattern>/tests/*</exclude-pattern>
+	</rule>
+</ruleset>

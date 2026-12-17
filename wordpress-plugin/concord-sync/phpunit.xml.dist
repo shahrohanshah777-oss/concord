@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<phpunit
+	bootstrap="tests/bootstrap.php"
+	colors="true"
+	cacheResult="false"
+	beStrictAboutOutputDuringTests="true"
+	failOnRisky="true"
+	failOnWarning="true"
+	failOnNotice="true"
+	failOnDeprecation="true"
+>
+	<testsuites>
+		<testsuite name="concord-sync">
+			<directory suffix="_Test.php">tests</directory>
+		</testsuite>
+	</testsuites>
+</phpunit>

@@ -1,4 +1,5 @@
 .DEFAULT_GOAL := help
+PHP_TESTS := docker compose -f ops/docker-compose.php-tests.yml
 COMPOSE := docker compose --env-file .env -f ops/docker-compose.yml
 GITLEAKS_IMAGE := ghcr.io/gitleaks/gitleaks:v8.30.1
 
@@ -8,7 +9,7 @@ ifneq (,$(filter /mnt/%,$(CURDIR)))
 export UV_PROJECT_ENVIRONMENT ?= $(HOME)/.cache/concord/venv
 endif
 
-.PHONY: help secrets up down reset logs migrate migration test test-integration lint format scan ram
+.PHONY: help secrets up down reset logs migrate migration seed test test-integration test-php lint lint-php format scan ram
 
 help: ## List the targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  %-18s %s\n", $$1, $$2}'
@@ -37,16 +38,25 @@ migrate: .env ## Bring the Postgres schema up to date
 migration: .env ## Draft a migration from schema.py changes: make migration m="add x"
 	uv run --frozen alembic revision --autogenerate -m "$(m)"
 
+seed: .env ## Create a few sample deals in the CRM simulator
+	$(COMPOSE) exec -T crm-sim python -m simulators.crm_sim.seed
+
 test: ## Run the tests that need no running services
 	uv run --frozen pytest -m "not integration"
 
 test-integration: ## Run the tests that need the stack (make up)
 	uv run --frozen pytest -m integration
 
+test-php: ## Run the WordPress plugin's tests, which need Docker only
+	$(PHP_TESTS) run --build --rm phpunit; status=$$?; $(PHP_TESTS) down; exit $$status
+
 lint: ## Check lint rules, formatting and types
 	uv run --frozen ruff check .
 	uv run --frozen ruff format --check .
 	uv run --frozen mypy
+
+lint-php: ## Check the plugin against the WordPress Coding Standards
+	$(PHP_TESTS) run --build --rm --no-deps phpunit vendor/bin/phpcs
 
 format: ## Fix formatting and auto-fixable lint errors
 	uv run --frozen ruff check --fix .

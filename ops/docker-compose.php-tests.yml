@@ -1,0 +1,30 @@
+# The WordPress plugin's own tests (make test-php). Independent of the stack, and keeps nothing.
+name: concord-php-tests
+
+services:
+  phpunit:
+    build:
+      context: ..
+      dockerfile: ops/php-tests.Dockerfile
+    environment:
+      TEST_DB_HOST: mysql
+      TEST_DB_NAME: wordpress_test
+      TEST_DB_USER: root
+      TEST_DB_PASSWORD: root
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  mysql:
+    image: mysql:8.4.13
+    command: ["--performance-schema=OFF", "--innodb-buffer-pool-size=64M", "--skip-log-bin"]
+    environment:
+      MYSQL_DATABASE: wordpress_test
+      MYSQL_ROOT_PASSWORD: root
+    tmpfs: /var/lib/mysql
+    healthcheck:
+      # Over TCP, because the temporary server used during setup only listens on a socket.
+      test: ["CMD-SHELL", "MYSQL_PWD=root mysql -h 127.0.0.1 -u root -e 'SELECT 1' wordpress_test"]
+      interval: 2s
+      timeout: 3s
+      retries: 60

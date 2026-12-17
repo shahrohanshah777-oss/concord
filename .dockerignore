@@ -7,4 +7,6 @@
 !migrations/
 !src/
 !simulators/
+!wordpress-plugin/
 **/__pycache__/
+**/vendor/
