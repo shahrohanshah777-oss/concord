@@ -1,0 +1,5 @@
+# Everything runs in Linux containers, so keep LF endings on Windows checkouts too.
+* text=auto eol=lf
+*.png binary
+*.gif binary
+*.pdf binary
