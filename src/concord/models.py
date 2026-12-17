@@ -2,10 +2,13 @@
 
 from datetime import date
 from enum import StrEnum
-from typing import Annotated, Self
+from typing import Annotated, Any, Self
 from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, EmailStr, Field, model_validator
+
+# Canonical field names and their values as plain JSON.
+type Fields = dict[str, Any]
 
 
 class System(StrEnum):
