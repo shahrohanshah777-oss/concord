@@ -1,0 +1,247 @@
+"""Tables, as SQLAlchemy Core. Migrations live in migrations/versions.
+
+A webhook moves through the tables in this order:
+
+    inbox -> jobs -> outbox -> (target system), or dlq when it can't succeed
+
+Rows that a process claims (jobs, outbox) carry `claimed_until`. If the process dies, the claim
+runs out and another worker takes the row over.
+"""
+
+from enum import StrEnum
+
+from sqlalchemy import (
+    BigInteger,
+    Boolean,
+    CheckConstraint,
+    Column,
+    DateTime,
+    Enum,
+    ForeignKey,
+    Identity,
+    Index,
+    Integer,
+    MetaData,
+    Table,
+    Text,
+    UniqueConstraint,
+    Uuid,
+    func,
+    text,
+)
+from sqlalchemy.dialects.postgresql import JSONB
+
+from concord.models import System
+
+metadata = MetaData(
+    naming_convention={
+        "pk": "pk_%(table_name)s",
+        "fk": "fk_%(table_name)s_%(column_0_name)s",
+        "uq": "uq_%(table_name)s_%(column_0_N_name)s",
+        "ix": "ix_%(table_name)s_%(column_0_N_name)s",
+        "ck": "ck_%(table_name)s_%(constraint_name)s",
+    }
+)
+
+
+class JobKind(StrEnum):
+    SYNC_RECORD = "sync_record"
+    # Microsoft Graph reports that a list changed, not which item did, so this job asks the
+    # source for its changes and enqueues one SYNC_RECORD job per changed record.
+    PULL_CHANGES = "pull_changes"
+
+
+class JobState(StrEnum):
+    QUEUED = "queued"
+    RUNNING = "running"
+    DONE = "done"
+    DEAD = "dead"
+
+
+class OutboxState(StrEnum):
+    PENDING = "pending"
+    SENDING = "sending"
+    DELIVERED = "delivered"
+    DEAD = "dead"
+
+
+class DlqState(StrEnum):
+    OPEN = "open"
+    REPLAYED = "replayed"
+    DISCARDED = "discarded"
+
+
+def _enum(kind: type[StrEnum], name: str) -> Enum:
+    """Text plus a CHECK constraint, which is easier to extend than a Postgres enum type."""
+    return Enum(
+        kind,
+        name=name,
+        native_enum=False,
+        create_constraint=True,
+        length=32,
+        values_callable=lambda members: [member.value for member in members],
+    )
+
+
+def _id() -> Column[int]:
+    return Column("id", BigInteger, Identity(always=True), primary_key=True)
+
+
+def _timestamp(name: str) -> Column[object]:
+    return Column(name, DateTime(timezone=True), nullable=False, server_default=func.now())
+
+
+# Concord's copy of each deal, as last agreed by the owners of its fields. A change in one system
+# is planned against this copy, so the other two don't have to be fetched as well.
+deals = Table(
+    "deals",
+    metadata,
+    Column("deal_id", Uuid, primary_key=True),
+    Column("fields", JSONB, nullable=False),  # PropertyDeal without deal_id
+    _timestamp("created_at"),
+    _timestamp("updated_at"),
+)
+
+mappings = Table(
+    "mappings",
+    metadata,
+    Column("deal_id", ForeignKey("deals.deal_id"), primary_key=True),
+    Column("system", _enum(System, "system"), primary_key=True),
+    Column("external_id", Text, nullable=False),
+    # Ordered version of the newest state read from this system (docs/decisions/0002).
+    Column("last_applied_version", BigInteger),
+    # Hash of the fields Concord writes here, as of the last confirmed write (0004).
+    Column("last_written_hash", Text),
+    _timestamp("updated_at"),
+    UniqueConstraint("system", "external_id"),
+)
+
+inbox = Table(
+    "inbox",
+    metadata,
+    _id(),
+    Column("source", _enum(System, "source"), nullable=False),
+    # Built by each source's adapter, because event ids alone aren't always unique (0002).
+    Column("dedup_key", Text, nullable=False),
+    # Secrets such as Graph's clientState are removed before the payload is stored.
+    Column("payload", JSONB, nullable=False),
+    Column("correlation_id", Uuid, nullable=False),
+    _timestamp("received_at"),
+    UniqueConstraint("source", "dedup_key"),
+)
+
+jobs = Table(
+    "jobs",
+    metadata,
+    _id(),
+    Column("kind", _enum(JobKind, "kind"), nullable=False),
+    Column("source", _enum(System, "source"), nullable=False),
+    Column("resource_id", Text, nullable=False),
+    Column("inbox_id", ForeignKey("inbox.id")),  # empty for jobs we create ourselves
+    Column("correlation_id", Uuid, nullable=False),
+    Column("state", _enum(JobState, "state"), nullable=False, server_default=JobState.QUEUED),
+    Column("attempts", Integer, nullable=False, server_default=text("0")),
+    Column("last_error", Text),
+    _timestamp("run_after"),
+    Column("claimed_by", Text),
+    Column("claimed_until", DateTime(timezone=True)),
+    _timestamp("created_at"),
+    Column("finished_at", DateTime(timezone=True)),
+    CheckConstraint(
+        "(state = 'running') = (claimed_by IS NOT NULL AND claimed_until IS NOT NULL)",
+        name="claimed_while_running",
+    ),
+    Index("ix_jobs_queued", "run_after", "id", postgresql_where=text("state = 'queued'")),
+    Index("ix_jobs_running", "claimed_until", postgresql_where=text("state = 'running'")),
+)
+
+outbox = Table(
+    "outbox",
+    metadata,
+    _id(),
+    Column("deal_id", ForeignKey("deals.deal_id"), nullable=False),
+    Column("target", _enum(System, "target"), nullable=False),
+    Column("fields", JSONB, nullable=False),
+    Column("idempotency_key", Text, nullable=False, unique=True),
+    Column("job_id", ForeignKey("jobs.id")),  # empty for repairs made by reconciliation
+    Column("correlation_id", Uuid, nullable=False),
+    Column(
+        "state", _enum(OutboxState, "state"), nullable=False, server_default=OutboxState.PENDING
+    ),
+    Column("attempts", Integer, nullable=False, server_default=text("0")),
+    # One {at, status, error} object per attempt; copied into the dlq if the write is given up.
+    Column("attempt_log", JSONB, nullable=False, server_default=text("'[]'::jsonb")),
+    _timestamp("next_attempt_at"),
+    Column("claimed_by", Text),
+    Column("claimed_until", DateTime(timezone=True)),
+    _timestamp("created_at"),
+    Column("delivered_at", DateTime(timezone=True)),
+    CheckConstraint(
+        "(state = 'sending') = (claimed_by IS NOT NULL AND claimed_until IS NOT NULL)",
+        name="claimed_while_sending",
+    ),
+    CheckConstraint("(state = 'delivered') = (delivered_at IS NOT NULL)", name="delivered_at_set"),
+    # Finds the next due write, and the older unfinished write that must go first for a deal.
+    Index("ix_outbox_pending", "next_attempt_at", "id", postgresql_where=text("state = 'pending'")),
+    Index("ix_outbox_sending", "claimed_until", postgresql_where=text("state = 'sending'")),
+    Index(
+        "ix_outbox_unfinished",
+        "deal_id",
+        "target",
+        "id",
+        postgresql_where=text("state IN ('pending', 'sending')"),
+    ),
+)
+
+dlq = Table(
+    "dlq",
+    metadata,
+    _id(),
+    # What failed: processing a job, or delivering a write.
+    Column("job_id", ForeignKey("jobs.id")),
+    Column("outbox_id", ForeignKey("outbox.id")),
+    Column("deal_id", ForeignKey("deals.deal_id")),
+    Column("error", Text, nullable=False),
+    # Snapshots, so an entry still explains itself after the live rows move on.
+    Column("event", JSONB),
+    Column("fetched_state", JSONB),
+    Column("planned_write", JSONB),
+    Column("attempt_log", JSONB, nullable=False, server_default=text("'[]'::jsonb")),
+    Column("correlation_id", Uuid, nullable=False),
+    Column("state", _enum(DlqState, "state"), nullable=False, server_default=DlqState.OPEN),
+    Column("resolution_reason", Text),
+    _timestamp("created_at"),
+    Column("resolved_at", DateTime(timezone=True)),
+    CheckConstraint("num_nonnulls(job_id, outbox_id) = 1", name="one_origin"),
+    CheckConstraint("(state = 'open') = (resolved_at IS NULL)", name="resolved_at_set"),
+    CheckConstraint(
+        "state <> 'discarded' OR resolution_reason IS NOT NULL", name="discard_needs_reason"
+    ),
+    Index("ix_dlq_open", "created_at", postgresql_where=text("state = 'open'")),
+)
+
+# History that is only ever inserted into: conflicts, writes, repairs, replays and discards.
+audit_log = Table(
+    "audit_log",
+    metadata,
+    _id(),
+    _timestamp("at"),
+    Column("action", Text, nullable=False),
+    Column("actor", Text, nullable=False),
+    Column("deal_id", ForeignKey("deals.deal_id")),
+    Column("system", _enum(System, "system")),
+    Column("details", JSONB, nullable=False, server_default=text("'{}'::jsonb")),
+    Column("correlation_id", Uuid),
+    Index("ix_audit_log_deal_id_at", "deal_id", "at"),
+)
+
+reconcile_runs = Table(
+    "reconcile_runs",
+    metadata,
+    _id(),
+    Column("dry_run", Boolean, nullable=False),
+    _timestamp("started_at"),
+    Column("finished_at", DateTime(timezone=True)),
+    Column("drift_counts", JSONB, nullable=False, server_default=text("'{}'::jsonb")),
+    Column("error", Text),
+)

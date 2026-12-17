@@ -60,7 +60,7 @@ select = [
 [tool.mypy]
 plugins = ["pydantic.mypy"]
 strict = true
-files = ["src", "simulators", "tests"]
+files = ["src", "simulators", "tests", "migrations"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

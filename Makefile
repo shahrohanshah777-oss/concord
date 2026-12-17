@@ -8,7 +8,7 @@ ifneq (,$(filter /mnt/%,$(CURDIR)))
 export UV_PROJECT_ENVIRONMENT ?= $(HOME)/.cache/concord/venv
 endif
 
-.PHONY: help secrets up down reset logs test test-integration lint format scan ram
+.PHONY: help secrets up down reset logs migrate migration test test-integration lint format scan ram
 
 help: ## List the targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  %-18s %s\n", $$1, $$2}'
@@ -30,6 +30,12 @@ reset: .env ## Stop the stack and DELETE its data volumes
 
 logs: .env ## Follow the logs of every service
 	$(COMPOSE) logs --follow
+
+migrate: .env ## Bring the Postgres schema up to date
+	uv run --frozen alembic upgrade head
+
+migration: .env ## Draft a migration from schema.py changes: make migration m="add x"
+	uv run --frozen alembic revision --autogenerate -m "$(m)"
 
 test: ## Run the tests that need no running services
 	uv run --frozen pytest -m "not integration"

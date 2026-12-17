@@ -4,8 +4,9 @@ Concord keeps one business object, a property deal, consistent across a CRM, Mic
 WordPress. It is built around the ways webhook integrations fail in practice: events that arrive
 twice, out of order, late or not at all, and targets that throttle or go down.
 
-> **Status: early development.** The repository scaffold, tooling and local stack are in place.
-> The simulators only answer health checks, and the sync service itself is not written yet.
+> **Status: early development.** The local stack, the deal model and the database schema are in
+> place. The simulators only answer health checks, and the sync service itself is not written yet.
+> Design decisions are recorded in [docs/decisions](docs/decisions).
 
 ## What is simulated and what is real
 
@@ -23,6 +24,7 @@ You need Docker with Compose, and `make`. Running the tests also needs
 ```sh
 make secrets   # create .env with random local secrets
 make up        # build and start the stack, then wait until it is healthy
+make migrate   # create the database tables
 make test test-integration
 make down
 ```
