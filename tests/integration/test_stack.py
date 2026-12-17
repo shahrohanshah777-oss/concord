@@ -1,11 +1,15 @@
 """Smoke test: the services started by `make up` answer on their published ports."""
 
 import os
+import time
 
 import httpx
 import pytest
 from dotenv import dotenv_values
+from sqlalchemy import create_engine, select
 
+from concord.db.schema import jobs
+from concord.settings import DatabaseSettings
 from simulators.lists_sim.app import ITEMS
 
 pytestmark = pytest.mark.integration
@@ -39,6 +43,25 @@ def test_simulator_accepts_only_the_configured_token(
 
     assert httpx.get(url).status_code == 401
     assert httpx.get(url, headers={"Authorization": f"Bearer {token}"}).status_code == 200
+
+
+def test_a_change_in_the_crm_container_reaches_the_job_queue() -> None:
+    url = f"http://127.0.0.1:{os.environ.get('CRM_SIM_PORT', '8081')}/crm/v3/objects/deals"
+    headers = {"Authorization": f"Bearer {dotenv_values('.env')['CRM_API_TOKEN']}"}
+    values = {"dealname": "Smoke test", "dealstage": "lead"}
+    deal_id = httpx.post(url, json={"properties": values}, headers=headers).json()["id"]
+
+    engine = create_engine(DatabaseSettings().database_url)
+    query = select(jobs.c.id).where(jobs.c.source == "crm", jobs.c.resource_id == deal_id)
+    deadline = time.monotonic() + 10
+    found = None
+    while found is None and time.monotonic() < deadline:
+        with engine.connect() as connection:
+            found = connection.scalar(query)
+        time.sleep(0.1)
+    engine.dispose()
+
+    assert found is not None
 
 
 def test_wordpress_reaches_its_database() -> None:

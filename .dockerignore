@@ -3,6 +3,8 @@
 !pyproject.toml
 !uv.lock
 !README.md
+!LICENSE
+!migrations/
 !src/
 !simulators/
 **/__pycache__/

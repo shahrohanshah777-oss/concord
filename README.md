@@ -4,8 +4,9 @@ Concord keeps one business object, a property deal, consistent across a CRM, Mic
 WordPress. It is built around the ways webhook integrations fail in practice: events that arrive
 twice, out of order, late or not at all, and targets that throttle or go down.
 
-> **Status: early development.** The local stack, the deal model, the database schema and the CRM and
-> Lists simulators are in place. The sync service itself is not written yet.
+> **Status: early development.** Concord can receive webhooks: it checks the sender, drops duplicates
+> and stores each event with its job. The workers that act on those jobs are not written yet, so
+> nothing is synced.
 > Design decisions are recorded in [docs/decisions](docs/decisions), and the failures it will be
 > tested against are listed in [docs/chaos-scenarios.md](docs/chaos-scenarios.md).
 
@@ -48,7 +49,6 @@ You need Docker with Compose, and `make`. Running the tests also needs
 ```sh
 make secrets   # create .env with random local secrets
 make up        # build and start the stack, then wait until it is healthy
-make migrate   # create the database tables
 make test test-integration
 make down
 ```
@@ -65,17 +65,18 @@ To scan for secrets and lint on every commit, install the hooks with
 ## Idle memory
 
 `make ram` averages 5 samples after a 60-second settle. This is the middle of three fresh starts,
-which ranged from 360 to 366 MiB, on a Ryzen 5 7530U laptop with Docker Engine 29.7 in WSL2. The
+which all read the same, on a Ryzen 5 7530U laptop with Docker Engine 29.7 in WSL2. The
 first start after building the images can read about 100 MiB higher.
 
 | Container | Idle RAM (MiB) |
 |---|---:|
-| crm-sim | 43 |
-| lists-sim | 44 |
+| crm-sim | 42 |
+| ingress | 71 |
+| lists-sim | 42 |
 | mysql | 184 |
-| postgres | 21 |
+| postgres | 23 |
 | wordpress | 71 |
-| **Total** | **363** |
+| **Total** | **434** |
 
 MySQL runs with its performance schema off and a 64 MB buffer pool, because it only serves one small
 site.

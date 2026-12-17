@@ -1,6 +1,46 @@
 name: concord
 
+x-concord: &concord
+  image: concord
+  build:
+    context: ..
+    dockerfile: ops/Dockerfile
+  environment:
+    POSTGRES_HOST: postgres
+    POSTGRES_PORT: 5432
+    POSTGRES_DB: ${POSTGRES_DB:?run make secrets}
+    POSTGRES_USER: ${POSTGRES_USER:?run make secrets}
+    POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run make secrets}
+    CRM_WEBHOOK_SECRET: ${CRM_WEBHOOK_SECRET:?run make secrets}
+    CRM_WEBHOOK_URL: ${CRM_WEBHOOK_URL:?run make secrets}
+    LISTS_CLIENT_STATE: ${LISTS_CLIENT_STATE:?run make secrets}
+    WORDPRESS_SHARED_SECRET: ${WORDPRESS_SHARED_SECRET:?run make secrets}
+
 services:
+  migrate:
+    <<: *concord
+    command: ["alembic", "upgrade", "head"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  ingress:
+    <<: *concord
+    ports:
+      - "127.0.0.1:${CONCORD_PORT:-8000}:8000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/readyz', timeout=3)
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
   postgres:
     image: postgres:16.16-bookworm
     environment:
@@ -68,7 +108,7 @@ services:
     environment:
       CRM_API_TOKEN: ${CRM_API_TOKEN:?run make secrets}
       CRM_WEBHOOK_SECRET: ${CRM_WEBHOOK_SECRET:?run make secrets}
-      CRM_WEBHOOK_URL: ${CRM_WEBHOOK_URL:-}
+      CRM_WEBHOOK_URL: ${CRM_WEBHOOK_URL:?run make secrets}
     ports:
       - "127.0.0.1:${CRM_SIM_PORT:-8081}:8000"
 
