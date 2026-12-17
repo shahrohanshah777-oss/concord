@@ -43,7 +43,8 @@ X-Concord-Signature: sha256=<hex HMAC-SHA256 of "<timestamp>.<body>">
 ```
 
 `event` is `property.updated` or `property.deleted`. A retry keeps its `event_id` and gets a new
-timestamp and signature.
+timestamp and signature. The plugin's connection test sends `{"event": "ping"}`, which is checked and
+answered like any other webhook but not stored.
 
 ### What the sender hears
 

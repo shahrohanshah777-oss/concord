@@ -111,6 +111,10 @@ def test_a_wordpress_webhook_uses_its_own_event_id() -> None:
     assert (event.kind, event.resource_id) == (JobKind.SYNC_RECORD, "12")
 
 
+def test_the_plugins_connection_test_is_accepted_but_has_nothing_to_store() -> None:
+    assert parse_wordpress(b'{"event":"ping"}') == Batch([])
+
+
 @pytest.mark.parametrize(
     "body",
     [

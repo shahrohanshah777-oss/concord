@@ -1,7 +1,8 @@
-"""Stands in for WordPress with the concord-sync plugin, which doesn't exist yet.
+"""Stands in for WordPress with the concord-sync plugin, so that most tests need no PHP.
 
-It implements docs/decisions/0007, and the real plugin has to pass the same contract tests. It sends
-a webhook for every save, including Concord's own, because that is the hardest case for us.
+It implements the part of docs/decisions/0007 that the workers use, and passes the same contract
+tests as the real plugin. Unlike the plugin, it sends a webhook for Concord's own writes as well,
+because that is the hardest case for us.
 """
 
 import hmac
@@ -17,7 +18,7 @@ from fastapi import FastAPI, Request, Response
 from fastapi.responses import JSONResponse
 from pydantic import SecretStr
 
-from concord.adapters.wordpress import API, sign_request
+from concord.adapters.wordpress import API, NOT_FOUND, sign_request
 from concord.ingress.verification import sign_wordpress
 
 OWNED = {"public_description": "", "photo_urls": []}
@@ -93,14 +94,21 @@ class WordPress:
 def create_wordpress(site: WordPress) -> FastAPI:
     app = FastAPI()
 
-    def error(status: int, message: str) -> Response:
+    def error(status: int, message: str, code: str = "concord_error") -> Response:
         headers = {} if site.retry_after is None else {"Retry-After": str(site.retry_after)}
-        return JSONResponse({"message": message}, status, headers)
+        return JSONResponse({"code": code, "message": message}, status, headers)
 
     async def rejection(request: Request) -> Response | None:
         body = await request.body()
         timestamp = request.headers.get("x-concord-timestamp", "0")
-        expected = sign_request(site.secret, timestamp, request.method, request.url.path, body)
+        expected = sign_request(
+            site.secret,
+            timestamp=timestamp,
+            method=request.method,
+            target=request.url.path,
+            key=request.headers.get("idempotency-key", ""),
+            body=body,
+        )
         signature = request.headers.get("x-concord-signature", "")
         if not hmac.compare_digest(signature, expected) or abs(time.time() - int(timestamp)) > 300:
             return error(401, "bad signature")
@@ -114,7 +122,7 @@ def create_wordpress(site: WordPress) -> FastAPI:
         if refused := await rejection(request):
             return refused
         post = site.posts.get(post_id)
-        return post.render() if post else error(404, "no such post")
+        return post.render() if post else error(404, "no such post", NOT_FOUND)
 
     @app.put(API + "/properties/{deal_id}", response_model=None)
     async def put_property(deal_id: str, request: Request) -> Any:

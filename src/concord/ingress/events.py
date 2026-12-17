@@ -76,6 +76,8 @@ def parse_lists(body: bytes, client_state: SecretStr) -> Batch:
 
 def parse_wordpress(body: bytes) -> Batch:
     received = _parse(body)
+    if received == {"event": "ping"}:
+        return Batch([])  # the plugin's connection test: the signature was right, nothing to store
     try:
         webhook = WordPressWebhook.model_validate(received)
     except ValidationError as error:

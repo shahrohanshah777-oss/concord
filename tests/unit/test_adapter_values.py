@@ -62,17 +62,19 @@ def test_a_signature_covers_everything_that_matters() -> None:
         "secret": SecretStr("one-secret-of-16+"),
         "timestamp": "1800000000",
         "method": "PUT",
-        "path": "/properties/1",
+        "target": "/properties/1?x=1",
+        "key": "one",
         "body": b"{}",
     }
     changes: list[dict[str, Any]] = [
         {"secret": SecretStr("another-secret-16+")},
         {"timestamp": "1800000001"},
         {"method": "POST"},
-        {"path": "/properties/2"},
+        {"target": "/properties/1?x=2"},
+        {"key": "two"},
         {"body": b"{ }"},
     ]
 
     signatures = {sign_request(**(request | change)) for change in [{}, *changes]}
 
-    assert len(signatures) == 6
+    assert len(signatures) == 7
