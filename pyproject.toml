@@ -10,6 +10,7 @@ requires-python = "==3.12.*"
 dependencies = [
     "alembic",
     "fastapi",
+    "httpx",
     "psycopg[binary]",
     "pydantic[email]",
     "pydantic-settings",
@@ -19,7 +20,6 @@ dependencies = [
 
 [dependency-groups]
 dev = [
-    "httpx",
     "mypy",
     "pre-commit",
     "pytest",
@@ -61,6 +61,8 @@ select = [
 plugins = ["pydantic.mypy"]
 strict = true
 files = ["src", "simulators", "tests", "migrations"]
+mypy_path = "src"
+explicit_package_bases = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
