@@ -1,0 +1,8 @@
+# Allow-list: nothing (especially .env) reaches a build context unless named here.
+*
+!pyproject.toml
+!uv.lock
+!README.md
+!src/
+!simulators/
+**/__pycache__/
