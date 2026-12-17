@@ -15,6 +15,12 @@ x-concord: &concord
     CRM_WEBHOOK_URL: ${CRM_WEBHOOK_URL:?run make secrets}
     LISTS_CLIENT_STATE: ${LISTS_CLIENT_STATE:?run make secrets}
     WORDPRESS_SHARED_SECRET: ${WORDPRESS_SHARED_SECRET:?run make secrets}
+    CRM_API_URL: http://crm-sim:8000
+    CRM_API_TOKEN: ${CRM_API_TOKEN:?run make secrets}
+    LISTS_API_URL: http://lists-sim:8000
+    LISTS_API_TOKEN: ${LISTS_API_TOKEN:?run make secrets}
+    LISTS_RESOURCE: ${LISTS_RESOURCE:?run make secrets}
+    WORDPRESS_API_URL: http://wordpress
 
 services:
   migrate:
@@ -37,6 +43,24 @@ services:
         - python
         - -c
         - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/readyz', timeout=3)
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  worker:
+    <<: *concord
+    command: ["concord", "worker"]
+    stop_grace_period: 30s # longer than SHUTDOWN_SECONDS, so it can hand back unfinished work
+    restart: unless-stopped
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request; urllib.request.urlopen('http://127.0.0.1:9000/metrics', timeout=3)
       interval: 5s
       timeout: 5s
       retries: 10

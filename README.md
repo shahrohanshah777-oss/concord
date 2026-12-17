@@ -4,9 +4,9 @@ Concord keeps one business object, a property deal, consistent across a CRM, Mic
 WordPress. It is built around the ways webhook integrations fail in practice: events that arrive
 twice, out of order, late or not at all, and targets that throttle or go down.
 
-> **Status: early development.** Concord can receive webhooks: it checks the sender, drops duplicates
-> and stores each event with its job. The workers that act on those jobs are not written yet, so
-> nothing is synced.
+> **Status: early development.** Deals sync between the CRM and Microsoft Lists simulators. The
+> WordPress plugin isn't written yet. Tests use a stand-in for it, and in the running stack every
+> write to WordPress ends in the dead-letter queue. Nightly reconciliation is also still to come.
 > Design decisions are recorded in [docs/decisions](docs/decisions), and the failures it will be
 > tested against are listed in [docs/chaos-scenarios.md](docs/chaos-scenarios.md).
 
@@ -16,7 +16,7 @@ twice, out of order, late or not at all, and targets that throttle or go down.
 |---|---|
 | CRM | [Simulator](simulators/crm_sim/README.md) modelled on HubSpot's public API documentation |
 | Microsoft Lists | [Simulator](simulators/lists_sim/README.md) modelled on the Microsoft Graph documentation |
-| WordPress | Real WordPress in Docker |
+| WordPress | Real WordPress in Docker, but without our plugin so far |
 
 Neither simulator has been compared with the real service yet. Their READMEs list the documented
 behaviour they reproduce and the assumptions behind the rest. [docs/simulators.md](docs/simulators.md)
@@ -55,6 +55,19 @@ make down
 
 `make help` lists every target. All ports are published on `127.0.0.1` only.
 
+The simulators forget everything when they restart, but Concord's database doesn't. Run `make reset`
+to start over with both empty.
+
+Work that failed for good waits in the dead-letter queue until someone decides about it:
+
+```sh
+docker compose --env-file .env -f ops/docker-compose.yml exec worker concord dlq list
+```
+
+`concord dlq show`, `replay` and `discard` work the same way. Replaying writes the deal's current
+values, so an old entry can't undo a newer change
+([why](docs/decisions/0008-delivery-failures.md)).
+
 On Windows, run `make` inside WSL2. If Docker Engine runs inside the WSL distro rather than through
 Docker Desktop, keep a WSL terminal open: WSL shuts an idle distro down, and the containers stop
 with it.
@@ -65,18 +78,19 @@ To scan for secrets and lint on every commit, install the hooks with
 ## Idle memory
 
 `make ram` averages 5 samples after a 60-second settle. This is the middle of three fresh starts,
-which all read the same, on a Ryzen 5 7530U laptop with Docker Engine 29.7 in WSL2. The
+which were within 1 MiB of each other, on a Ryzen 5 7530U laptop with Docker Engine 29.7 in WSL2. The
 first start after building the images can read about 100 MiB higher.
 
 | Container | Idle RAM (MiB) |
 |---|---:|
-| crm-sim | 42 |
-| ingress | 71 |
-| lists-sim | 42 |
+| crm-sim | 45 |
+| ingress | 80 |
+| lists-sim | 45 |
 | mysql | 184 |
-| postgres | 23 |
+| postgres | 42 |
+| worker | 66 |
 | wordpress | 71 |
-| **Total** | **434** |
+| **Total** | **534** |
 
 MySQL runs with its performance schema off and a 64 MB buffer pool, because it only serves one small
 site.
