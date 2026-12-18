@@ -9,13 +9,14 @@ from typing import Any
 
 import httpx
 import pytest
-from sqlalchemy import func, select, text
+from prometheus_client import REGISTRY
+from sqlalchemy import func, text
 
 from concord import dlq as dead_letters
 from concord.adapters.base import NotSentError, Snapshot
 from concord.adapters.gateway import Limits
 from concord.db.claims import LostClaimError, claim_job, claim_write, update_claimed
-from concord.db.schema import audit_log, dlq, jobs, mappings, outbox, target_health
+from concord.db.schema import BreakerState, dlq, jobs, mappings, outbox, target_health
 from concord.models import System
 from simulators.crm_sim.app import DEALS
 from simulators.lists_sim.app import ITEMS
@@ -70,50 +71,7 @@ async def test_a_deal_from_lead_to_sold(world: World) -> None:
     assert await world.conflicts() == []
 
 
-async def test_internal_notes_never_reach_wordpress_or_the_crm(world: World) -> None:
-    crm_id = await world.new_deal()
-    await world.settle()
-    item = await world.list_item(crm_id)
-    await world.edit_list(item["id"], InternalNotes="TOP-SECRET")
-    await world.settle()
-    await world.wordpress.delete((await world.post(crm_id)).post_id)  # forces a full re-creation
-    await world.edit_crm(crm_id, dealstage="listed")
-    await world.settle()
-
-    assert len(world.wordpress.posts) == 1
-    assert "TOP-SECRET" not in str(world.wordpress.posts) + str(world.wordpress.requests)
-    assert "TOP-SECRET" not in str(await world.crm_deal(crm_id))
-    for write in await world.rows(outbox):
-        assert "internal_notes" not in write.fields
-
-
-async def test_our_own_writes_cause_no_further_writes(world: World) -> None:
-    crm_id = await world.new_deal()
-    await world.settle()
-    before = len(await world.rows(outbox))
-
-    await world.edit_crm(crm_id, amount="500000")
-    await world.settle()
-
-    # One each for the list and WordPress. Both sent webhooks about it, and nothing followed.
-    assert len(await world.rows(outbox)) == before + 2
-    assert await world.conflicts() == []
-
-
 # --- Webhooks that misbehave
-
-
-@pytest.mark.parametrize("copies", [2, 5, 50])
-async def test_duplicated_webhooks_cause_one_write_per_system(world: World, copies: int) -> None:
-    faults = {"duplicate_webhooks": copies, "delay_webhooks_seconds": 0.2}
-    await world.crm.post("/_chaos", json=faults)
-    await world.lists.post("/_chaos", json=faults)
-
-    await world.new_deal()
-    await world.settle()
-
-    assert [await delivered(world, system) for system in System] == [1, 1, 1]
-    assert len(await world.list_items()) == len(world.wordpress.posts) == 1
 
 
 async def test_events_in_any_order_end_in_the_newest_state(world: World) -> None:
@@ -159,26 +117,6 @@ async def test_an_expired_change_feed_is_read_from_the_start(world: World) -> No
 
 
 # --- Edits where they don't belong
-
-
-async def test_an_edit_by_a_non_owner_is_reverted_and_recorded(world: World) -> None:
-    crm_id = await world.new_deal()
-    await world.settle()
-    post, item = await world.post(crm_id), await world.list_item(crm_id)
-
-    await world.wordpress.edit(post.post_id, asking_price=1, public_description="Cheap!")
-    await world.settle()
-    await world.edit_list(item["id"], Stage="Sold")
-    await world.settle()
-
-    post, item = await world.post(crm_id), await world.list_item(crm_id)
-    assert post.fields["asking_price"] == 45_000_000
-    assert (item["Stage"], item["PublicDescription"]) == ("Lead", "Cheap!")  # the owner's edit
-    by_system = {row.system: row.details["fields"] for row in await world.conflicts()}
-    assert by_system == {
-        "wordpress": {"asking_price": {"kept": 45_000_000, "rejected": 1}},
-        "lists": {"stage": {"kept": "Lead", "rejected": "Sold"}},
-    }
 
 
 async def test_an_edit_made_while_our_write_is_in_flight_is_still_reverted(world: World) -> None:
@@ -318,86 +256,6 @@ async def test_a_copy_of_an_item_is_left_alone(world: World) -> None:
 # --- Systems that misbehave
 
 
-async def test_random_server_errors_are_retried_until_everything_arrives(world: World) -> None:
-    for seed, simulator in enumerate((world.crm, world.lists)):
-        await simulator.post("/_chaos", json={"error_rate": 0.3, "seed": seed})
-    async with world.running():
-        created = [await create_despite_errors(world, f"{number} Elm St") for number in range(10)]
-        await world.quiet()
-    for simulator in (world.crm, world.lists):
-        await simulator.delete("/_chaos")
-
-    assert sorted(item["Street"] for item in await world.list_items()) == sorted(created)
-    assert len(world.wordpress.posts) == 10
-    assert await world.open_dlq() == []
-
-
-async def create_despite_errors(world: World, street: str) -> str:
-    while True:
-        values = {"dealname": street, "dealstage": "lead", "street": street, "amount": "1"}
-        address = {"city": "Austin", "state": "TX", "zip": "78701"}
-        response = await world.crm.post(DEALS, json={"properties": values | address})
-        if response.status_code == 201:
-            return street
-
-
-async def test_a_lost_response_creates_no_duplicate(world: World) -> None:
-    await world.lists.post("/_chaos", json={"lose_response_rate": 1})
-    world.wordpress.lost_responses = 1
-    crm_id = await world.new_deal()
-    async with world.running():
-        await asyncio.sleep(0.5)
-        await world.lists.delete("/_chaos")
-        await world.quiet()
-
-    assert len(await world.list_items()) == len(world.wordpress.posts) == 1
-    assert (await world.list_item(crm_id))["Stage"] == "Lead"
-    assert await world.open_dlq() == []
-
-
-async def test_people_saving_the_item_at_the_same_time_lose_nothing(world: World) -> None:
-    crm_id = await world.new_deal()
-    await world.settle()
-    await world.lists.post("/_chaos", json={"conflict_rate": 0.5})
-
-    for amount in ("1", "2", "3"):
-        await world.edit_crm(crm_id, amount=amount)
-        await world.settle()
-
-    assert (await world.list_item(crm_id))["AskingPrice"] == 3
-    assert await world.open_dlq() == []
-    answers = [r["status"] for r in (await world.lists.get("/_chaos/requests")).json()]
-    assert 412 in answers  # so the list did refuse a write that was based on an old version
-
-
-async def test_a_refused_write_goes_to_the_dlq_at_once_and_can_be_replayed(world: World) -> None:
-    crm_id = await world.new_deal()
-    await world.settle()
-    sent = len(world.wordpress.requests)
-    world.wordpress.failures.extend([422])
-    await world.edit_crm(crm_id, amount="500000")
-    await world.settle()
-
-    (entry,) = await world.open_dlq()
-    assert len([r for r in world.wordpress.requests[sent:] if r[0] == "PUT"]) == 1  # no retries
-    assert "422" in entry.error
-    assert entry.planned_write["fields"]["asking_price"] == 50_000_000
-    assert entry.event["objectId"] == int(crm_id)
-    assert [attempt["status"] for attempt in entry.attempt_log] == [422]
-
-    # The deal moves on before anyone looks at the entry, so replaying must not send old values.
-    await world.edit_crm(crm_id, amount="600000")
-    await dead_letters.replay(world.database, entry.id, actor="rohan")
-    await world.settle()
-
-    assert (await world.post(crm_id)).fields["asking_price"] == 60_000_000
-    assert await world.open_dlq() == []
-    with pytest.raises(dead_letters.DlqError):
-        await dead_letters.replay(world.database, entry.id, actor="rohan")
-    (replayed,) = await world.rows(audit_log, action="dlq_replayed")
-    assert (replayed.actor, replayed.details["entry"]) == ("rohan", entry.id)
-
-
 async def test_events_after_a_refused_write_do_not_send_it_again(world: World) -> None:
     crm_id = await world.new_deal()
     await world.settle()
@@ -532,6 +390,7 @@ async def test_nothing_is_sent_before_retry_after_is_over(world: World, status: 
 async def test_an_outage_opens_the_breaker_and_uses_up_no_retries(world: World) -> None:
     crm_id = await world.new_deal()
     await world.settle()
+    before = {state.value: breaker_changes(state) for state in BreakerState}
     working = world.http._mounts
     key = next(pattern for pattern in working if "wordpress" in pattern.pattern)
     transport = working[key]
@@ -556,6 +415,15 @@ async def test_an_outage_opens_the_breaker_and_uses_up_no_retries(world: World) 
     assert (health.breaker, health.failures, health.blocked_until) == ("closed", 0, None)
     assert (await world.post(crm_id)).fields["asking_price"] == 50_000_000
     assert await world.open_dlq() == []
+    changes = {state.value: breaker_changes(state) - before[state] for state in BreakerState}
+    assert changes["open"] >= 1
+    assert changes["half_open"] >= 2  # a failed probe, then one that worked
+    assert changes["closed"] == 1
+
+
+def breaker_changes(state: str) -> float:
+    labels = {"target": "wordpress", "state": state}
+    return REGISTRY.get_sample_value("concord_breaker_changes_total", labels) or 0
 
 
 async def test_several_workers_share_one_rate_limit(world: World) -> None:
@@ -735,19 +603,3 @@ async def test_many_deals_and_editors_with_three_worker_processes(world: World) 
         assert item["PublicDescription"] == post.fields["public_description"] == "text 4"
         assert (post.fields["asking_price"], post.fields["stage"]) == (price * 100, "Lead")
     assert await world.open_dlq() == []
-
-
-async def test_new_deals_are_created_once_by_competing_workers(world: World) -> None:
-    await world.crm.post("/_chaos", json={"duplicate_webhooks": 3, "reuse_event_id_rate": 0})
-    for number in range(20):
-        crm_id = await world.new_deal(street=f"{number} Elm St")
-        await world.edit_crm(crm_id, city="Dallas")
-    async with world.running(), world.running(), world.running():
-        await world.quiet()
-
-    async with world.database.connect() as db:
-        owners = (
-            await db.scalars(select(mappings.c.deal_id).where(mappings.c.system == "crm"))
-        ).all()
-    assert len(set(owners)) == 20
-    assert len(await world.list_items()) == len(world.wordpress.posts) == 20

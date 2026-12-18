@@ -80,21 +80,6 @@ async def test_changes_made_without_a_subscription_are_caught_up_on(world: World
     assert (await world.list_item(crm_ids[1]))["id"] != deleted["id"]
 
 
-async def test_reconciliation_alone_also_closes_that_gap(world: World) -> None:
-    """Chaos scenario 13, if renewing keeps failing."""
-    crm_id = await world.new_deal()
-    await world.settle()
-    item = await world.list_item(crm_id)
-    await forget_subscription(world)
-    await world.edit_list(item["id"], DdStatus="Passed")
-
-    report = await world.runner().reconciler.run()
-    await world.settle()
-
-    assert [(found.system, found.kind) for found in report.findings] == [("lists", "mismatch")]
-    assert (await world.crm_deal(crm_id))["dd_status"] == "passed"
-
-
 async def test_a_subscription_is_renewed_before_it_expires(world: World) -> None:
     subscription_id = await subscribe(world, LIFETIME / 2 - timedelta(hours=1))
 

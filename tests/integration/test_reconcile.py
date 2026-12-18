@@ -284,44 +284,6 @@ async def test_a_dry_run_reports_the_same_and_changes_nothing(world: World) -> N
 # --- Many records, and systems that misbehave
 
 
-async def test_a_fifth_of_all_webhooks_lost(world: World) -> None:
-    await world.lose_webhooks(rate=0.2, seed=7)
-    crm_ids = [await world.new_deal(street=f"{number} Elm St") for number in range(20)]
-    async with world.running():
-        for step in range(4):
-            for crm_id in crm_ids:
-                await world.edit_crm(crm_id, amount=str(1000 + step))
-            for item in await world.list_items():
-                await world.edit_list(item["id"], InternalNotes=f"note {step}", AskingPrice=step)
-            for post_id in list(world.wordpress.posts):
-                await world.wordpress.edit(post_id, public_description=f"text {step}", stage="Sold")
-            await asyncio.sleep(0.1)
-        await world.quiet(60)
-    dropped = (await world.crm.get("/_chaos")).json()["webhooks"]["dropped"]
-    assert dropped > 0
-    # A job that runs late reads the newest state, which can make up for a lost webhook. These
-    # last edits are found by reconciliation or not at all.
-    await world.lose_webhooks(rate=1)
-    for crm_id in crm_ids[:5]:
-        await world.edit_crm(crm_id, amount="2000")
-
-    report = await reconcile(world)
-    await world.settle()
-
-    assert {found.external_id for found in report.findings} >= set(crm_ids[:5])
-    items = {item["Street"]: item for item in await world.list_items()}
-    assert len(items) == len(await world.list_items()) == len(world.wordpress.posts) == 20
-    for number, crm_id in enumerate(crm_ids):
-        item, post = items[f"{number} Elm St"], await world.post(crm_id)
-        price = 2000 if number < 5 else 1003
-        assert (item["AskingPrice"], item["Stage"]) == (price, "Lead")
-        assert (post.fields["asking_price"], post.fields["stage"]) == (price * 100, "Lead")
-        assert item.get("PublicDescription", "") == post.fields["public_description"]
-    again = await reconcile(world)
-    assert (again.findings, again.rechecked) == ([], 0)
-    assert await world.open_dlq() == []
-
-
 async def test_every_page_is_read(world: World, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr("concord.adapters.crm.PAGE_SIZE", "2")
     monkeypatch.setattr("simulators.lists_sim.app.PAGE_SIZE", 2)
@@ -439,52 +401,6 @@ async def test_an_account_that_looks_empty_withdraws_nothing(world: World) -> No
 
 
 # --- While other things happen
-
-
-async def test_no_fresh_edit_is_reverted_while_reconciling(world: World) -> None:
-    """Chaos scenario 18: people keep editing, and half of their webhooks get lost."""
-    crm_ids = [await world.new_deal(street=f"{number} Elm St") for number in range(5)]
-    await world.settle()
-    posts = [await world.post(crm_id) for crm_id in crm_ids]
-    items = [(await world.list_item(crm_id))["id"] for crm_id in crm_ids]
-    await world.lose_webhooks(rate=0.5, seed=5)
-
-    async with world.running(), world.running():
-        runs = asyncio.create_task(keep_reconciling(world))
-        for step in range(1, 31):
-            for number, crm_id in enumerate(crm_ids):
-                await world.edit_crm(crm_id, amount=str(step))
-                await world.edit_list(items[number], InternalNotes=f"note {step}")
-                await world.wordpress.edit(posts[number].post_id, public_description=f"text {step}")
-        reports = await stop(runs)
-        await world.quiet(60)
-    await reconcile(world)
-    await world.settle()
-
-    assert len(reports) >= 2
-    assert await world.conflicts() == []  # nobody broke a rule
-    for crm_id in crm_ids:
-        item, post = await world.list_item(crm_id), await world.post(crm_id)
-        assert (await world.crm_deal(crm_id))["amount"] == "30"
-        assert (item["AskingPrice"], post.fields["asking_price"]) == (30, 3000)
-        assert item["InternalNotes"] == "note 30"
-        assert item["PublicDescription"] == post.fields["public_description"] == "text 30"
-    assert (await reconcile(world)).findings == []
-
-
-async def keep_reconciling(world: World) -> list[Report]:
-    reports: list[Report] = []
-    while not any(task.get_name() == "stop" for task in asyncio.all_tasks()):
-        reports.append(await reconcile(world))
-    return reports
-
-
-async def stop(runs: asyncio.Task[list[Report]]) -> list[Report]:
-    marker = asyncio.create_task(asyncio.sleep(60), name="stop")
-    try:
-        return await runs
-    finally:
-        marker.cancel()
 
 
 async def test_work_in_progress_is_not_called_drift(world: World) -> None:

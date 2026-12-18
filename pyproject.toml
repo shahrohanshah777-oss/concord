@@ -26,6 +26,7 @@ concord = "concord.cli:app"
 
 [dependency-groups]
 dev = [
+    "hypothesis>=6.177.1",
     "mypy",
     "pre-commit",
     "pytest",
@@ -79,4 +80,8 @@ xfail_strict = true
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 filterwarnings = ["error"]
-markers = ["integration: needs the Docker Compose stack to be running (make up)"]
+markers = [
+    "integration: needs the Docker Compose stack to be running (make up)",
+    "property: random histories checked against the oracle (make test-property)",
+    "chaos: the named scenarios of docs/chaos-scenarios.md (make test-chaos)",
+]

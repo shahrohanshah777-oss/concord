@@ -56,6 +56,13 @@ test: ## Run the tests that need no running services
 test-integration: ## Run the tests that need the stack (make up)
 	uv run --frozen pytest -m integration
 
+test-chaos: ## Run the chaos scenarios only; CHAOS_FULL=1 gives them their full durations
+	uv run --frozen pytest -m chaos
+
+test-property: ## Run the convergence test only; HYPOTHESIS_PROFILE=nightly runs 300 histories
+	uv run --frozen pytest -m property
+	@cat reports/convergence-$${HYPOTHESIS_PROFILE:-pr}.json
+
 test-php: ## Run the WordPress plugin's tests, which need Docker only
 	$(PHP_TESTS) run --build --rm phpunit; status=$$?; $(PHP_TESTS) down; exit $$status
 
