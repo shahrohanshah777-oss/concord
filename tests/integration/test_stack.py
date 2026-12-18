@@ -112,8 +112,9 @@ def test_reconciling_repairs_a_change_that_nobody_reported(stack: Stack) -> None
     done = subprocess.run(command, capture_output=True, text=True, timeout=120, check=False)  # noqa: S603
 
     assert done.returncode == 0, done.stderr
-    (found,) = [line for line in done.stdout.splitlines() if f"| crm | {crm_id} |" in line]
-    assert "42500000, but 45000000 in Concord" in found
+    found = [line for line in done.stdout.splitlines() if f"| crm | {crm_id} |" in line]
+    assert len(found) == 1, done.stdout
+    assert "42500000, but 45000000 in Concord" in found[0]
     wait_until(lambda: "$425,000" in stack.page(street).text)
     wait_until(lambda: (stack.list_item(street) or {}).get("AskingPrice") == 425_000)
 
