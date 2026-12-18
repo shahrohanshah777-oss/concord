@@ -299,17 +299,23 @@ async def test_a_fifth_of_all_webhooks_lost(world: World) -> None:
         await world.quiet(60)
     dropped = (await world.crm.get("/_chaos")).json()["webhooks"]["dropped"]
     assert dropped > 0
+    # A job that runs late reads the newest state, which can make up for a lost webhook. These
+    # last edits are found by reconciliation or not at all.
+    await world.lose_webhooks(rate=1)
+    for crm_id in crm_ids[:5]:
+        await world.edit_crm(crm_id, amount="2000")
 
     report = await reconcile(world)
     await world.settle()
 
-    assert report.findings
+    assert {found.external_id for found in report.findings} >= set(crm_ids[:5])
     items = {item["Street"]: item for item in await world.list_items()}
     assert len(items) == len(await world.list_items()) == len(world.wordpress.posts) == 20
     for number, crm_id in enumerate(crm_ids):
         item, post = items[f"{number} Elm St"], await world.post(crm_id)
-        assert (item["AskingPrice"], item["Stage"]) == (1003, "Lead")
-        assert (post.fields["asking_price"], post.fields["stage"]) == (100_300, "Lead")
+        price = 2000 if number < 5 else 1003
+        assert (item["AskingPrice"], item["Stage"]) == (price, "Lead")
+        assert (post.fields["asking_price"], post.fields["stage"]) == (price * 100, "Lead")
         assert item.get("PublicDescription", "") == post.fields["public_description"]
     again = await reconcile(world)
     assert (again.findings, again.rechecked) == ([], 0)
