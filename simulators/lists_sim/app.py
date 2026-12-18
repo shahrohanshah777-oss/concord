@@ -63,7 +63,8 @@ class NewItem(BaseModel):
 
 class HumanEdit(BaseModel):
     id: str
-    fields: dict[str, Value]
+    fields: dict[str, Value] = {}
+    delete: bool = False  # the person deletes the item instead
 
 
 class HumanEdits(BaseModel):
@@ -250,7 +251,10 @@ def create_app(
 
     @app.get(ITEMS + "/{item_id}")
     async def get_item(item_id: str, expand: str | None = None) -> dict[str, Any]:
-        return render(get_or_404(item_id), expand)
+        item = get_or_404(item_id)
+        if item.before and faults.happens(faults.active.stale_read_rate):
+            item = item.before
+        return render(item, expand)
 
     @app.patch(ITEMS + "/{item_id}/fields")
     async def update_fields(
@@ -299,7 +303,7 @@ def create_app(
         faults.set(body)
         return body
 
-    @app.post("/_chaos/human-edits")
+    @app.post("/_chaos/human-edits", response_model_exclude_unset=True)
     async def human_edits(body: HumanEdits) -> list[HumanEdit]:
         """Edit items as a person in the Lists app would. Returns the edits in order."""
         edits = list(body.edits)
@@ -308,7 +312,11 @@ def create_app(
             item_id = str(faults.random.choice(items).id)
             edits.append(HumanEdit(id=item_id, fields=random_edit(faults.random)))
         for edit in edits:
-            store.update(get_or_404(edit.id), checked(edit.fields), by_user=True)
+            item = get_or_404(edit.id)
+            if edit.delete:
+                store.delete(item)
+            else:
+                store.update(item, checked(edit.fields), by_user=True)
             subscriptions.notify(courier)
         return edits
 

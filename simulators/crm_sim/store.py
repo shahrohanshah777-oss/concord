@@ -51,6 +51,7 @@ class Deal:
     properties: dict[str, str]
     created: datetime
     updated: datetime
+    before: "Deal | None" = None  # as it was before its last change, for stale reads
 
     def all_properties(self) -> dict[str, str]:
         return self.properties | {
@@ -109,6 +110,7 @@ class DealStore:
         """Apply the changes and return only those that altered something. "" clears a value."""
         changed = {k: v for k, v in changes.items() if deal.properties.get(k, "") != v}
         if changed:
+            deal.before = Deal(deal.id, deal.properties, deal.created, deal.updated)
             merged = deal.properties | changed
             deal.properties = {name: value for name, value in merged.items() if value}
             deal.updated = datetime.now(UTC)

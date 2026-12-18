@@ -65,7 +65,9 @@ class Courier[E, F: Faults]:
         reorder_window = self._faults.active.reorder_window_seconds
         await asyncio.sleep(max(BATCH_WINDOW_SECONDS, reorder_window))
         events, self._buffer = self._buffer, []
-        if reorder_window:
+        if reorder_window and self._faults.active.newest_first:
+            events.reverse()
+        elif reorder_window:
             self._faults.random.shuffle(events)
         for start in range(0, len(events), self._batch_size):
             self._start(self._deliver(events[start : start + self._batch_size]))

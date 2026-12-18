@@ -23,6 +23,7 @@ class Faults(BaseModel):
     drop_webhooks_rate: Rate = 0
     delay_webhooks_seconds: Seconds = 0  # each copy waits a random time up to this
     reorder_window_seconds: Seconds = 0  # collect events for this long, then shuffle them
+    newest_first: bool = False  # in that window, reverse them instead of shuffling
 
     # API responses
     throttle_seconds: Seconds = 0  # answer 429 to everything, starting now
@@ -31,6 +32,9 @@ class Faults(BaseModel):
     lose_response_rate: Rate = 0  # do the write, then answer 504 as if the response got lost
     slow_rate: Rate = 0
     slow_seconds: Seconds = 0  # longer than the client's timeout makes this a timeout
+    # Answer a read of one record with the record as it was before its last change, as a lagging
+    # read replica would.
+    stale_read_rate: Rate = 0
 
 
 class FaultInjector[F: Faults]:

@@ -255,3 +255,24 @@ async def test_requests_cost_the_documented_resource_units(lists: Simulator) -> 
 
     assert response.status_code == 429
     assert 0 < int(response.headers["retry-after"]) <= 60
+
+
+async def test_a_stale_read_returns_the_item_as_it_was_before_its_last_change(
+    lists: Simulator,
+) -> None:
+    item = await create(lists, City="Before")
+    await lists.api.patch(f"{ITEMS}/{item['id']}/fields", json={"City": "After"})
+    await lists.faults(stale_read_rate=1)
+
+    assert (await get(lists, item["id"]))["fields"]["City"] == "Before"
+
+
+async def test_people_can_delete_items(lists: Simulator) -> None:
+    item = await create(lists)
+
+    response = await lists.api.post(
+        "/_chaos/human-edits", json={"edits": [{"id": item["id"], "delete": True}]}
+    )
+
+    assert response.status_code == 200, response.text
+    assert (await lists.api.get(f"{ITEMS}/{item['id']}")).status_code == 404

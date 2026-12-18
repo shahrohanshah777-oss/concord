@@ -1,6 +1,6 @@
 """List items, their columns, and the change feed behind the delta endpoint."""
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import UTC, date, datetime, timedelta
 from itertools import count
 from random import Random
@@ -56,6 +56,7 @@ class Item:
     version: int = 1
     deleted: bool = False
     guid: str = field(default_factory=lambda: str(uuid4()).upper())
+    before: "Item | None" = None  # as it was before its last change, for stale reads
 
     @property
     def etag(self) -> str:
@@ -97,6 +98,7 @@ class ItemStore:
 
     def update(self, item: Item, changes: dict[str, Value], *, by_user: bool) -> None:
         """Every save counts as a change, even one that leaves all values as they were."""
+        item.before = replace(item, before=None)
         item.fields = _without_empty(item.fields | changes)
         item.modified = datetime.now(UTC)
         item.modified_by = PERSON if by_user else APPLICATION

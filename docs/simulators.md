@@ -32,10 +32,12 @@ random choices, as long as requests arrive in the same order.
 | `drop_webhooks_rate` | Never send this share of events |
 | `delay_webhooks_seconds` | Hold each event for a random time up to this |
 | `reorder_window_seconds` | Collect events for this long, then shuffle them |
+| `newest_first` | In that window, reverse the events instead of shuffling them |
 | `throttle_seconds` | Answer 429 to everything for this long |
 | `error_rate`, `error_status` | Fail this share of requests with 500, 502 or 503, before doing anything |
 | `lose_response_rate` | Do the write, then answer 504 |
 | `slow_rate`, `slow_seconds` | Delay this share of responses; longer than the client's timeout makes it a timeout |
+| `stale_read_rate` | Answer this share of reads of one record with the record as it was before its last change, as a lagging read replica would |
 | `reuse_event_id_rate` (CRM) | Give this share of events the same `eventId` as the previous event |
 | `conflict_rate` (Lists) | Let someone else save the item just before a write that uses `If-Match` |
 

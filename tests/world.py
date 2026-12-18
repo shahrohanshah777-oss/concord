@@ -140,8 +140,9 @@ class World:
             return list(await db.execute(query))
 
     async def new_deal(self, **properties: str) -> str:
-        """Create a deal in the CRM and return its id there."""
-        response = await self.crm.post(DEALS, json={"properties": DEAL | properties})
+        """A person creates a deal in the CRM. Returns its id there."""
+        deal = {"properties": DEAL | properties}
+        response = await self.crm.post("/_chaos/human-creates", json=deal)
         assert response.status_code == 201, response.text
         return str(response.json()["id"])
 

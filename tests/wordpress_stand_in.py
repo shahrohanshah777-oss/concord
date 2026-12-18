@@ -57,6 +57,11 @@ class WordPress:
     retry_after: int | None = None
     largest_page: int = 100
     _loses: Callable[[], bool] = lambda: False
+    # Random faults, like the simulators': the share of requests that fail before doing
+    # anything, and of writes whose response gets lost.
+    error_rate: float = 0
+    lose_response_rate: float = 0
+    _random: Random = field(default_factory=Random)
     _answers: dict[str, dict[str, Any]] = field(default_factory=dict)
     _next_id: int = 1
 
@@ -66,6 +71,13 @@ class WordPress:
     def lose_webhooks(self, rate: float, seed: int = 0) -> None:
         random = Random(seed)  # noqa: S311  # repeatable on purpose
         self._loses = lambda: random.random() < rate
+
+    def fail_randomly(self, error_rate: float, lose_response_rate: float, seed: int = 0) -> None:
+        self.error_rate, self.lose_response_rate = error_rate, lose_response_rate
+        self._random = Random(seed)  # noqa: S311  # repeatable on purpose
+
+    def happens(self, rate: float) -> bool:
+        return rate > 0 and self._random.random() < rate
 
     async def edit(self, post_id: int, **changes: Any) -> None:
         """A person saves the post in wp-admin."""
@@ -125,6 +137,8 @@ def create_wordpress(site: WordPress) -> FastAPI:
         site.requests.append((request.method, request.url.path, body.decode()))
         if site.failures:
             return error(site.failures.popleft(), "injected failure")
+        if site.happens(site.error_rate):
+            return error(503, "injected failure")
         return None
 
     @app.get(API + "/posts/{post_id}", response_model=None)
@@ -153,8 +167,8 @@ def create_wordpress(site: WordPress) -> FastAPI:
         if set(body["fields"]) != SYNCED or not set(body["on_create"]) <= set(OWNED):
             return error(400, "unexpected fields")
         answer = await site.upsert(deal_id, body, key)
-        if site.lost_responses:
-            site.lost_responses -= 1
+        if site.lost_responses or site.happens(site.lose_response_rate):
+            site.lost_responses = max(0, site.lost_responses - 1)
             return error(504, "gateway timeout")
         return answer
 

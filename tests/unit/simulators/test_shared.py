@@ -52,6 +52,15 @@ async def test_reordering_changes_the_order_and_loses_nothing(crm: Simulator) ->
     assert sorted(received) == created
 
 
+async def test_newest_first_reverses_each_window(crm: Simulator) -> None:
+    await crm.faults(reorder_window_seconds=0.1, newest_first=True)
+    created = [int(await create(crm)) for _ in range(5)]
+
+    received = event_order(await crm.webhooks())
+
+    assert received == created[::-1]
+
+
 async def test_delayed_webhooks_arrive_later(crm: Simulator) -> None:
     await crm.faults(delay_webhooks_seconds=0.3, seed=1)
     started = time.monotonic()

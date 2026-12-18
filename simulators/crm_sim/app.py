@@ -53,7 +53,8 @@ class PropertiesBody(BaseModel):
 
 class HumanEdit(BaseModel):
     id: str
-    properties: dict[str, str]
+    properties: dict[str, str] = {}
+    delete: bool = False  # the person deletes the deal instead
 
 
 class HumanEdits(BaseModel):
@@ -63,6 +64,12 @@ class HumanEdits(BaseModel):
 
     edits: list[HumanEdit] = []
     random: Annotated[int, Field(ge=0, le=10_000)] = 0
+
+
+class HumanCreate(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    properties: dict[str, str]
 
 
 def create_app(
@@ -178,7 +185,10 @@ def create_app(
         properties: str | None = None,
         id_property: Annotated[str | None, Query(alias="idProperty")] = None,
     ) -> dict[str, Any]:
-        return render(get_or_404(deal_id, id_property), properties)
+        deal = get_or_404(deal_id, id_property)
+        if deal.before and faults.happens(faults.active.stale_read_rate):
+            deal = deal.before
+        return render(deal, properties)
 
     @app.patch(DEALS + "/{deal_id}")
     async def update_deal(
@@ -202,7 +212,7 @@ def create_app(
         faults.set(body)
         return body
 
-    @app.post("/_chaos/human-edits")
+    @app.post("/_chaos/human-edits", response_model_exclude_unset=True)
     async def human_edits(body: HumanEdits) -> list[HumanEdit]:
         """Edit deals as a person in the CRM's own screens would. Returns the edits in order."""
         edits = list(body.edits)
@@ -210,8 +220,18 @@ def create_app(
             deal_id = faults.random.choice(list(store.deals))
             edits.append(HumanEdit(id=deal_id, properties=random_edit(faults.random)))
         for edit in edits:
-            apply(get_or_404(edit.id, None), edit.properties, by_user=True)
+            deal = get_or_404(edit.id, None)
+            if edit.delete:
+                store.delete(deal)
+                announce("deal.deletion", deal)
+            else:
+                apply(deal, edit.properties, by_user=True)
         return edits
+
+    @app.post("/_chaos/human-creates", status_code=201)
+    async def human_create(body: HumanCreate) -> dict[str, Any]:
+        """Create a deal as a person would, past the injected API faults."""
+        return await create_deal(PropertiesBody(properties=body.properties))
 
     @app.post("/_chaos/reset", status_code=204)
     async def reset() -> None:

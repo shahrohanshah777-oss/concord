@@ -186,3 +186,38 @@ async def test_throttling_has_no_retry_after_because_hubspot_documents_none(
     assert response.status_code == 429
     assert response.json()["policyName"] == "SECONDLY"
     assert "retry-after" not in response.headers
+
+
+async def test_people_can_create_and_delete_deals_despite_injected_errors(
+    crm: Simulator,
+) -> None:
+    await crm.faults(error_rate=1)
+    created = await crm.api.post(
+        "/_chaos/human-creates", json={"properties": {"dealname": "1 Oak St", "dealstage": "lead"}}
+    )
+    deal_id = created.json()["id"]
+    await crm.faults()  # cleared, to read
+
+    deleted = await crm.api.post(
+        "/_chaos/human-edits", json={"edits": [{"id": deal_id, "delete": True}]}
+    )
+
+    assert created.status_code == 201
+    assert deleted.json() == [{"id": deal_id, "delete": True}]
+    assert (await crm.api.get(f"{DEALS}/{deal_id}")).status_code == 404
+    events = [event for batch in await crm.webhooks() for event in batch]
+    assert [event["subscriptionType"] for event in events][-1] == "deal.deletion"
+
+
+async def test_a_stale_read_returns_the_deal_as_it_was_before_its_last_change(
+    crm: Simulator,
+) -> None:
+    deal_id = await create(crm, amount=100)
+    await update(crm, deal_id, amount=200)
+    await crm.faults(stale_read_rate=1)
+
+    stale = (await crm.api.get(f"{DEALS}/{deal_id}", params={"properties": "amount"})).json()
+    listed = (await crm.api.get(DEALS, params={"properties": "amount"})).json()
+
+    assert stale["properties"]["amount"] == "100"
+    assert listed["results"][0]["properties"]["amount"] == "200"  # lists stay current
