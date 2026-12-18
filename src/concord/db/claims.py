@@ -4,7 +4,7 @@ Each claim has a unique token. Before saving a result, a worker checks that the 
 token, so one that was frozen for longer than its lease can't overwrite its successor's work.
 """
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime
 from typing import Any
 from uuid import UUID, uuid4
@@ -31,6 +31,7 @@ class Job:
     attempts: int
     attempt_log: list[Fields]
     claimed_by: str
+    min_version: int | None
     claimed_at: datetime
 
 
@@ -113,14 +114,20 @@ async def claim_job(engine: AsyncEngine, worker: str, lease_seconds: float) -> J
             ).one_or_none()
             if claimed is None:
                 continue
-            await _absorb(db, found)
+            job = Job(*claimed)
+            expected = await _absorb(db, found)
+            if expected is not None and (job.min_version or 0) < expected:
+                await db.execute(
+                    update(jobs).where(jobs.c.id == job.id).values(min_version=expected)
+                )
+                job = replace(job, min_version=expected)
             await db.commit()
-            return Job(*claimed)
+            return job
 
 
-async def _absorb(db: AsyncConnection, job: Any) -> None:
+async def _absorb(db: AsyncConnection, job: Any) -> int | None:
     """Finish the other waiting jobs for this record. We are about to read its current state, which
-    includes whatever those jobs were about."""
+    includes whatever those jobs were about. Returns the newest version they expected to read."""
     waiting = (
         select(jobs.c.id)
         .where(
@@ -132,11 +139,13 @@ async def _absorb(db: AsyncConnection, job: Any) -> None:
         )
         .with_for_update(skip_locked=True)
     )
-    await db.execute(
+    absorbed = await db.execute(
         update(jobs)
         .where(jobs.c.id.in_(waiting))
         .values(state=JobState.DONE, finished_at=func.now(), absorbed_by=job.id)
+        .returning(jobs.c.min_version)
     )
+    return max((version for (version,) in absorbed if version is not None), default=None)
 
 
 async def claim_write(engine: AsyncEngine, worker: str, lease_seconds: float) -> Write | None:
@@ -185,6 +194,7 @@ _JOB_COLUMNS = (
     "attempts",
     "attempt_log",
     "claimed_by",
+    "min_version",
 )
 _WRITE_COLUMNS = (
     "id",

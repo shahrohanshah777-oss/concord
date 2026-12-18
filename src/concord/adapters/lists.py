@@ -19,6 +19,7 @@ EDIT_CONFLICT_ATTEMPTS = 3
 @dataclass(frozen=True)
 class Changes:
     item_ids: list[str]
+    versions: dict[str, int]  # of the items that still exist: at least this new
     cursor: str  # the link to continue from, to be followed exactly as received
     more: bool
 
@@ -74,6 +75,11 @@ class ListsAdapter:
         next_page = page.get("@odata.nextLink")
         return Changes(
             [str(item["id"]) for item in page["value"]],
+            {
+                str(item["id"]): _version(item)
+                for item in page["value"]
+                if "lastModifiedDateTime" in item
+            },
             cursor=next_page or page["@odata.deltaLink"],
             more=next_page is not None,
         )
@@ -143,11 +149,16 @@ def _subscription(body: Any) -> Subscription:
     return Subscription(body["id"], datetime.fromisoformat(body["expirationDateTime"]))
 
 
+def _version(item: Any) -> int:
+    # Whole seconds, as Graph gives them. Two changes in the same second have the same version.
+    return int(datetime.fromisoformat(item["lastModifiedDateTime"]).timestamp())
+
+
 def _snapshot(item: Any) -> Snapshot:
     columns = item["fields"]
     return Snapshot(
         external_id=str(item["id"]),
-        version=int(datetime.fromisoformat(item["lastModifiedDateTime"]).timestamp()),
+        version=_version(item),
         deal_id=to_uuid(columns.get("ConcordDealId")),
         fields={
             "address": {

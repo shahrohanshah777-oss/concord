@@ -126,16 +126,18 @@ class Reconciler:
                     moving = ours.touched_at is not None and ours.touched_at >= since
                 else:
                     moving = doubtful  # it may be what our own write has just created
+                # A job reads the record again before acting. It must not take an older copy for it.
+                seen = snapshot.version
                 if moving or record in queued or not verdict.findings:
                     report.rechecked += 1
-                    await self._repair(db, report, JobKind.SYNC_RECORD, system, record)
+                    await self._repair(db, report, JobKind.SYNC_RECORD, system, record, seen)
                     continue
 
                 report.findings += verdict.findings
                 if JobKind.SYNC_RECORD in verdict.jobs:
                     if verdict.forget_version and ours is not None and not report.dry_run:
                         await _forget_version(db, system, ours)
-                    await self._repair(db, report, JobKind.SYNC_RECORD, system, record)
+                    await self._repair(db, report, JobKind.SYNC_RECORD, system, record, seen)
                 if JobKind.PUSH_RECORD in verdict.jobs and ours is not None:
                     deal_id = str(ours.deal.deal_id)
                     await self._repair(db, report, JobKind.PUSH_RECORD, system, deal_id)
@@ -189,10 +191,16 @@ class Reconciler:
                     await self._repair(db, report, JobKind.PUSH_RECORD, system, str(row.deal_id))
 
     async def _repair(
-        self, db: AsyncConnection, report: Report, kind: JobKind, system: System, record: str
+        self,
+        db: AsyncConnection,
+        report: Report,
+        kind: JobKind,
+        system: System,
+        record: str,
+        seen: int | None = None,
     ) -> None:
         if not report.dry_run:
-            await queue_job(db, kind, system, record, report.correlation_id)
+            await queue_job(db, kind, system, record, report.correlation_id, min_version=seen)
 
     async def _start(self, *, dry_run: bool) -> Report:
         correlation_id = uuid4()

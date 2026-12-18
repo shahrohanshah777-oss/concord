@@ -158,6 +158,9 @@ jobs = Table(
     Column("attempt_log", JSONB, nullable=False, server_default=text("'[]'::jsonb")),
     # Another job for the same record that started later, and so already covered this one.
     Column("absorbed_by", ForeignKey("jobs.id")),
+    # The record is known to be at least this new, because a scan or a change feed saw it. A read
+    # that returns an older version came from a copy that lags behind, and is tried again (0011).
+    Column("min_version", BigInteger),
     _timestamp("run_after"),
     Column("claimed_by", Text),
     Column("claimed_until", DateTime(timezone=True)),

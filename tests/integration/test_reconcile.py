@@ -680,3 +680,50 @@ async def test_the_rate_limit_also_applies_to_reconciliation(world: World) -> No
     assert report.errors == {}
     assert asyncio.get_running_loop().time() - started >= 0.35  # four pages: two, then 5 per second
     assert report.findings == []
+
+
+# --- Copies that lag behind
+
+
+async def stale_job(world: World, runner: Any, source: str) -> Any:
+    """Work until a job for `source` has failed once, and return it."""
+    async with asyncio.timeout(10):
+        while True:
+            await runner.processor.run_next("w")
+            failed = [job for job in await world.rows(jobs, source=source) if job.attempts]
+            if failed:
+                return failed[0]
+
+
+async def test_a_repair_that_reads_an_older_copy_waits_for_the_newer_one(world: World) -> None:
+    crm_id = await world.new_deal()
+    await world.settle()
+    await world.crm.post("/_chaos", json={"drop_webhooks_rate": 1, "stale_read_rate": 1})
+    await world.edit_crm(crm_id, amount="500000")
+
+    report = await reconcile(world)  # the list of deals is up to date, the copy we read isn't
+    job = await stale_job(world, world.runner(), "crm")
+
+    assert [found.external_id for found in report.findings] == [crm_id]
+    assert "but version" in job.attempt_log[-1]["error"]
+    await world.crm.delete("/_chaos")
+    await world.settle()
+    assert (await world.list_item(crm_id))["AskingPrice"] == 500_000
+
+
+async def test_a_change_feed_entry_that_reads_an_older_copy_waits_for_the_newer_one(
+    world: World,
+) -> None:
+    crm_id = await world.new_deal()
+    await world.settle()
+    await asyncio.sleep(1)  # versions in the list have whole seconds
+    item = await world.list_item(crm_id)
+    await world.lists.post("/_chaos", json={"stale_read_rate": 1})
+    await world.edit_list(item["id"], DdStatus="Passed")
+
+    job = await stale_job(world, world.runner(), "lists")
+
+    assert "but version" in job.attempt_log[-1]["error"]
+    await world.lists.delete("/_chaos")
+    await world.settle()
+    assert (await world.crm_deal(crm_id))["dd_status"] == "passed"

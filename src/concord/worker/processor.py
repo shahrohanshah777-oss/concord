@@ -16,7 +16,7 @@ from sqlalchemy import delete, exists, func, insert, or_, select, update
 from sqlalchemy.dialects.postgresql import insert as upsert
 from sqlalchemy.ext.asyncio import AsyncConnection, AsyncEngine
 
-from concord.adapters.base import Adapter, PermanentError, Snapshot
+from concord.adapters.base import Adapter, PermanentError, RetryableError, Snapshot
 from concord.adapters.lists import ListsAdapter
 from concord.db.claims import Job, LostClaimError, claim_job, in_seconds, update_claimed
 from concord.db.records import (
@@ -60,6 +60,14 @@ class InvalidRecordError(PermanentError):
         )
         super().__init__("; ".join(problems))
         self.snapshot = snapshot
+
+
+class StaleReadError(RetryableError):
+    """The record we read is older than one that was already seen: a copy that lags behind answered.
+    Applying it would do nothing, and the change we were told about would be lost."""
+
+    def __init__(self, read: int, expected: int | None) -> None:
+        super().__init__(f"read version {read}, but version {expected} exists")
 
 
 class Processor:
@@ -115,6 +123,8 @@ class Processor:
 
     async def _sync_record(self, job: Job) -> str:
         snapshot = await self._adapters[job.source].fetch(job.resource_id)
+        if snapshot is not None and snapshot.version < (job.min_version or 0):
+            raise StaleReadError(snapshot.version, job.min_version)
         async with self._engine.begin() as db:
             if snapshot is None:
                 outcome = await self._record_deleted(db, job)
@@ -224,6 +234,7 @@ class Processor:
                             "resource_id": item_id,
                             "inbox_id": job.inbox_id,
                             "correlation_id": job.correlation_id,
+                            "min_version": page.versions.get(item_id),
                         }
                         for item_id in page.item_ids
                     ],
