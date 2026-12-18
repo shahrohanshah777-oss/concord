@@ -95,10 +95,12 @@ final class Rest_Api {
 	 */
 	public static function list_properties( \WP_REST_Request $request ): array {
 		$limit = min( self::LARGEST_PAGE, max( 1, (int) ( $request['limit'] ?? self::LARGEST_PAGE ) ) );
-		$posts = Property::page( (int) $request['after'], $limit );
+		$ids   = Property::page( (int) $request['after'], $limit );
+		// A post deleted just now is left out, but must not make the page look like the last one.
+		$posts = array_filter( array_map( 'get_post', $ids ) );
 		return array(
-			'properties' => array_map( array( Property::class, 'read' ), $posts ),
-			'next'       => count( $posts ) === $limit ? end( $posts )->ID : null,
+			'properties' => array_values( array_map( array( Property::class, 'read' ), $posts ) ),
+			'next'       => count( $ids ) === $limit ? end( $ids ) : null,
 		);
 	}
 

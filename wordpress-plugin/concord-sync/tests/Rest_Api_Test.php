@@ -239,6 +239,24 @@ final class Rest_Api_Test extends Concord_Test_Case {
 		$this->assertSame( $expected, $seen );
 	}
 
+	public function test_a_post_deleted_while_paging_does_not_hide_the_rest(): void {
+		$ids = array();
+		for ( $i = 0; $i < 3; $i++ ) {
+			$ids[] = $this->put_post( deal_id: wp_generate_uuid4() )->ID;
+		}
+		wp_cache_flush();
+		$delete = static function ( string $query ) use ( $ids ): string {
+			global $wpdb;
+			return str_contains( $query, "WHERE ID = $ids[1] " ) ? "SELECT * FROM $wpdb->posts WHERE 1 = 0" : $query;
+		};
+		add_filter( 'query', $delete );
+		$page = $this->request( 'GET', '/properties?limit=2&after=0' )->get_data();
+		remove_filter( 'query', $delete );
+
+		$this->assertSame( array( $ids[0] ), array_column( $page['properties'], 'post_id' ) );
+		$this->assertSame( $ids[1], $page['next'] );
+	}
+
 	public function test_two_deals_for_the_same_address_get_different_web_addresses(): void {
 		$first  = $this->put_post();
 		$second = $this->put_post( array(), array(), wp_generate_uuid4() );

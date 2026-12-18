@@ -122,11 +122,11 @@ final class Property {
 	}
 
 	/**
-	 * A page of properties, ordered by id.
+	 * The ids of a page of properties, in order.
 	 *
 	 * @param int $after Only posts with a higher id.
 	 * @param int $limit How many at most.
-	 * @return \WP_Post[]
+	 * @return int[]
 	 */
 	public static function page( int $after, int $limit ): array {
 		global $wpdb;
@@ -139,7 +139,7 @@ final class Property {
 				$limit
 			)
 		);
-		return array_values( array_filter( array_map( 'get_post', $ids ) ) );
+		return array_map( 'intval', $ids );
 	}
 
 	/**
