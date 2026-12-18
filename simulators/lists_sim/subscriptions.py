@@ -47,12 +47,12 @@ class Subscription:
     client_state: str | None
     expires: datetime
 
-    def render(self) -> dict[str, Any]:
+    def render(self, *, created: bool = False) -> dict[str, Any]:
         return {
             "id": self.id,
             "resource": self.resource,
             "changeType": "updated",
-            "clientState": self.client_state,
+            "clientState": self.client_state if created else None,
             "notificationUrl": self.url,
             "expirationDateTime": timestamp(self.expires),
         }

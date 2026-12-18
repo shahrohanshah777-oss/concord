@@ -2,20 +2,29 @@
 
 import asyncio
 import json
+import sys
 from collections.abc import Awaitable, Callable
 from typing import Annotated
 
+import httpx
+import structlog
 import typer
 from sqlalchemy.ext.asyncio import AsyncEngine, create_async_engine
 
 from concord import dlq
+from concord.adapters.base import CallError
+from concord.adapters.gateway import TIMEOUT_SECONDS
 from concord.logs import configure_logging
+from concord.reconcile.reconciler import AlreadyRunningError
+from concord.reconcile.report import as_markdown, load_report
 from concord.settings import DatabaseSettings, WorkerSettings
-from concord.worker.runner import run_worker
+from concord.worker.runner import Runner, run_worker
 
 app = typer.Typer(no_args_is_help=True, pretty_exceptions_show_locals=False)
 dlq_app = typer.Typer(no_args_is_help=True, help="Work that failed and needs a decision.")
 app.add_typer(dlq_app, name="dlq")
+subscriptions_app = typer.Typer(no_args_is_help=True, help="Change notifications from Graph.")
+app.add_typer(subscriptions_app, name="subscriptions")
 
 EntryId = Annotated[int, typer.Argument(help="The number shown by `concord dlq list`.")]
 By = Annotated[str, typer.Option(help="Your name, for the audit log.")]
@@ -31,6 +40,42 @@ def worker() -> None:
     """Process jobs and deliver writes until stopped."""
     configure_logging()
     asyncio.run(run_worker(WorkerSettings()))
+
+
+@app.command()
+def reconcile(
+    dry_run: Annotated[bool, typer.Option("--dry-run", help="Only report.")] = False,
+    accept_missing: Annotated[
+        bool, typer.Option("--accept-missing", help="Believe it if many records are gone.")
+    ] = False,
+) -> None:
+    """Compare every record in all systems, and queue repairs for what differs."""
+    report = _with_systems(
+        lambda runner: runner.reconciler.run(dry_run=dry_run, accept_missing=accept_missing)
+    )
+    typer.echo(as_markdown(report))
+    if report.errors:
+        raise typer.Exit(1)
+
+
+@app.command()
+def report(
+    run_id: Annotated[int | None, typer.Argument(help="The latest run if left out.")] = None,
+    as_json: Annotated[bool, typer.Option("--json", help="All values, in full length.")] = False,
+) -> None:
+    """Show what a reconciliation found."""
+    found = _with_database(lambda engine: load_report(engine, run_id))
+    if found is None:
+        typer.echo("Error: there is no such report", err=True)
+        raise typer.Exit(1)
+    typer.echo(found.model_dump_json(indent=2) if as_json else as_markdown(found))
+
+
+@subscriptions_app.command("renew")
+def subscriptions_renew() -> None:
+    """Renew the Microsoft Lists subscription now, or create it if there is none."""
+    expires = _with_systems(lambda runner: runner.subscription.ensure(renew_now=True))
+    typer.echo(f"The Microsoft Lists subscription expires on {expires:%Y-%m-%d %H:%M} UTC.")
 
 
 @dlq_app.command("list")
@@ -69,6 +114,17 @@ def dlq_discard(
     typer.echo(f"Entry {entry_id} is discarded.")
 
 
+def _with_systems[T](work: Callable[[Runner], Awaitable[T]]) -> T:
+    # Standard output is for the answer. Looked up for each logger, in case sys.stderr is replaced.
+    structlog.configure(logger_factory=lambda *_: structlog.PrintLogger(sys.stderr))
+
+    async def run(engine: AsyncEngine) -> T:
+        async with httpx.AsyncClient(timeout=TIMEOUT_SECONDS) as http:
+            return await work(Runner(WorkerSettings(), engine, http))
+
+    return _with_database(run)
+
+
 def _with_database[T](work: Callable[[AsyncEngine], Awaitable[T]]) -> T:
     async def run() -> T:
         engine = create_async_engine(DatabaseSettings().database_url)
@@ -79,6 +135,6 @@ def _with_database[T](work: Callable[[AsyncEngine], Awaitable[T]]) -> T:
 
     try:
         return asyncio.run(run())
-    except dlq.DlqError as error:
+    except (dlq.DlqError, AlreadyRunningError, CallError) as error:
         typer.echo(f"Error: {error}", err=True)
         raise typer.Exit(1) from error

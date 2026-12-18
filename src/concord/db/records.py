@@ -9,8 +9,19 @@ from sqlalchemy import func, insert, select, update
 from sqlalchemy.dialects.postgresql import insert as upsert
 from sqlalchemy.ext.asyncio import AsyncConnection
 
-from concord.db.claims import Job
-from concord.db.schema import DlqState, OutboxState, audit_log, deals, dlq, mappings, outbox
+from concord.db.claims import Job, Write, update_claimed
+from concord.db.schema import (
+    DlqState,
+    JobKind,
+    JobState,
+    OutboxState,
+    audit_log,
+    deals,
+    dlq,
+    jobs,
+    mappings,
+    outbox,
+)
 from concord.models import Fields, PropertyDeal, System
 from concord.worker.planner import fields_for
 
@@ -18,7 +29,11 @@ from concord.worker.planner import fields_for
 async def lock_deal(db: AsyncConnection, deal_id: UUID) -> PropertyDeal | None:
     query = select(deals.c.fields).where(deals.c.deal_id == deal_id)
     fields = await db.scalar(query.with_for_update(key_share=True))
-    return None if fields is None else PropertyDeal.model_validate({"deal_id": deal_id} | fields)
+    return None if fields is None else parse_deal(deal_id, fields)
+
+
+def parse_deal(deal_id: UUID, fields: Fields) -> PropertyDeal:
+    return PropertyDeal.model_validate({"deal_id": deal_id} | fields)
 
 
 async def save_deal(db: AsyncConnection, deal: PropertyDeal) -> None:
@@ -71,6 +86,51 @@ async def queue_writes(
                 correlation_id=job.correlation_id,
             )
         )
+
+
+async def queue_job(
+    db: AsyncConnection,
+    kind: JobKind,
+    system: System,
+    resource_id: str,
+    correlation_id: UUID,
+    inbox_id: int | None = None,
+) -> int:
+    values = {"resource_id": resource_id, "correlation_id": correlation_id, "inbox_id": inbox_id}
+    query = insert(jobs).values(kind=kind, source=system, **values).returning(jobs.c.id)
+    job_id: int = (await db.execute(query)).scalar_one()
+    return job_id
+
+
+async def finish_job(db: AsyncConnection, job: Job) -> None:
+    await update_claimed(db, job, state=JobState.DONE, finished_at=func.now())
+    await close_dead_letters(db, job)
+
+
+def about_same_record(work: Job | Write) -> Any:
+    """Condition on the dead-letter queue: earlier failures of the same work on the same record."""
+    if isinstance(work, Job):
+        same = jobs.c.kind == work.kind, jobs.c.source == work.source
+        failed = select(jobs.c.id).where(*same, jobs.c.resource_id == work.resource_id)
+        return dlq.c.job_id.in_(failed)
+    failed = select(outbox.c.id).where(
+        outbox.c.deal_id == work.deal_id, outbox.c.target == work.target
+    )
+    return dlq.c.outbox_id.in_(failed)
+
+
+async def close_dead_letters(db: AsyncConnection, done: Job | Write) -> None:
+    """Every job reads the record's current state and every write carries all of it, so a success
+    makes earlier failures obsolete. Left open, they would ask a person to decide about nothing."""
+    await db.execute(
+        update(dlq)
+        .where(dlq.c.state == DlqState.OPEN, about_same_record(done))
+        .values(
+            state=DlqState.SUPERSEDED,
+            resolution_reason="a later attempt succeeded",
+            resolved_at=func.now(),
+        )
+    )
 
 
 async def add_dead_letter(db: AsyncConnection, same_record: Any, **values: Any) -> None:

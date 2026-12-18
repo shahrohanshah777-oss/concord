@@ -5,7 +5,7 @@ import pytest
 from typer.testing import CliRunner, Result
 
 from concord.cli import app
-from concord.db.schema import audit_log
+from concord.db.schema import audit_log, jobs
 from tests.world import World
 
 pytestmark = pytest.mark.integration
@@ -53,6 +53,25 @@ async def test_an_unknown_entry_is_an_error(world: World) -> None:
 
     assert result.exit_code == 1
     assert "no open entry 12345" in result.output
+
+
+@pytest.mark.usefixtures("use_test_database")
+async def test_reconcile_and_report(world: World, monkeypatch: pytest.MonkeyPatch) -> None:
+    ports = {"CRM_API_URL": "8081", "LISTS_API_URL": "8082", "WORDPRESS_API_URL": "8080"}
+    for name, port in ports.items():  # the running stack, which a dry run only reads
+        monkeypatch.setenv(name, f"http://127.0.0.1:{port}")
+    monkeypatch.setenv("LISTS_WEBHOOK_URL", "http://unused")
+    assert (await concord("report")).exit_code == 1
+
+    printed = await concord("reconcile", "--dry-run")
+
+    assert printed.exit_code == 0, printed.output
+    assert "dry run, nothing was changed" in printed.stdout
+    assert (await concord("report")).stdout == printed.stdout
+    stored = json.loads((await concord("report", "--json")).stdout)
+    assert stored["dry_run"] is True
+    assert stored["errors"] == {}
+    assert await world.rows(jobs) == []
 
 
 @pytest.mark.usefixtures("use_test_database")

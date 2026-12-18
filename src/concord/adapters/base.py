@@ -22,6 +22,14 @@ class Snapshot:
     fields: Fields
 
 
+@dataclass(frozen=True)
+class Page:
+    """Part of a system's records. `next_page` says where to continue, and is None at the end."""
+
+    snapshots: list[Snapshot]
+    next_page: str | None
+
+
 class CallError(Exception):
     """A call failed. `status` is None if there was no answer."""
 
@@ -68,6 +76,9 @@ class RecordGoneError(CallError):
 class Adapter(Protocol):
     async def fetch(self, external_id: str) -> Snapshot | None:
         """The record's current state, or None if it doesn't exist."""
+
+    async def list_page(self, page: str | None) -> Page:
+        """One page of all records there are, starting from the first if `page` is None."""
 
     async def write(
         self, deal_id: UUID, external_id: str | None, fields: Fields, owned: Fields, key: str

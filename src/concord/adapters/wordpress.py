@@ -10,12 +10,13 @@ from uuid import UUID
 import httpx
 from pydantic import SecretStr
 
-from concord.adapters.base import RetryableError, Snapshot, to_uuid
+from concord.adapters.base import Page, RetryableError, Snapshot, to_uuid
 from concord.adapters.gateway import Gateway
 from concord.models import Fields
 
 API = "/wp-json/concord/v1"
 NOT_FOUND = "concord_not_found"
+PAGE_SIZE = 100  # the most that the plugin allows
 
 # How long to wait before trying again while the plugin is switched off.
 PLUGIN_MISSING_PAUSE_SECONDS = 60
@@ -44,13 +45,12 @@ class WordPressAdapter:
         response = await self._send("GET", f"/posts/{external_id}")
         if response.status_code == 404:
             return None
-        post = response.json()
-        return Snapshot(
-            external_id=str(post["post_id"]),
-            version=post["version"],
-            deal_id=to_uuid(post["deal_id"]),
-            fields=post["fields"],
-        )
+        return _snapshot(response.json())
+
+    async def list_page(self, page: str | None) -> Page:
+        body = (await self._send("GET", f"/properties?limit={PAGE_SIZE}&after={page or 0}")).json()
+        next_page = None if body["next"] is None else str(body["next"])
+        return Page([_snapshot(post) for post in body["properties"]], next_page)
 
     async def write(
         self, deal_id: UUID, external_id: str | None, fields: Fields, owned: Fields, key: str
@@ -92,6 +92,15 @@ class WordPressAdapter:
                 retry_after=PLUGIN_MISSING_PAUSE_SECONDS,
             )
         return response
+
+
+def _snapshot(post: Any) -> Snapshot:
+    return Snapshot(
+        external_id=str(post["post_id"]),
+        version=post["version"],
+        deal_id=to_uuid(post["deal_id"]),
+        fields=post["fields"],
+    )
 
 
 def _is_from_plugin(response: httpx.Response) -> bool:

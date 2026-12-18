@@ -225,9 +225,36 @@ async def test_a_deleted_record_reads_as_missing(target: Target) -> None:
         assert await target.write(DEAL, external_id) != external_id
 
 
+async def test_listing_finds_the_same_record_as_reading_it(target: Target) -> None:
+    external_id = await target.write(DEAL, target.existing_id)
+
+    found, next_page = [], None
+    while True:
+        page = await target.adapter.list_page(next_page)
+        found += [one for one in page.snapshots if one.external_id == external_id]
+        if (next_page := page.next_page) is None:
+            break
+
+    assert found == [await target.adapter.fetch(external_id)]
+
+
+async def test_a_deleted_record_is_not_listed(target: Target) -> None:
+    external_id = await target.write(DEAL, target.existing_id)
+    await target.delete(external_id)
+
+    next_page = None
+    while True:
+        page = await target.adapter.list_page(next_page)
+        assert external_id not in {one.external_id for one in page.snapshots}
+        if (next_page := page.next_page) is None:
+            break
+
+
 async def test_wrong_credentials_are_a_permanent_error(target: Target) -> None:
     with pytest.raises(PermanentError):
         await target.locked_out.fetch("1")
+    with pytest.raises(PermanentError):
+        await target.locked_out.list_page(None)
 
 
 @pytest.mark.parametrize("target", [REAL_WORDPRESS], indirect=True)

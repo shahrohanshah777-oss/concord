@@ -5,14 +5,21 @@ from collections.abc import Mapping
 from contextlib import suppress
 
 import structlog
-from sqlalchemy import case, exists, func, insert, select
+from sqlalchemy import case, exists, func, select
 from sqlalchemy.dialects.postgresql import insert as upsert
 from sqlalchemy.ext.asyncio import AsyncConnection, AsyncEngine
 
 from concord.adapters.base import Adapter, PermanentError, RecordGoneError
 from concord.db.claims import LostClaimError, Write, claim_write, in_seconds, update_claimed
-from concord.db.records import add_dead_letter, audit, lock_deal
-from concord.db.schema import JobKind, OutboxState, dlq, inbox, jobs, mappings, outbox
+from concord.db.records import (
+    about_same_record,
+    add_dead_letter,
+    audit,
+    close_dead_letters,
+    lock_deal,
+    queue_job,
+)
+from concord.db.schema import JobKind, OutboxState, inbox, jobs, mappings, outbox
 from concord.metrics import WRITES
 from concord.models import System
 from concord.ownership import fields_owned_by
@@ -87,6 +94,7 @@ class Dispatcher:
             await update_claimed(
                 db, write, state=OutboxState.DELIVERED, delivered_at=func.clock_timestamp()
             )
+            await close_dead_letters(db, write)
             written = {
                 "external_id": external_id,
                 "last_written_hash": fields_hash(write.fields),
@@ -129,13 +137,8 @@ class Dispatcher:
             except LostClaimError:
                 return "lost_claim"
             if external_id is not None:
-                await db.execute(
-                    insert(jobs).values(
-                        kind=JobKind.SYNC_RECORD,
-                        source=write.target,
-                        resource_id=external_id,
-                        correlation_id=write.correlation_id,
-                    )
+                await queue_job(
+                    db, JobKind.SYNC_RECORD, write.target, external_id, write.correlation_id
                 )
         log.info("record_gone", reason=str(error))
         return "record_gone"
@@ -173,12 +176,9 @@ class Dispatcher:
                 .join(jobs, jobs.c.inbox_id == inbox.c.id)
                 .where(jobs.c.id == write.job_id)
             )
-            same_record = select(outbox.c.id).where(
-                outbox.c.deal_id == write.deal_id, outbox.c.target == write.target
-            )
             await add_dead_letter(
                 db,
-                dlq.c.outbox_id.in_(same_record),
+                about_same_record(write),
                 outbox_id=write.id,
                 deal_id=write.deal_id,
                 error=failure.error,

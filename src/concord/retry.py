@@ -34,6 +34,10 @@ class RetryPolicy:
         return max(retry_after, self.delay(attempts))
 
 
+def describe(error: Exception) -> str:
+    return str(error) if isinstance(error, CallError) else f"{type(error).__name__}: {error}"
+
+
 @dataclass(frozen=True)
 class Failure:
     """What to record about a failed attempt at a job or a write."""
@@ -49,7 +53,7 @@ def assess(
 ) -> Failure:
     counts = not isinstance(error, RetryableError) or error.counts
     attempts += counts
-    message = str(error) if isinstance(error, CallError) else f"{type(error).__name__}: {error}"
+    message = describe(error)
     if not isinstance(error, NotSentError):
         entry = {
             "at": datetime.now(UTC).isoformat(timespec="milliseconds"),

@@ -8,7 +8,7 @@ from uuid import UUID
 import httpx
 from pydantic import SecretStr
 
-from concord.adapters.base import RetryableError, Snapshot, to_cents, to_dollars, to_uuid
+from concord.adapters.base import Page, RetryableError, Snapshot, to_cents, to_dollars, to_uuid
 from concord.adapters.gateway import Gateway
 from concord.models import DueDiligenceStatus, Fields
 
@@ -23,10 +23,18 @@ class Changes:
     more: bool
 
 
+@dataclass(frozen=True)
+class Subscription:
+    id: str
+    expires: datetime
+
+
 class ListsAdapter:
     def __init__(self, gateway: Gateway, base_url: str, resource: str, token: SecretStr) -> None:
         self._gateway = gateway
+        self._resource = resource
         self._items = f"{base_url.rstrip('/')}/v1.0/{resource}/items"
+        self._subscriptions = f"{base_url.rstrip('/')}/v1.0/subscriptions"
         self._headers = {"Authorization": f"Bearer {token.get_secret_value()}"}
 
     async def fetch(self, external_id: str) -> Snapshot | None:
@@ -42,11 +50,18 @@ class ListsAdapter:
             item = item or await self._find(deal_id)
             if item is None:
                 return await self._create(deal_id, fields | owned)
-            if fields.items() <= _snapshot(item).fields.items():
+            present = _snapshot(item)
+            if present.deal_id == deal_id and fields.items() <= present.fields.items():
                 return str(item["id"])  # an earlier attempt already got through
             if await self._update(item, _columns(deal_id, fields)):
                 return str(item["id"])
         raise RetryableError("the item kept changing while we tried to update it", 412)
+
+    async def list_page(self, page: str | None) -> Page:
+        params = None if page else {"expand": "fields"}  # a link already contains them
+        request = self._request("GET", page or self._items, params=params)
+        body = (await self._gateway.send(request, cost=2)).json()
+        return Page([_snapshot(item) for item in body["value"]], body.get("@odata.nextLink"))
 
     async def changes(self, cursor: str | None) -> Changes | None:
         """One page of the items changed since `cursor`, or None if the cursor has expired."""
@@ -62,6 +77,40 @@ class ListsAdapter:
             cursor=next_page or page["@odata.deltaLink"],
             more=next_page is not None,
         )
+
+    async def find_subscription(self, webhook_url: str) -> Subscription | None:
+        """Our subscription to this list, if it hasn't expired."""
+        page: str | None = self._subscriptions
+        while page:
+            body = (await self._gateway.send(self._request("GET", page))).json()
+            for found in body["value"]:
+                same_list = found["resource"].strip("/").casefold() == self._resource.casefold()
+                if same_list and found["notificationUrl"] == webhook_url:
+                    return _subscription(found)
+            page = body.get("@odata.nextLink")
+        return None
+
+    async def subscribe(
+        self, webhook_url: str, client_state: SecretStr, until: datetime
+    ) -> Subscription | None:
+        """Returns None if there is one already. Calls the webhook, to check that it is ours."""
+        wanted = {
+            "changeType": "updated",
+            "notificationUrl": webhook_url,
+            "resource": self._resource,
+            "expirationDateTime": until.isoformat(),
+            "clientState": client_state.get_secret_value(),
+        }
+        request = self._request("POST", self._subscriptions, json=wanted)
+        response = await self._gateway.send(request, cost=2, expected=frozenset({409}))
+        return None if response.status_code == 409 else _subscription(response.json())
+
+    async def renew_subscription(self, subscription: Subscription, until: datetime) -> bool:
+        """Returns False if it doesn't exist any more. An expired one can't be renewed."""
+        url = f"{self._subscriptions}/{subscription.id}"
+        request = self._request("PATCH", url, json={"expirationDateTime": until.isoformat()})
+        response = await self._gateway.send(request, cost=2, expected=frozenset({404}))
+        return response.is_success
 
     async def _get(self, item_id: str) -> Any:
         request = self._request("GET", f"{self._items}/{item_id}", params={"expand": "fields"})
@@ -88,6 +137,10 @@ class ListsAdapter:
 
     def _request(self, method: str, url: str, **options: Any) -> httpx.Request:
         return httpx.Request(method, url, headers=self._headers, **options)
+
+
+def _subscription(body: Any) -> Subscription:
+    return Subscription(body["id"], datetime.fromisoformat(body["expirationDateTime"]))
 
 
 def _snapshot(item: Any) -> Snapshot:

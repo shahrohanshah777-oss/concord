@@ -2,10 +2,10 @@
 
 from typing import Any
 
-from sqlalchemy import func, insert, select, update
+from sqlalchemy import func, select, update
 from sqlalchemy.ext.asyncio import AsyncConnection, AsyncEngine
 
-from concord.db.records import audit
+from concord.db.records import audit, queue_job
 from concord.db.schema import DlqState, JobKind, dlq, jobs, outbox
 
 
@@ -39,21 +39,12 @@ async def replay(engine: AsyncEngine, entry_id: int, actor: str) -> int:
         if entry.job_id is not None:
             failed = jobs.c
             query = select(failed.kind, failed.source, failed.resource_id, failed.inbox_id)
-            work = (await db.execute(query.where(failed.id == entry.job_id))).one()._asdict()
+            work = (await db.execute(query.where(failed.id == entry.job_id))).one()
+            kind, system, resource_id, inbox_id = work
         else:
-            target = await db.scalar(select(outbox.c.target).where(outbox.c.id == entry.outbox_id))
-            work = {
-                "kind": JobKind.PUSH_RECORD,
-                "source": target,
-                "resource_id": str(entry.deal_id),
-            }
-        job_id: int = (
-            await db.execute(
-                insert(jobs)
-                .values(correlation_id=entry.correlation_id, **work)
-                .returning(jobs.c.id)
-            )
-        ).scalar_one()
+            system = await db.scalar(select(outbox.c.target).where(outbox.c.id == entry.outbox_id))
+            kind, resource_id, inbox_id = JobKind.PUSH_RECORD, str(entry.deal_id), None
+        job_id = await queue_job(db, kind, system, resource_id, entry.correlation_id, inbox_id)
         await _audit(db, entry, "dlq_replayed", actor, job_id=job_id)
     return job_id
 

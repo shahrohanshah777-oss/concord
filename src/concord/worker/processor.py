@@ -20,9 +20,11 @@ from concord.adapters.base import Adapter, PermanentError, Snapshot
 from concord.adapters.lists import ListsAdapter
 from concord.db.claims import Job, LostClaimError, claim_job, in_seconds, update_claimed
 from concord.db.records import (
+    about_same_record,
     add_dead_letter,
     audit,
     find_mapping,
+    finish_job,
     lock_deal,
     queue_writes,
     save_deal,
@@ -31,7 +33,6 @@ from concord.db.schema import (
     JobKind,
     JobState,
     OutboxState,
-    dlq,
     inbox,
     jobs,
     mappings,
@@ -41,7 +42,7 @@ from concord.db.schema import (
 from concord.metrics import JOBS
 from concord.models import PropertyDeal, Stage, System
 from concord.retry import RetryPolicy, assess
-from concord.worker.planner import Link, as_json, changed_targets, plan_sync
+from concord.worker.planner import Link, changed_targets, changes_between, plan_sync
 
 # How long to wait before judging a difference again that one of our own writes may explain.
 LOOK_AGAIN_SECONDS = 1.0
@@ -124,7 +125,7 @@ class Processor:
                     db, job, state=JobState.QUEUED, run_after=in_seconds(LOOK_AGAIN_SECONDS)
                 )
             else:
-                await update_claimed(db, job, state=JobState.DONE, finished_at=func.now())
+                await finish_job(db, job)
         return outcome
 
     async def _record_found(self, db: AsyncConnection, job: Job, snapshot: Snapshot) -> str:
@@ -167,12 +168,7 @@ class Processor:
             )
         )
         await queue_writes(db, plan.deal, write_to, job)
-        before, after = as_json(deal), as_json(plan.deal)
-        changes = {
-            name: {"from": before[name], "to": after[name]}
-            for name in after
-            if before[name] != after[name]
-        }
+        changes = changes_between(deal, plan.deal)
         if is_new:
             await self._audit(db, job, "deal_created", deal.deal_id)
         elif changes:
@@ -243,7 +239,7 @@ class Processor:
             if page.more:
                 await update_claimed(db, job, state=JobState.QUEUED, run_after=func.now())
             else:
-                await update_claimed(db, job, state=JobState.DONE, finished_at=func.now())
+                await finish_job(db, job)
         return "pulled"
 
     async def _push_record(self, job: Job) -> str:
@@ -252,7 +248,7 @@ class Processor:
             if deal is None:
                 raise PermanentError(f"there is no deal {job.resource_id}")
             await queue_writes(db, deal, [job.source], job)
-            await update_claimed(db, job, state=JobState.DONE, finished_at=func.now())
+            await finish_job(db, job)
         return "applied"
 
     async def _requeue(self, job: Job) -> None:
@@ -276,16 +272,11 @@ class Processor:
                 return "lost_claim"
             log.error("job_dead", error=failure.error)
             mapping = await find_mapping(db, job.source, job.resource_id)
-            same_record = select(jobs.c.id).where(
-                jobs.c.kind == job.kind,
-                jobs.c.source == job.source,
-                jobs.c.resource_id == job.resource_id,
-            )
             event = select(inbox.c.payload).where(inbox.c.id == job.inbox_id)
             found = error.snapshot.fields if isinstance(error, InvalidRecordError) else None
             await add_dead_letter(
                 db,
-                dlq.c.job_id.in_(same_record),
+                about_same_record(job),
                 job_id=job.id,
                 deal_id=mapping.deal_id if mapping else None,
                 error=failure.error,

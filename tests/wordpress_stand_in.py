@@ -9,7 +9,9 @@ import hmac
 import json
 import time
 from collections import deque
+from collections.abc import Callable
 from dataclasses import dataclass, field
+from random import Random
 from typing import Any
 from uuid import uuid4
 
@@ -53,11 +55,17 @@ class WordPress:
     # How many of the next writes to carry out and then answer as if the response got lost.
     lost_responses: int = 0
     retry_after: int | None = None
+    largest_page: int = 100
+    _loses: Callable[[], bool] = lambda: False
     _answers: dict[str, dict[str, Any]] = field(default_factory=dict)
     _next_id: int = 1
 
     def post_for(self, deal_id: str) -> Post | None:
         return next((post for post in self.posts.values() if post.deal_id == deal_id), None)
+
+    def lose_webhooks(self, rate: float, seed: int = 0) -> None:
+        random = Random(seed)  # noqa: S311  # repeatable on purpose
+        self._loses = lambda: random.random() < rate
 
     async def edit(self, post_id: int, **changes: Any) -> None:
         """A person saves the post in wp-admin."""
@@ -70,6 +78,8 @@ class WordPress:
 
     async def _saved(self, post: Post, event: str) -> None:
         post.version = max(post.version + 1, int(time.time() * 1000))
+        if self._loses():
+            return
         body = json.dumps({"event_id": str(uuid4()), "event": event, "post_id": post.post_id})
         timestamp = str(int(time.time()))
         signature = sign_wordpress(self.secret, timestamp, body.encode())
@@ -105,7 +115,7 @@ def create_wordpress(site: WordPress) -> FastAPI:
             site.secret,
             timestamp=timestamp,
             method=request.method,
-            target=request.url.path,
+            target=request.url.path + (f"?{request.url.query}" if request.url.query else ""),
             key=request.headers.get("idempotency-key", ""),
             body=body,
         )
@@ -123,6 +133,15 @@ def create_wordpress(site: WordPress) -> FastAPI:
             return refused
         post = site.posts.get(post_id)
         return post.render() if post else error(404, "no such post", NOT_FOUND)
+
+    @app.get(API + "/properties", response_model=None)
+    async def list_properties(request: Request, limit: int, after: int) -> Any:
+        if refused := await rejection(request):
+            return refused
+        limit = min(limit, site.largest_page)
+        page = [post for post in site.posts.values() if post.post_id > after][:limit]
+        next_page = page[-1].post_id if len(page) == limit else None
+        return {"properties": [post.render() for post in page], "next": next_page}
 
     @app.put(API + "/properties/{deal_id}", response_model=None)
     async def put_property(deal_id: str, request: Request) -> Any:

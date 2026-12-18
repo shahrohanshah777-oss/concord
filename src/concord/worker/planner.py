@@ -25,6 +25,9 @@ class Plan:
     write_to: frozenset[System] = frozenset()
     # field -> {"kept": the owner's value, "rejected": the value found}
     conflicts: Fields = field(default_factory=dict)
+    # What differs because our newer write failed for good. Sending it again from here would fail
+    # again, once for every event, so it waits in the dead-letter queue or for reconciliation.
+    undelivered: Fields = field(default_factory=dict)
     # Something is different that we can't judge yet. Look again once our write is settled.
     look_again: bool = False
 
@@ -42,6 +45,11 @@ def fields_for(deal: PropertyDeal, target: System) -> Fields:
 
 def fields_hash(fields: Fields) -> str:
     return hashlib.sha256(json.dumps(fields, sort_keys=True).encode()).hexdigest()
+
+
+def changes_between(before: PropertyDeal, after: PropertyDeal) -> Fields:
+    old, new = as_json(before), as_json(after)
+    return {name: {"from": old[name], "to": new[name]} for name in new if old[name] != new[name]}
 
 
 def changed_targets(
@@ -70,15 +78,13 @@ def plan_sync(source: System, found: Fields, deal: PropertyDeal, link: Link, *, 
         return Plan(after, write_to)
     if link.write_in_doubt:
         return Plan(after, write_to, look_again=True)
-    if link.last_written_hash == fields_hash(present):
-        # Nobody touched it: our newer write failed for good and is in the dead-letter queue.
-        # Sending it again from here would fail again, once for every event.
-        return Plan(after, write_to)
     if link.last_written_hash is None:
         return Plan(after, write_to | {source})  # we never wrote here, so it's no one's mistake
-    conflicts = {
+    differences = {
         name: {"kept": wanted[name], "rejected": present[name]}
         for name in wanted
         if present[name] != wanted[name]
     }
-    return Plan(after, write_to | {source}, conflicts)
+    if link.last_written_hash == fields_hash(present):
+        return Plan(after, write_to, undelivered=differences)  # nobody touched it since
+    return Plan(after, write_to | {source}, differences)

@@ -275,7 +275,7 @@ def create_app(
 
     @app.post(SUBSCRIPTIONS, status_code=201)
     async def subscribe(body: NewSubscription) -> dict[str, Any]:
-        return (await subscriptions.create(body)).render()
+        return (await subscriptions.create(body)).render(created=True)
 
     @app.get(SUBSCRIPTIONS)
     async def list_subscriptions() -> dict[str, Any]:

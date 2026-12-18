@@ -1,5 +1,6 @@
 """Configuration from environment variables, with .env as the local fallback."""
 
+from datetime import time
 from typing import Annotated
 
 from pydantic import Field, SecretStr
@@ -48,8 +49,13 @@ class WorkerSettings(DatabaseSettings):
     lists_api_url: str
     lists_api_token: Secret
     lists_resource: str  # sites/{site-id}/lists/{list-id}
+    # Where Graph sends its notifications, as it can reach us.
+    lists_webhook_url: str
+    lists_client_state: Secret
     wordpress_api_url: str
     wordpress_shared_secret: Secret
+
+    reconcile_at: time = time(3)  # UTC, every day
 
     metrics_port: int = 9000
 

@@ -191,6 +191,14 @@ async def test_unsupported_subscriptions_are_refused(
     assert (await subscribe(lists, **changes)).status_code == status
 
 
+async def test_listing_subscriptions_does_not_reveal_the_client_state(lists: Simulator) -> None:
+    created = (await subscribe(lists)).json()
+
+    (listed,) = (await lists.api.get(SUBSCRIPTIONS)).json()["value"]
+
+    assert listed == created | {"clientState": None}
+
+
 async def test_a_second_identical_subscription_is_a_conflict(lists: Simulator) -> None:
     assert (await subscribe(lists)).status_code == 201
     assert (await subscribe(lists)).status_code == 409

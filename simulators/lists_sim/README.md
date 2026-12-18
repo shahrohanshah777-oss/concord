@@ -17,6 +17,7 @@ nothing here has been checked against a real tenant yet. The fault controls are 
 | The `validationToken` handshake: 200, `text/plain`, the decoded token, within 10 seconds | [Webhook delivery][delivery] |
 | Lifetime of at most 42,300 minutes, and at least 45 | [Subscription][subscription] |
 | An expired subscription is deleted, and renewing it answers 404 | [Update subscription][renew] |
+| Listing the app's subscriptions, without their `clientState` | [List subscriptions][subscriptions] |
 | A second identical subscription answers 409 | [Create subscription][subscribe] |
 | A delivery fails on anything but 2xx within 3 seconds, or 10 seconds for a retry | [Webhook delivery][delivery] |
 | Throttling with 429 and `Retry-After` in seconds | [Throttling][throttling] |
@@ -56,6 +57,7 @@ real tenant would come first if it ever had to.
 [overview]: https://learn.microsoft.com/en-us/graph/api/resources/change-notifications-api-overview
 [subscription]: https://learn.microsoft.com/en-us/graph/api/resources/subscription
 [subscribe]: https://learn.microsoft.com/en-us/graph/api/subscription-post-subscriptions
+[subscriptions]: https://learn.microsoft.com/en-us/graph/api/subscription-list
 [renew]: https://learn.microsoft.com/en-us/graph/api/subscription-update
 [delivery]: https://learn.microsoft.com/en-us/graph/change-notifications-delivery-webhooks
 [throttling]: https://learn.microsoft.com/en-us/graph/throttling

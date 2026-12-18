@@ -49,6 +49,8 @@ WORKER = WorkerSettings.model_validate(
         "lists_api_url": "http://lists",
         "lists_api_token": SECRET,
         "lists_resource": LIST,
+        "lists_webhook_url": "http://concord/webhooks/lists",
+        "lists_client_state": SECRET,
         "wordpress_api_url": "http://wordpress",
         "wordpress_shared_secret": SECRET,
         "poll_seconds": 0.05,
@@ -95,6 +97,13 @@ class World:
         """Run a worker until there is nothing left to do."""
         async with self.running(runner):
             await self.quiet()
+
+    async def lose_webhooks(self, rate: float = 1, seed: int = 0) -> None:
+        """From now on, the systems never send this share of their webhooks."""
+        for simulator in (self.crm, self.lists):
+            faults = {"drop_webhooks_rate": rate, "seed": seed}
+            await simulator.post("/_chaos", json=faults)
+        self.wordpress.lose_webhooks(rate, seed)
 
     async def quiet(self, seconds: float = 30) -> None:
         async with asyncio.timeout(seconds):
@@ -225,7 +234,7 @@ async def create_world(database: AsyncEngine) -> AsyncIterator[World]:
     ):
         subscription = {
             "changeType": "updated",
-            "notificationUrl": "http://concord/webhooks/lists",
+            "notificationUrl": WORKER.lists_webhook_url,
             "resource": LIST,
             "expirationDateTime": (datetime.now(UTC) + timedelta(days=1)).isoformat(),
             "clientState": SECRET,

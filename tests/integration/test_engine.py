@@ -413,6 +413,36 @@ async def test_events_after_a_refused_write_do_not_send_it_again(world: World) -
     assert (await world.list_item(crm_id))["PublicDescription"] == "Sunny"
 
 
+async def test_an_entry_closes_itself_once_a_later_write_succeeds(world: World) -> None:
+    crm_id, other_id = await world.new_deal(), await world.new_deal(street="13 Elm St")
+    await world.settle()
+    world.wordpress.failures.extend([422, 422])
+    await world.edit_crm(crm_id, amount="500000")
+    await world.edit_crm(other_id, amount="500000")
+    await world.settle()
+    assert len(await world.open_dlq()) == 2
+
+    await world.edit_crm(crm_id, amount="600000")
+    await world.settle()
+
+    (still_open,) = await world.open_dlq()
+    assert still_open.deal_id == await world.deal_id(other_id)
+    (closed,) = await world.rows(dlq, state="superseded")
+    assert closed.deal_id == await world.deal_id(crm_id)
+    assert closed.resolution_reason == "a later attempt succeeded"
+
+
+async def test_a_deal_id_removed_by_a_person_is_written_back(world: World) -> None:
+    crm_id = await world.new_deal()
+    await world.settle()
+    item = await world.list_item(crm_id)
+
+    await world.edit_list(item["id"], ConcordDealId=None)
+    await world.settle()
+
+    assert (await world.list_item(crm_id))["id"] == item["id"]
+
+
 async def test_discarding_an_entry_needs_a_reason(world: World) -> None:
     world.wordpress.failures.extend([422])
     await world.new_deal()
@@ -458,6 +488,7 @@ async def test_an_invalid_record_waits_in_the_dlq_until_its_owner_fixes_it(world
     await world.edit_crm(crm_id, amount="475000")
     await world.settle()
     assert (await world.post(crm_id)).fields["asking_price"] == 47_500_000
+    assert await world.open_dlq() == []
 
 
 async def test_a_paused_system_is_not_called_even_by_work_already_under_way(world: World) -> None:

@@ -1,6 +1,7 @@
 """The services started by `make up`, used from outside like a person would."""
 
 import os
+import subprocess
 import time
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass
@@ -17,7 +18,7 @@ from concord.settings import DatabaseSettings
 from simulators.crm_sim.app import DEALS
 from simulators.lists_sim.app import ITEMS
 from tests.world import DEAL
-from tests.wp_cli import posts_for, wp
+from tests.wp_cli import COMPOSE, posts_for, wp
 
 pytestmark = pytest.mark.integration
 
@@ -72,11 +73,20 @@ class Stack:
         edited = self.crm.patch(f"{DEALS}/{crm_id}", json={"properties": properties})
         assert edited.status_code == 200, edited.text
 
-    def list_item(self, street: str) -> dict[str, Any] | None:
+    def _item(self, street: str) -> dict[str, Any] | None:
         query = {"$filter": f"fields/Street eq '{street}'", "expand": "fields"}
         items = self.lists.get(ITEMS, params=query).json()["value"]
         assert len(items) <= 1
-        return items[0]["fields"] if items else None
+        return items[0] if items else None
+
+    def list_item(self, street: str) -> dict[str, Any] | None:
+        item = self._item(street)
+        return item["fields"] if item else None
+
+    def item_id(self, street: str) -> str:
+        item = self._item(street)
+        assert item is not None
+        return str(item["id"])
 
     def page(self, street: str) -> httpx.Response:
         """What a visitor gets. WordPress makes the address from the title: street and city."""
@@ -152,6 +162,38 @@ def test_a_price_changed_in_wordpress_is_corrected(stack: Stack) -> None:
         (details,) = database.scalars(conflicts).all()
     engine.dispose()
     assert list(details["fields"]) == ["asking_price"]
+
+
+def test_a_status_set_in_the_list_reaches_the_crm(stack: Stack) -> None:
+    """The worker subscribed to the list by itself."""
+    crm_id, street = stack.new_listing()
+    wait_until(lambda: stack.is_public(street) and stack.list_item(street))
+
+    edit = {"edits": [{"id": stack.item_id(street), "fields": {"DdStatus": "Passed"}}]}
+    stack.lists.post("/_chaos/human-edits", json=edit).raise_for_status()
+
+    def dd_status() -> str:
+        deal = stack.crm.get(f"{DEALS}/{crm_id}", params={"properties": "dd_status"}).json()
+        return str(deal["properties"]["dd_status"])
+
+    wait_until(lambda: dd_status() == "passed")
+
+
+def test_reconciling_repairs_a_change_that_nobody_reported(stack: Stack) -> None:
+    crm_id, street = stack.new_listing()
+    wait_until(lambda: stack.is_public(street) and stack.list_item(street))
+    stack.crm.post("/_chaos", json={"drop_webhooks_rate": 1}).raise_for_status()
+    stack.edit_deal(crm_id, amount="425000")
+    stack.crm.delete("/_chaos").raise_for_status()
+
+    command = [*COMPOSE, "exec", "-T", "worker", "concord", "reconcile"]
+    done = subprocess.run(command, capture_output=True, text=True, timeout=120, check=False)  # noqa: S603
+
+    assert done.returncode == 0, done.stderr
+    (found,) = [line for line in done.stdout.splitlines() if f"| crm | {crm_id} |" in line]
+    assert "42500000, but 45000000 in Concord" in found
+    wait_until(lambda: "$425,000" in stack.page(street).text)
+    wait_until(lambda: (stack.list_item(street) or {}).get("AskingPrice") == 425_000)
 
 
 def test_wordpress_reaches_its_database() -> None:

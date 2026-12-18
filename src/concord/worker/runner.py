@@ -13,15 +13,15 @@ import structlog
 from prometheus_client import start_http_server
 from sqlalchemy.ext.asyncio import AsyncEngine, create_async_engine
 
-from concord.adapters.base import Adapter
-from concord.adapters.crm import CrmAdapter
-from concord.adapters.gateway import DEFAULT_LIMITS, TIMEOUT_SECONDS, Gateway, Limits
-from concord.adapters.lists import ListsAdapter
-from concord.adapters.wordpress import WordPressAdapter
+from concord.adapters.connect import connect
+from concord.adapters.gateway import DEFAULT_LIMITS, TIMEOUT_SECONDS, Limits
 from concord.models import System
 from concord.outbox.dispatcher import Dispatcher
+from concord.reconcile.reconciler import Reconciler
 from concord.retry import RetryPolicy
 from concord.settings import WorkerSettings
+from concord.subscription import ListsSubscription
+from concord.worker.maintenance import Maintenance
 from concord.worker.processor import Processor
 
 # After an unexpected error, such as a database restart.
@@ -38,34 +38,29 @@ class Runner:
         http: httpx.AsyncClient,
         limits: Mapping[System, Limits] = DEFAULT_LIMITS,
     ) -> None:
-        def gateway(system: System) -> Gateway:
-            return Gateway(system, engine, http, limits[system])
-
-        lists = ListsAdapter(
-            gateway(System.LISTS),
-            settings.lists_api_url,
-            settings.lists_resource,
-            settings.lists_api_token,
-        )
-        self.adapters: dict[System, Adapter] = {
-            System.CRM: CrmAdapter(
-                gateway(System.CRM), settings.crm_api_url, settings.crm_api_token
-            ),
-            System.LISTS: lists,
-            System.WORDPRESS: WordPressAdapter(
-                gateway(System.WORDPRESS),
-                settings.wordpress_api_url,
-                settings.wordpress_shared_secret,
-            ),
-        }
+        adapters = connect(settings, engine, http, limits)
+        self.adapters = adapters.by_system()
         retry = RetryPolicy(
             settings.retry_base_seconds,
             settings.retry_longest_seconds,
             settings.retry_max_attempts,
         )
         self._settings = settings
-        self.processor = Processor(engine, self.adapters, lists, retry, settings.lease_seconds)
+        self.processor = Processor(
+            engine, self.adapters, adapters.lists, retry, settings.lease_seconds
+        )
         self.dispatcher = Dispatcher(engine, self.adapters, retry, settings.lease_seconds)
+        self.reconciler = Reconciler(engine, self.adapters, retry)
+        self.subscription = ListsSubscription(
+            engine,
+            adapters.lists,
+            settings.lists_resource,
+            settings.lists_webhook_url,
+            settings.lists_client_state,
+        )
+        self.maintenance = Maintenance(
+            engine, self.reconciler, self.subscription, settings.reconcile_at
+        )
 
     async def run(self, stop: asyncio.Event) -> None:
         """Work until `stop` is set, then finish what is in progress or hand it back."""
@@ -113,5 +108,6 @@ async def run_worker(settings: WorkerSettings) -> None:
         pool_pre_ping=True,  # replaces connections that died in a database restart
     )
     async with httpx.AsyncClient(timeout=TIMEOUT_SECONDS) as http:
-        await Runner(settings, engine, http).run(stop)
+        runner = Runner(settings, engine, http)
+        await asyncio.gather(runner.run(stop), runner.maintenance.run(stop))
     await engine.dispose()

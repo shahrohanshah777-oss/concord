@@ -20,6 +20,7 @@ x-concord: &concord
     LISTS_API_URL: http://lists-sim:8000
     LISTS_API_TOKEN: ${LISTS_API_TOKEN:?run make secrets}
     LISTS_RESOURCE: ${LISTS_RESOURCE:?run make secrets}
+    LISTS_WEBHOOK_URL: http://ingress:8000/webhooks/lists
     WORDPRESS_API_URL: http://wordpress
 
 x-wordpress-environment: &wordpress-environment

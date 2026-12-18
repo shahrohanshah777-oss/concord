@@ -80,6 +80,7 @@ class DlqState(StrEnum):
     OPEN = "open"
     REPLAYED = "replayed"
     DISCARDED = "discarded"
+    SUPERSEDED = "superseded"  # a later attempt at the same record succeeded
 
 
 def _enum(kind: type[StrEnum], name: str) -> Enum:
@@ -192,7 +193,7 @@ outbox = Table(
     Column("target", _enum(System, "target"), nullable=False),
     Column("fields", JSONB, nullable=False),
     Column("idempotency_key", Text, nullable=False, unique=True),
-    Column("job_id", ForeignKey("jobs.id")),  # empty for repairs made by reconciliation
+    Column("job_id", ForeignKey("jobs.id")),
     Column("correlation_id", Uuid, nullable=False),
     Column(
         "state", _enum(OutboxState, "state"), nullable=False, server_default=OutboxState.PENDING
@@ -306,8 +307,9 @@ reconcile_runs = Table(
     metadata,
     _id(),
     Column("dry_run", Boolean, nullable=False),
+    Column("correlation_id", Uuid, nullable=False),  # shared by all the jobs of its repairs
     _timestamp("started_at"),
     Column("finished_at", DateTime(timezone=True)),
-    Column("drift_counts", JSONB, nullable=False, server_default=text("'{}'::jsonb")),
+    Column("report", JSONB),
     Column("error", Text),
 )

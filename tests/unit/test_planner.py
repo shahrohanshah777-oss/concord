@@ -95,6 +95,7 @@ def test_our_own_older_write_is_not_a_conflict_and_is_not_sent_again() -> None:
     )
 
     assert (plan.write_to, plan.conflicts, plan.look_again) == (frozenset(), {}, False)
+    assert plan.undelivered == {"asking_price": {"kept": 45_000_000, "rejected": 1}}
 
 
 def test_a_system_we_never_wrote_to_is_filled_in_without_blame() -> None:

@@ -1,6 +1,6 @@
 """Prometheus metrics, all in one place."""
 
-from prometheus_client import Counter
+from prometheus_client import Counter, Gauge
 
 WEBHOOK_EVENTS = Counter(
     "concord_webhook_events_total",
@@ -14,3 +14,11 @@ WEBHOOK_REQUESTS_FAILED = Counter(
 )
 JOBS = Counter("concord_jobs_total", "Jobs worked on, by outcome.", ["source", "outcome"])
 WRITES = Counter("concord_writes_total", "Delivery attempts, by outcome.", ["target", "outcome"])
+DRIFT = Counter("concord_drift_total", "Differences found by reconciliation.", ["system", "kind"])
+RECONCILE_RUNS = Counter(
+    "concord_reconcile_runs_total", "Reconciliations: complete or incomplete.", ["outcome"]
+)
+LISTS_SUBSCRIPTION_EXPIRES = Gauge(
+    "concord_lists_subscription_expires_timestamp_seconds",
+    "When the Microsoft Lists subscription runs out, in seconds since 1970.",
+)
