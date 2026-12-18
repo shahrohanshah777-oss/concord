@@ -35,6 +35,15 @@ def sign_request(
     return f"sha256={digest.hexdigest()}"
 
 
+def encode(body: Any) -> bytes:
+    """The same body always gives the same bytes, whatever order its keys were added in.
+
+    The plugin recognises a retry by a hash of the bytes. A retry from a restarted worker builds
+    dictionaries from sets in another order, because each process seeds string hashing anew.
+    """
+    return json.dumps(body, sort_keys=True).encode()
+
+
 class WordPressAdapter:
     def __init__(self, gateway: Gateway, base_url: str, secret: SecretStr) -> None:
         self._gateway = gateway
@@ -64,7 +73,7 @@ class WordPressAdapter:
         self, method: str, path: str, body: Any = None, key: str = ""
     ) -> httpx.Response:
         url = httpx.URL(self._base_url + API + path)
-        content = b"" if body is None else json.dumps(body).encode()
+        content = b"" if body is None else encode(body)
         timestamp = str(int(time.time()))
         signature = sign_request(
             self._secret,
