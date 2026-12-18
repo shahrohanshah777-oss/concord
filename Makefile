@@ -9,7 +9,7 @@ ifneq (,$(filter /mnt/%,$(CURDIR)))
 export UV_PROJECT_ENVIRONMENT ?= $(HOME)/.cache/concord/venv
 endif
 
-.PHONY: help secrets up down reset logs migrate migration seed test test-integration test-php lint lint-php format scan ram
+.PHONY: help secrets up down reset logs migrate migration seed drift reconcile test test-integration test-php lint lint-php format scan ram
 
 help: ## List the targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  %-18s %s\n", $$1, $$2}'
@@ -40,6 +40,15 @@ migration: .env ## Draft a migration from schema.py changes: make migration m="a
 
 seed: .env ## Create a few sample deals in the CRM simulator
 	$(COMPOSE) exec -T crm-sim python -m simulators.crm_sim.seed
+
+drift: .env ## Edit a few records in the simulators without telling Concord
+	$(COMPOSE) exec -T crm-sim python -m simulators.drift
+
+reconcile: .env ## Repair what webhooks missed, with a report in reports/; dry=1 only reports
+	@mkdir -p reports
+	@$(COMPOSE) exec -T worker concord reconcile $(if $(dry),--dry-run) > reports/latest.md; \
+	status=$$?; cat reports/latest.md; \
+	$(COMPOSE) exec -T worker concord report --json > reports/latest.json; exit $$status
 
 test: ## Run the tests that need no running services
 	uv run --frozen pytest -m "not integration"

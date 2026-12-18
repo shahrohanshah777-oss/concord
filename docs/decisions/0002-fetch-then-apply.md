@@ -37,7 +37,7 @@ Graph doesn't document any ordering for them.
   never on the path it took to get there.
 - Each job costs at least one API read, which counts against the source's rate limit.
 - A lost webhook still goes unnoticed until the next event for that record or the next
-  reconciliation.
+  [reconciliation](0009-reconciliation.md).
 
 ## Alternatives
 

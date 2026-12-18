@@ -5,9 +5,8 @@ WordPress. It is built around the ways webhook integrations fail in practice: ev
 twice, out of order, late or not at all, and targets that throttle or go down.
 
 > **Status: early development.** Deals sync between the CRM simulator, the Microsoft Lists simulator
-> and a real WordPress site. Nightly reconciliation is still to come, so a webhook that gets lost is
-> not repaired yet. The running stack also has no Lists subscription yet, so edits made in the list
-> are only picked up in tests.
+> and a real WordPress site, and a nightly reconciliation repairs what the webhooks missed. The chaos
+> scenarios, the AI components and the dashboards are still to come.
 > Design decisions are recorded in [docs/decisions](docs/decisions), and the failures it will be
 > tested against are listed in [docs/chaos-scenarios.md](docs/chaos-scenarios.md).
 
@@ -63,8 +62,9 @@ and the same one works for `admin`.
 
 `make help` lists every target. All ports are published on `127.0.0.1` only.
 
-The simulators forget everything when they restart, but Concord's database doesn't. Run `make reset`
-to start over with both empty.
+The simulators forget everything when they restart, but Concord's database doesn't. Until you run
+`make reset`, reconciliation reports the old deals as missing. It doesn't act on them, because
+that many records don't normally vanish at once.
 
 Work that failed for good waits in the dead-letter queue until someone decides about it:
 
@@ -76,6 +76,17 @@ docker compose --env-file .env -f ops/docker-compose.yml exec worker concord dlq
 values, so an old entry can't undo a newer change
 ([why](docs/decisions/0008-delivery-failures.md)).
 
+Every night at 03:00 UTC, Concord reads all records in all three systems and repairs what the webhooks
+missed ([how](docs/decisions/0009-reconciliation.md)). To see it work, run it by hand after `make seed`:
+
+```sh
+make drift             # edit a few records in the CRM and the list, and lose the webhooks
+make reconcile dry=1   # only report
+make reconcile         # report and repair; the report is also saved in reports/
+```
+
+[This is what a report looks like](reports/examples/drift.md).
+
 On Windows, run `make` inside WSL2. If Docker Engine runs inside the WSL distro rather than through
 Docker Desktop, keep a WSL terminal open: WSL shuts an idle distro down, and the containers stop
 with it.
@@ -86,20 +97,20 @@ To scan for secrets and lint on every commit, install the hooks with
 ## Idle memory
 
 `make ram` averages 5 samples after a 60-second settle. This is the middle of three fresh starts,
-which were within 3 MiB of each other, on a Ryzen 5 7530U laptop with Docker Engine 29.7 in WSL2. The
+which were within 6 MiB of each other, on a Ryzen 5 7530U laptop with Docker Engine 29.7 in WSL2. The
 first start after building the images can read about 100 MiB higher.
 
 | Container | Idle RAM (MiB) |
 |---|---:|
-| crm-sim | 45 |
-| ingress | 79 |
+| crm-sim | 47 |
+| ingress | 80 |
 | lists-sim | 45 |
 | mysql | 199 |
-| postgres | 56 |
-| wordpress | 100 |
+| postgres | 57 |
+| wordpress | 107 |
 | wordpress-cron | 1 |
-| worker | 66 |
-| **Total** | **593** |
+| worker | 69 |
+| **Total** | **605** |
 
 MySQL runs with its performance schema off and a 64 MB buffer pool, because it only serves one small
 site.

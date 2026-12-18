@@ -20,6 +20,9 @@ curl -X POST localhost:8081/_chaos -H 'Content-Type: application/json' \
   -d '{"duplicate_webhooks": 5, "error_rate": 0.3, "seed": 42}'
 ```
 
+`make drift` uses these to edit a few records in both simulators and lose the webhooks, which gives
+`make reconcile` something to find.
+
 A `POST` replaces all settings, so anything left out is switched off. The same `seed` gives the same
 random choices, as long as requests arrive in the same order.
 

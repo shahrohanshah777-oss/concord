@@ -40,7 +40,10 @@ would send three times the allowed rate.
 - **Replaying writes the deal's current values**, never the ones that failed. An old entry can't undo
   a newer change.
 - After a write has been given up, later events for that record don't send it again. A person
-  decides, or reconciliation does.
+  decides, or [reconciliation](0009-reconciliation.md) tries it once a night.
+- **An entry closes itself when the same work succeeds later**, as `superseded`. A job always reads the
+  current state and a write always carries all fields, so nothing is left to decide. What stays open
+  is still broken.
 
 ## Consequences
 
