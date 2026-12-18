@@ -21,7 +21,8 @@ x-concord: &concord
     LISTS_API_TOKEN: ${LISTS_API_TOKEN:?run make secrets}
     LISTS_RESOURCE: ${LISTS_RESOURCE:?run make secrets}
     LISTS_WEBHOOK_URL: http://ingress:8000/webhooks/lists
-    WORDPRESS_API_URL: http://wordpress
+    # Through Toxiproxy, so the chaos tests can cut the connection. It forwards everything else.
+    WORDPRESS_API_URL: http://toxiproxy:8080
 
 x-wordpress-environment: &wordpress-environment
   WORDPRESS_DB_HOST: mysql
@@ -72,6 +73,8 @@ services:
         condition: service_completed_successfully
       wordpress-setup:
         condition: service_completed_successfully
+      toxiproxy:
+        condition: service_healthy
     healthcheck:
       test:
         - CMD
@@ -118,6 +121,19 @@ services:
       interval: 5s
       timeout: 3s
       retries: 40
+
+  toxiproxy:
+    image: ghcr.io/shopify/toxiproxy:2.12.0
+    command: ["-host=0.0.0.0", "-config=/config/proxies.json"]
+    volumes:
+      - ./toxiproxy:/config:ro
+    ports:
+      - "127.0.0.1:${TOXIPROXY_PORT:-8474}:8474" # its control API, used by tests/chaos
+    healthcheck:
+      test: ["CMD", "/toxiproxy-cli", "list"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
 
   wordpress:
     image: wordpress:7.2.0-php8.3-apache

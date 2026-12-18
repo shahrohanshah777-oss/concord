@@ -1,0 +1,8 @@
+[
+  {
+    "name": "wordpress",
+    "listen": "0.0.0.0:8080",
+    "upstream": "wordpress:80",
+    "enabled": true
+  }
+]
