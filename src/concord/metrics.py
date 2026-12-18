@@ -14,6 +14,11 @@ WEBHOOK_REQUESTS_FAILED = Counter(
 )
 JOBS = Counter("concord_jobs_total", "Jobs worked on, by outcome.", ["source", "outcome"])
 WRITES = Counter("concord_writes_total", "Delivery attempts, by outcome.", ["target", "outcome"])
+BREAKER_CHANGES = Counter(
+    "concord_breaker_changes_total",
+    "Circuit breaker changes, by target and the state it changed to.",
+    ["target", "state"],
+)
 DRIFT = Counter("concord_drift_total", "Differences found by reconciliation.", ["system", "kind"])
 RECONCILE_RUNS = Counter(
     "concord_reconcile_runs_total", "Reconciliations: complete or incomplete.", ["outcome"]

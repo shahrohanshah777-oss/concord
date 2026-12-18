@@ -15,6 +15,7 @@ from sqlalchemy.ext.asyncio import AsyncEngine
 
 from concord.adapters.base import NotSentError, PermanentError, RetryableError
 from concord.db.schema import BreakerState, target_health
+from concord.metrics import BREAKER_CHANGES
 from concord.models import System
 
 TIMEOUT_SECONDS = 10.0
@@ -103,6 +104,8 @@ class Gateway:
                         changes["breaker"] = BreakerState.HALF_OPEN
                         changes["blocked_until"] = health.now + lease
                     await connection.execute(update(target_health).where(self._row).values(changes))
+                    if is_probe and health.breaker != BreakerState.HALF_OPEN:
+                        BREAKER_CHANGES.labels(self._system, BreakerState.HALF_OPEN).inc()
                     return bool(is_probe)
             pause = (cost - tokens) / limits.rate
             if pause > LONGEST_PAUSE_SECONDS:
@@ -150,9 +153,18 @@ class Gateway:
 
     async def _update(self, values: dict[str, Any], *conditions: Any) -> None:
         async with self._engine.begin() as connection:
-            await connection.execute(
-                update(target_health).where(self._row, *conditions).values(values)
+            # Read first, under the same lock, to count the changes of state.
+            before = await connection.scalar(
+                select(target_health.c.breaker).where(self._row).with_for_update()
             )
+            after = await connection.scalar(
+                update(target_health)
+                .where(self._row, *conditions)
+                .values(values)
+                .returning(target_health.c.breaker)
+            )
+        if after is not None and after != before:
+            BREAKER_CHANGES.labels(self._system, after).inc()
 
 
 _CLOSED: dict[str, Any] = {"breaker": BreakerState.CLOSED, "failures": 0, "failed_probes": 0}
