@@ -1,7 +1,14 @@
 # Chaos scenarios
 
 Each scenario injects one kind of failure and checks the state stored in every system afterwards.
-Each will have one named test in `tests/chaos/`. None of them is implemented yet.
+Each has one test, named after its number. Scenarios 6, 7 and 8 run against the Compose stack, where
+processes really die and Toxiproxy really cuts the network
+([test_outages.py](../tests/chaos/test_outages.py)). The others run in one process
+([test_scenarios.py](../tests/chaos/test_scenarios.py)).
+
+`make test-chaos` runs them all. Durations given in minutes are cut to seconds, except in the
+nightly workflow, which sets `CHAOS_FULL=1`: scenario 3 then waits 2 minutes and scenario 8 cuts
+WordPress off for 5.
 
 | # | What goes wrong | What must be true afterwards |
 |---:|---|---|
@@ -33,3 +40,13 @@ Each will have one named test in `tests/chaos/`. None of them is implemented yet
 - **17** and **18** are races between Concord and a person, where the likely bug is silently losing
   the person's edit.
 - **19** is the one moment when there is no mapping yet to prevent a duplicate.
+
+## What the tests showed
+
+- **16:** a replay writes what Concord knows at that moment. If the newer change hasn't reached
+  Concord yet, WordPress gets the replayed value first and the newer one right after. The test checks
+  that it never goes back to an older value.
+- **17:** the test makes the person save exactly between Concord's read and its write, rather than
+  hoping for it.
+- **Random histories** that combine all of these failures at once are in
+  [ADR 12](decisions/0012-convergence-test.md).

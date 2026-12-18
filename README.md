@@ -5,10 +5,19 @@ WordPress. It is built around the ways webhook integrations fail in practice: ev
 twice, out of order, late or not at all, and targets that throttle or go down.
 
 > **Status: early development.** Deals sync between the CRM simulator, the Microsoft Lists simulator
-> and a real WordPress site, and a nightly reconciliation repairs what the webhooks missed. The chaos
-> scenarios, the AI components and the dashboards are still to come.
-> Design decisions are recorded in [docs/decisions](docs/decisions), and the failures it will be
-> tested against are listed in [docs/chaos-scenarios.md](docs/chaos-scenarios.md).
+> and a real WordPress site, and a nightly reconciliation repairs what the webhooks missed. The AI
+> components and the dashboards are still to come. Design decisions are recorded in
+> [docs/decisions](docs/decisions).
+
+## What the tests show
+
+| Check | Result | Reproduce |
+|---|---|---|
+| Random histories of edits in all three systems, with every fault at once, against an [independent oracle](docs/decisions/0012-convergence-test.md) | 300 histories, 1,582 changes by people, 0 divergences (12 minutes) | `HYPOTHESIS_PROFILE=nightly make test-property` |
+| [Chaos scenarios](docs/chaos-scenarios.md), one test each | 19 of 19 pass | `make test-chaos`, or `CHAOS_FULL=1 make test-chaos` for full durations |
+| Bugs the tests found, with the fixes | [docs/bugs-found.md](docs/bugs-found.md) | |
+
+The tests need the stack: run `make up` first.
 
 ## What is simulated and what is real
 
@@ -20,7 +29,8 @@ twice, out of order, late or not at all, and targets that throttle or go down.
 
 Neither simulator has been compared with the real service yet. Their READMEs list the documented
 behaviour they reproduce and the assumptions behind the rest. [docs/simulators.md](docs/simulators.md)
-shows how to make them fail.
+shows how to make them fail. The worker reaches WordPress through
+[Toxiproxy](https://github.com/Shopify/toxiproxy), so tests can cut the network to it.
 
 ## Who owns each field
 
