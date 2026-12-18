@@ -107,20 +107,21 @@ To scan for secrets and lint on every commit, install the hooks with
 ## Idle memory
 
 `make ram` averages 5 samples after a 60-second settle. This is the middle of three fresh starts,
-which were within 6 MiB of each other, on a Ryzen 5 7530U laptop with Docker Engine 29.7 in WSL2. The
+which were within 4 MiB of each other, on a Ryzen 5 7530U laptop with Docker Engine 29.7 in WSL2. The
 first start after building the images can read about 100 MiB higher.
 
 | Container | Idle RAM (MiB) |
 |---|---:|
-| crm-sim | 47 |
-| ingress | 80 |
+| crm-sim | 45 |
+| ingress | 81 |
 | lists-sim | 45 |
-| mysql | 199 |
-| postgres | 57 |
-| wordpress | 107 |
+| mysql | 187 |
+| postgres | 43 |
+| toxiproxy | 3 |
+| wordpress | 69 |
 | wordpress-cron | 1 |
 | worker | 69 |
-| **Total** | **605** |
+| **Total** | **544** |
 
 MySQL runs with its performance schema off and a 64 MB buffer pool, because it only serves one small
 site.
