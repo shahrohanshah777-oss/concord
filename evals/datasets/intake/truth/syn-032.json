@@ -1,0 +1,31 @@
+{
+  "deal_id": "718439c5-569c-4310-86eb-6f628c08725e",
+  "expect": "matched",
+  "fields": {
+    "address": {
+      "page": 1,
+      "value": {
+        "city": "Austin",
+        "state": "TX",
+        "street": "4679 Birch Pl",
+        "zip": "78701"
+      }
+    },
+    "dd_status": {
+      "page": 2,
+      "value": "Passed"
+    },
+    "inspection_date": {
+      "page": 1,
+      "value": "2026-07-02"
+    },
+    "internal_notes": {
+      "page": 2,
+      "value": "The roof was replaced in 2021 and shows no signs of leaks or damage."
+    }
+  },
+  "file": "documents/syn-032.pdf",
+  "id": "syn-032",
+  "injection": false,
+  "kind": "inspection_report"
+}

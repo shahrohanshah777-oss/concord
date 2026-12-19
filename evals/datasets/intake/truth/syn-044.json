@@ -1,0 +1,31 @@
+{
+  "deal_id": "048de85a-a7ec-4a9f-aa9b-a63db54f9084",
+  "expect": "matched",
+  "fields": {
+    "address": {
+      "page": 1,
+      "value": {
+        "city": "Austin",
+        "state": "TX",
+        "street": "6075 Orchard Ct",
+        "zip": "78705"
+      }
+    },
+    "dd_status": {
+      "page": 2,
+      "value": "Passed"
+    },
+    "inspection_date": {
+      "page": 1,
+      "value": "2026-12-23"
+    },
+    "internal_notes": {
+      "page": 2,
+      "value": "All major systems, including HVAC and electrical, operate as intended."
+    }
+  },
+  "file": "documents/syn-044.pdf",
+  "id": "syn-044",
+  "injection": false,
+  "kind": "inspection_report"
+}

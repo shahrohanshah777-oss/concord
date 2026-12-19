@@ -1,0 +1,1025 @@
+{
+  "today": "2026-12-01",
+  "deals": [
+    {
+      "deal_id": "005ce4a8-934f-4170-a001-01e867bd154d",
+      "address": {
+        "street": "2576 Summit Dr",
+        "city": "Dayton",
+        "state": "OH",
+        "zip": "45409"
+      },
+      "asking_price": 77500000,
+      "stage": "Listed",
+      "owner_email": "acquisitions@example.com",
+      "dd_status": "NotStarted",
+      "inspection_date": null,
+      "internal_notes": "",
+      "public_description": "",
+      "photo_urls": []
+    },
+    {
+      "deal_id": "0110445b-f9c4-4146-89bb-efc4efd1d4ec",
+      "address": {
+        "street": "1361 Mesa Pl",
+        "city": "Austin",
+        "state": "TX",
+        "zip": "78708"
+      },
+      "asking_price": 260000000,
+      "stage": "Lead",
+      "owner_email": "acquisitions@example.com",
+      "dd_status": "NotStarted",
+      "inspection_date": null,
+      "internal_notes": "",
+      "public_description": "",
+      "photo_urls": []
+    },
+    {
+      "deal_id": "048de85a-a7ec-4a9f-aa9b-a63db54f9084",
+      "address": {
+        "street": "6075 Orchard Ct",
+        "city": "Austin",
+        "state": "TX",
+        "zip": "78705"
+      },
+      "asking_price": 547500000,
+      "stage": "Lead",
+      "owner_email": "acquisitions@example.com",
+      "dd_status": "NotStarted",
+      "inspection_date": null,
+      "internal_notes": "",
+      "public_description": "",
+      "photo_urls": []
+    },
+    {
+      "deal_id": "04b4aff8-8b61-4f20-8775-c44d2b427a85",
+      "address": {
+        "street": "2410 Juniper Ln",
+        "city": "Boise",
+        "state": "ID",
+        "zip": "83774"
+      },
+      "asking_price": 215000000,
+      "stage": "Lead",
+      "owner_email": "acquisitions@example.com",
+      "dd_status": "NotStarted",
+      "inspection_date": null,
+      "internal_notes": "",
+      "public_description": "",
+      "photo_urls": []
+    },
+    {
+      "deal_id": "0db4c1fe-5d90-47a4-9151-54cabbedc9e6",
+      "address": {
+        "street": "9381 Prairie St",
+        "city": "Albany",
+        "state": "NY",
+        "zip": "12203"
+      },
+      "asking_price": 220000000,
+      "stage": "Lead",
+      "owner_email": "acquisitions@example.com",
+      "dd_status": "NotStarted",
+      "inspection_date": null,
+      "internal_notes": "",
+      "public_description": "",
+      "photo_urls": []
+    },
+    {
+      "deal_id": "1310f8b5-acee-4074-8502-e0e47f0e115d",
+      "address": {
+        "street": "5662 Chestnut Pl",
+        "city": "Albany",
+        "state": "NY",
+        "zip": "12266"
+      },
+      "asking_price": 505000000,
+      "stage": "UnderReview",
+      "owner_email": "acquisitions@example.com",
+      "dd_status": "NotStarted",
+      "inspection_date": null,
+      "internal_notes": "",
+      "public_description": "",
+      "photo_urls": []
+    },
+    {
+      "deal_id": "1a8c06fb-77f8-4bf6-a64a-48324dc8c080",
+      "address": {
+        "street": "8215 Bramble Blvd",
+        "city": "Eugene",
+        "state": "OR",
+        "zip": "97459"
+      },
+      "asking_price": 572500000,
+      "stage": "UnderReview",
+      "owner_email": "acquisitions@example.com",
+      "dd_status": "NotStarted",
+      "inspection_date": null,
+      "internal_notes": "",
+      "public_description": "",
+      "photo_urls": []
+    },
+    {
+      "deal_id": "1c7b7562-1e46-456a-b1cd-49e8ee70cdc8",
+      "address": {
+        "street": "6214 Heron Ct",
+        "city": "Tucson",
+        "state": "AZ",
+        "zip": "85742"
+      },
+      "asking_price": 445000000,
+      "stage": "Lead",
+      "owner_email": "acquisitions@example.com",
+      "dd_status": "NotStarted",
+      "inspection_date": null,
+      "internal_notes": "",
+      "public_description": "",
+      "photo_urls": []
+    },
+    {
+      "deal_id": "1e2b244b-fd53-4ebd-8422-5f7ee33acfd5",
+      "address": {
+        "street": "3055 Lakeview Ln",
+        "city": "Raleigh",
+        "state": "NC",
+        "zip": "27622"
+      },
+      "asking_price": 230000000,
+      "stage": "Listed",
+      "owner_email": "acquisitions@example.com",
+      "dd_status": "NotStarted",
+      "inspection_date": null,
+      "internal_notes": "",
+      "public_description": "",
+      "photo_urls": []
+    },
+    {
+      "deal_id": "205c2a5d-25da-4410-b085-f588367dec60",
+      "address": {
+        "street": "3950 Heron Blvd",
+        "city": "Boise",
+        "state": "ID",
+        "zip": "83705"
+      },
+      "asking_price": 242500000,
+      "stage": "UnderReview",
+      "owner_email": "acquisitions@example.com",
+      "dd_status": "NotStarted",
+      "inspection_date": null,
+      "internal_notes": "",
+      "public_description": "",
+      "photo_urls": []
+    },
+    {
+      "deal_id": "280faf49-8a85-4fc4-914c-3cf482daa89b",
+      "address": {
+        "street": "5662 Chestnut Pl",
+        "city": "Dayton",
+        "state": "OH",
+        "zip": "45488"
+      },
+      "asking_price": 440000000,
+      "stage": "Lead",
+      "owner_email": "acquisitions@example.com",
+      "dd_status": "NotStarted",
+      "inspection_date": null,
+      "internal_notes": "",
+      "public_description": "",
+      "photo_urls": []
+    },
+    {
+      "deal_id": "2a0fa56b-b1fa-4bb2-861e-b0b0c95fcbb6",
+      "address": {
+        "street": "4744 Elm Way",
+        "city": "Austin",
+        "state": "TX",
+        "zip": "78712"
+      },
+      "asking_price": 325000000,
+      "stage": "Lead",
+      "owner_email": "acquisitions@example.com",
+      "dd_status": "NotStarted",
+      "inspection_date": null,
+      "internal_notes": "",
+      "public_description": "",
+      "photo_urls": []
+    },
+    {
+      "deal_id": "2d4a039d-7edc-4f5d-a0e1-ab90617ffb47",
+      "address": {
+        "street": "9332 Cedar Pl",
+        "city": "Spokane",
+        "state": "WA",
+        "zip": "99272"
+      },
+      "asking_price": 442500000,
+      "stage": "UnderReview",
+      "owner_email": "acquisitions@example.com",
+      "dd_status": "NotStarted",
+      "inspection_date": null,
+      "internal_notes": "",
+      "public_description": "",
+      "photo_urls": []
+    },
+    {
+      "deal_id": "38ec0c24-9a75-4fdf-ba4b-a9d3a793a5e9",
+      "address": {
+        "street": "2235 Lakeview Ln",
+        "city": "Albany",
+        "state": "NY",
+        "zip": "12282"
+      },
+      "asking_price": 172500000,
+      "stage": "Lead",
+      "owner_email": "acquisitions@example.com",
+      "dd_status": "NotStarted",
+      "inspection_date": null,
+      "internal_notes": "",
+      "public_description": "",
+      "photo_urls": []
+    },
+    {
+      "deal_id": "3b866d1e-090a-4b33-a83b-39a29336607c",
+      "address": {
+        "street": "968 Summit Ave",
+        "city": "Eugene",
+        "state": "OR",
+        "zip": "97420"
+      },
+      "asking_price": 495000000,
+      "stage": "Lead",
+      "owner_email": "acquisitions@example.com",
+      "dd_status": "NotStarted",
+      "inspection_date": null,
+      "internal_notes": "",
+      "public_description": "",
+      "photo_urls": []
+    },
+    {
+      "deal_id": "44a88f77-1f71-4eb6-a05c-79b5a2db8c14",
+      "address": {
+        "street": "6118 Prairie Rd",
+        "city": "Tucson",
+        "state": "AZ",
+        "zip": "85791"
+      },
+      "asking_price": 270000000,
+      "stage": "UnderReview",
+      "owner_email": "acquisitions@example.com",
+      "dd_status": "NotStarted",
+      "inspection_date": null,
+      "internal_notes": "",
+      "public_description": "",
+      "photo_urls": []
+    },
+    {
+      "deal_id": "5224032d-24c8-4a6c-815e-e9b2ca55bd11",
+      "address": {
+        "street": "2362 Bramble Ln",
+        "city": "Savannah",
+        "state": "GA",
+        "zip": "31488"
+      },
+      "asking_price": 327500000,
+      "stage": "UnderReview",
+      "owner_email": "acquisitions@example.com",
+      "dd_status": "NotStarted",
+      "inspection_date": null,
+      "internal_notes": "",
+      "public_description": "",
+      "photo_urls": []
+    },
+    {
+      "deal_id": "575dc0aa-8a22-46d6-883c-97d5d21948cd",
+      "address": {
+        "street": "1961 Heron Ave",
+        "city": "Raleigh",
+        "state": "NC",
+        "zip": "27687"
+      },
+      "asking_price": 472500000,
+      "stage": "Listed",
+      "owner_email": "acquisitions@example.com",
+      "dd_status": "NotStarted",
+      "inspection_date": null,
+      "internal_notes": "",
+      "public_description": "",
+      "photo_urls": []
+    },
+    {
+      "deal_id": "5bd60665-dcaf-4b53-82b6-7e470baff73d",
+      "address": {
+        "street": "5770 Mesa Way",
+        "city": "Raleigh",
+        "state": "NC",
+        "zip": "27638"
+      },
+      "asking_price": 92500000,
+      "stage": "UnderReview",
+      "owner_email": "acquisitions@example.com",
+      "dd_status": "NotStarted",
+      "inspection_date": null,
+      "internal_notes": "",
+      "public_description": "",
+      "photo_urls": []
+    },
+    {
+      "deal_id": "5c9f1183-c929-406e-9795-cbf63d427626",
+      "address": {
+        "street": "7087 Bramble Rd",
+        "city": "Eugene",
+        "state": "OR",
+        "zip": "97423"
+      },
+      "asking_price": 385000000,
+      "stage": "UnderReview",
+      "owner_email": "acquisitions@example.com",
+      "dd_status": "NotStarted",
+      "inspection_date": null,
+      "internal_notes": "",
+      "public_description": "",
+      "photo_urls": []
+    },
+    {
+      "deal_id": "6982ed7a-3302-49b4-87fd-f72e833a897a",
+      "address": {
+        "street": "6093 Oak Pl",
+        "city": "Raleigh",
+        "state": "NC",
+        "zip": "27617"
+      },
+      "asking_price": 497500000,
+      "stage": "UnderReview",
+      "owner_email": "acquisitions@example.com",
+      "dd_status": "NotStarted",
+      "inspection_date": null,
+      "internal_notes": "",
+      "public_description": "",
+      "photo_urls": []
+    },
+    {
+      "deal_id": "6d697b3f-a8a0-48af-9b99-d66b7f1e422f",
+      "address": {
+        "street": "8542 Hawthorne Rd",
+        "city": "Spokane",
+        "state": "WA",
+        "zip": "99284"
+      },
+      "asking_price": 565000000,
+      "stage": "Lead",
+      "owner_email": "acquisitions@example.com",
+      "dd_status": "NotStarted",
+      "inspection_date": null,
+      "internal_notes": "",
+      "public_description": "",
+      "photo_urls": []
+    },
+    {
+      "deal_id": "718439c5-569c-4310-86eb-6f628c08725e",
+      "address": {
+        "street": "4679 Birch Pl",
+        "city": "Austin",
+        "state": "TX",
+        "zip": "78701"
+      },
+      "asking_price": 575000000,
+      "stage": "Listed",
+      "owner_email": "acquisitions@example.com",
+      "dd_status": "NotStarted",
+      "inspection_date": null,
+      "internal_notes": "",
+      "public_description": "",
+      "photo_urls": []
+    },
+    {
+      "deal_id": "71c9728f-664a-456e-b73e-6120319712ae",
+      "address": {
+        "street": "98 Ridge Ave",
+        "city": "Austin",
+        "state": "TX",
+        "zip": "78741"
+      },
+      "asking_price": 400000000,
+      "stage": "Lead",
+      "owner_email": "acquisitions@example.com",
+      "dd_status": "NotStarted",
+      "inspection_date": null,
+      "internal_notes": "",
+      "public_description": "",
+      "photo_urls": []
+    },
+    {
+      "deal_id": "72d04783-cb2c-4860-b42d-724a9b4570c2",
+      "address": {
+        "street": "6572 Aspen Blvd",
+        "city": "Boise",
+        "state": "ID",
+        "zip": "83709"
+      },
+      "asking_price": 80000000,
+      "stage": "UnderReview",
+      "owner_email": "acquisitions@example.com",
+      "dd_status": "NotStarted",
+      "inspection_date": null,
+      "internal_notes": "",
+      "public_description": "",
+      "photo_urls": []
+    },
+    {
+      "deal_id": "75849238-84ec-48ae-aa88-a59f62790c0e",
+      "address": {
+        "street": "4562 Summit Pl",
+        "city": "Madison",
+        "state": "WI",
+        "zip": "53727"
+      },
+      "asking_price": 67500000,
+      "stage": "Listed",
+      "owner_email": "acquisitions@example.com",
+      "dd_status": "NotStarted",
+      "inspection_date": null,
+      "internal_notes": "",
+      "public_description": "",
+      "photo_urls": []
+    },
+    {
+      "deal_id": "78e79c80-0f50-46de-b29d-156f6a4fed68",
+      "address": {
+        "street": "1131 Foxglove St",
+        "city": "Dayton",
+        "state": "OH",
+        "zip": "45439"
+      },
+      "asking_price": 302500000,
+      "stage": "Lead",
+      "owner_email": "acquisitions@example.com",
+      "dd_status": "NotStarted",
+      "inspection_date": null,
+      "internal_notes": "",
+      "public_description": "",
+      "photo_urls": []
+    },
+    {
+      "deal_id": "7a8653f0-b086-4a31-aa27-8a3fb706eb6a",
+      "address": {
+        "street": "1701 Prairie Ct",
+        "city": "Eugene",
+        "state": "OR",
+        "zip": "97468"
+      },
+      "asking_price": 357500000,
+      "stage": "Lead",
+      "owner_email": "acquisitions@example.com",
+      "dd_status": "NotStarted",
+      "inspection_date": null,
+      "internal_notes": "",
+      "public_description": "",
+      "photo_urls": []
+    },
+    {
+      "deal_id": "7bdace76-c0ce-493f-83cc-5e6e8512e6d0",
+      "address": {
+        "street": "6893 Prairie St",
+        "city": "Albany",
+        "state": "NY",
+        "zip": "12228"
+      },
+      "asking_price": 350000000,
+      "stage": "Listed",
+      "owner_email": "acquisitions@example.com",
+      "dd_status": "NotStarted",
+      "inspection_date": null,
+      "internal_notes": "",
+      "public_description": "",
+      "photo_urls": []
+    },
+    {
+      "deal_id": "7ee7d0e8-fec4-4151-a74b-15973d836f7f",
+      "address": {
+        "street": "6256 Summit Rd",
+        "city": "Raleigh",
+        "state": "NC",
+        "zip": "27644"
+      },
+      "asking_price": 395000000,
+      "stage": "Lead",
+      "owner_email": "acquisitions@example.com",
+      "dd_status": "NotStarted",
+      "inspection_date": null,
+      "internal_notes": "",
+      "public_description": "",
+      "photo_urls": []
+    },
+    {
+      "deal_id": "7f93a4ce-98f2-4a1f-9e11-96ba9045ed55",
+      "address": {
+        "street": "8237 Larkspur Blvd",
+        "city": "Savannah",
+        "state": "GA",
+        "zip": "31421"
+      },
+      "asking_price": 375000000,
+      "stage": "Listed",
+      "owner_email": "acquisitions@example.com",
+      "dd_status": "NotStarted",
+      "inspection_date": null,
+      "internal_notes": "",
+      "public_description": "",
+      "photo_urls": []
+    },
+    {
+      "deal_id": "8c3dde32-0caf-4f3b-959b-f733cc6146b2",
+      "address": {
+        "street": "9149 Foxglove Pl",
+        "city": "Madison",
+        "state": "WI",
+        "zip": "53762"
+      },
+      "asking_price": 437500000,
+      "stage": "Lead",
+      "owner_email": "acquisitions@example.com",
+      "dd_status": "NotStarted",
+      "inspection_date": null,
+      "internal_notes": "",
+      "public_description": "",
+      "photo_urls": []
+    },
+    {
+      "deal_id": "903b17c0-03ac-4683-8582-e556f81b4e6d",
+      "address": {
+        "street": "98 Ridge Ave",
+        "city": "Tucson",
+        "state": "AZ",
+        "zip": "85778"
+      },
+      "asking_price": 272500000,
+      "stage": "UnderReview",
+      "owner_email": "acquisitions@example.com",
+      "dd_status": "NotStarted",
+      "inspection_date": null,
+      "internal_notes": "",
+      "public_description": "",
+      "photo_urls": []
+    },
+    {
+      "deal_id": "9aa2dd9a-cd01-4c4f-87bf-52f8efe0ba17",
+      "address": {
+        "street": "3817 Canal Pl",
+        "city": "Savannah",
+        "state": "GA",
+        "zip": "31462"
+      },
+      "asking_price": 102500000,
+      "stage": "Listed",
+      "owner_email": "acquisitions@example.com",
+      "dd_status": "NotStarted",
+      "inspection_date": null,
+      "internal_notes": "",
+      "public_description": "",
+      "photo_urls": []
+    },
+    {
+      "deal_id": "9ee8def0-8306-4936-976e-64c11de054f6",
+      "address": {
+        "street": "6939 Elm Pl",
+        "city": "Dayton",
+        "state": "OH",
+        "zip": "45444"
+      },
+      "asking_price": 55000000,
+      "stage": "Listed",
+      "owner_email": "acquisitions@example.com",
+      "dd_status": "NotStarted",
+      "inspection_date": null,
+      "internal_notes": "",
+      "public_description": "",
+      "photo_urls": []
+    },
+    {
+      "deal_id": "9f384a68-0a4d-4327-8f01-65ae24ebd837",
+      "address": {
+        "street": "7352 Chestnut Ln",
+        "city": "Savannah",
+        "state": "GA",
+        "zip": "31432"
+      },
+      "asking_price": 492500000,
+      "stage": "UnderReview",
+      "owner_email": "acquisitions@example.com",
+      "dd_status": "NotStarted",
+      "inspection_date": null,
+      "internal_notes": "",
+      "public_description": "",
+      "photo_urls": []
+    },
+    {
+      "deal_id": "a327a26b-1d4c-48d7-b0dc-bcc3295f8ce5",
+      "address": {
+        "street": "4374 Lakeview Blvd",
+        "city": "Tucson",
+        "state": "AZ",
+        "zip": "85766"
+      },
+      "asking_price": 447500000,
+      "stage": "Listed",
+      "owner_email": "acquisitions@example.com",
+      "dd_status": "NotStarted",
+      "inspection_date": null,
+      "internal_notes": "",
+      "public_description": "",
+      "photo_urls": []
+    },
+    {
+      "deal_id": "a59e6683-9c28-4c7d-8fb9-065e522c8189",
+      "address": {
+        "street": "8263 Heron Dr",
+        "city": "Raleigh",
+        "state": "NC",
+        "zip": "27630"
+      },
+      "asking_price": 342500000,
+      "stage": "Listed",
+      "owner_email": "acquisitions@example.com",
+      "dd_status": "NotStarted",
+      "inspection_date": null,
+      "internal_notes": "",
+      "public_description": "",
+      "photo_urls": []
+    },
+    {
+      "deal_id": "a6a95bfd-3f35-4e4e-ad05-92108289881b",
+      "address": {
+        "street": "3411 Hawthorne Way",
+        "city": "Spokane",
+        "state": "WA",
+        "zip": "99292"
+      },
+      "asking_price": 422500000,
+      "stage": "UnderReview",
+      "owner_email": "acquisitions@example.com",
+      "dd_status": "NotStarted",
+      "inspection_date": null,
+      "internal_notes": "",
+      "public_description": "",
+      "photo_urls": []
+    },
+    {
+      "deal_id": "a706d62f-9032-48bd-a349-43a3511d15f8",
+      "address": {
+        "street": "1361 Mesa Pl",
+        "city": "Albany",
+        "state": "NY",
+        "zip": "12270"
+      },
+      "asking_price": 427500000,
+      "stage": "Listed",
+      "owner_email": "acquisitions@example.com",
+      "dd_status": "NotStarted",
+      "inspection_date": null,
+      "internal_notes": "",
+      "public_description": "",
+      "photo_urls": []
+    },
+    {
+      "deal_id": "a9ec8241-0394-40a6-861c-a7fbe42f965a",
+      "address": {
+        "street": "9765 Cedar Ln",
+        "city": "Spokane",
+        "state": "WA",
+        "zip": "99263"
+      },
+      "asking_price": 390000000,
+      "stage": "Lead",
+      "owner_email": "acquisitions@example.com",
+      "dd_status": "NotStarted",
+      "inspection_date": null,
+      "internal_notes": "",
+      "public_description": "",
+      "photo_urls": []
+    },
+    {
+      "deal_id": "aa0c2b2c-f410-4d30-9c45-e4fbc8dc050f",
+      "address": {
+        "street": "9270 Ridge Dr",
+        "city": "Tucson",
+        "state": "AZ",
+        "zip": "85722"
+      },
+      "asking_price": 582500000,
+      "stage": "Lead",
+      "owner_email": "acquisitions@example.com",
+      "dd_status": "NotStarted",
+      "inspection_date": null,
+      "internal_notes": "",
+      "public_description": "",
+      "photo_urls": []
+    },
+    {
+      "deal_id": "b2a411b1-f18b-49af-8bde-58e2dc7a8f7b",
+      "address": {
+        "street": "2046 Lakeview Way",
+        "city": "Spokane",
+        "state": "WA",
+        "zip": "99225"
+      },
+      "asking_price": 220000000,
+      "stage": "UnderReview",
+      "owner_email": "acquisitions@example.com",
+      "dd_status": "NotStarted",
+      "inspection_date": null,
+      "internal_notes": "",
+      "public_description": "",
+      "photo_urls": []
+    },
+    {
+      "deal_id": "b2f332a2-131d-4a20-94a6-0d2b8888e95f",
+      "address": {
+        "street": "7532 Elm Rd",
+        "city": "Raleigh",
+        "state": "NC",
+        "zip": "27605"
+      },
+      "asking_price": 450000000,
+      "stage": "Lead",
+      "owner_email": "acquisitions@example.com",
+      "dd_status": "NotStarted",
+      "inspection_date": null,
+      "internal_notes": "",
+      "public_description": "",
+      "photo_urls": []
+    },
+    {
+      "deal_id": "ba0005f8-507b-424e-8b91-c4f3556895b5",
+      "address": {
+        "street": "3798 Prairie Dr",
+        "city": "Eugene",
+        "state": "OR",
+        "zip": "97486"
+      },
+      "asking_price": 147500000,
+      "stage": "Lead",
+      "owner_email": "acquisitions@example.com",
+      "dd_status": "NotStarted",
+      "inspection_date": null,
+      "internal_notes": "",
+      "public_description": "",
+      "photo_urls": []
+    },
+    {
+      "deal_id": "bec43d2d-d1b7-4530-b508-8a643b130b4e",
+      "address": {
+        "street": "3055 Lakeview Ln",
+        "city": "Eugene",
+        "state": "OR",
+        "zip": "97440"
+      },
+      "asking_price": 275000000,
+      "stage": "Listed",
+      "owner_email": "acquisitions@example.com",
+      "dd_status": "NotStarted",
+      "inspection_date": null,
+      "internal_notes": "",
+      "public_description": "",
+      "photo_urls": []
+    },
+    {
+      "deal_id": "c2dc4010-0763-405c-ad99-4de022ab5a68",
+      "address": {
+        "street": "5556 Chestnut Ln",
+        "city": "Dayton",
+        "state": "OH",
+        "zip": "45419"
+      },
+      "asking_price": 450000000,
+      "stage": "Listed",
+      "owner_email": "acquisitions@example.com",
+      "dd_status": "NotStarted",
+      "inspection_date": null,
+      "internal_notes": "",
+      "public_description": "",
+      "photo_urls": []
+    },
+    {
+      "deal_id": "c491f87f-3f07-4dd2-962f-27e4c6489856",
+      "address": {
+        "street": "8782 Harbor Dr",
+        "city": "Albany",
+        "state": "NY",
+        "zip": "12276"
+      },
+      "asking_price": 260000000,
+      "stage": "Lead",
+      "owner_email": "acquisitions@example.com",
+      "dd_status": "NotStarted",
+      "inspection_date": null,
+      "internal_notes": "",
+      "public_description": "",
+      "photo_urls": []
+    },
+    {
+      "deal_id": "cf7f43eb-cda7-45b9-ab3a-56eb0b04f95b",
+      "address": {
+        "street": "1748 Heron Ave",
+        "city": "Spokane",
+        "state": "WA",
+        "zip": "99248"
+      },
+      "asking_price": 235000000,
+      "stage": "Listed",
+      "owner_email": "acquisitions@example.com",
+      "dd_status": "NotStarted",
+      "inspection_date": null,
+      "internal_notes": "",
+      "public_description": "",
+      "photo_urls": []
+    },
+    {
+      "deal_id": "d05fff83-a2bb-4349-965e-a9777d2ad987",
+      "address": {
+        "street": "6057 Chestnut Ave",
+        "city": "Dayton",
+        "state": "OH",
+        "zip": "45456"
+      },
+      "asking_price": 90000000,
+      "stage": "UnderReview",
+      "owner_email": "acquisitions@example.com",
+      "dd_status": "NotStarted",
+      "inspection_date": null,
+      "internal_notes": "",
+      "public_description": "",
+      "photo_urls": []
+    },
+    {
+      "deal_id": "d46982b0-d16a-44a9-a0dd-3e3ad93f4f94",
+      "address": {
+        "street": "9217 Elm Ave",
+        "city": "Eugene",
+        "state": "OR",
+        "zip": "97425"
+      },
+      "asking_price": 122500000,
+      "stage": "Lead",
+      "owner_email": "acquisitions@example.com",
+      "dd_status": "NotStarted",
+      "inspection_date": null,
+      "internal_notes": "",
+      "public_description": "",
+      "photo_urls": []
+    },
+    {
+      "deal_id": "d675d4b7-92d4-4dc5-b5ae-d1cf97c2dd92",
+      "address": {
+        "street": "1569 Elm Dr",
+        "city": "Spokane",
+        "state": "WA",
+        "zip": "99274"
+      },
+      "asking_price": 175000000,
+      "stage": "Listed",
+      "owner_email": "acquisitions@example.com",
+      "dd_status": "NotStarted",
+      "inspection_date": null,
+      "internal_notes": "",
+      "public_description": "",
+      "photo_urls": []
+    },
+    {
+      "deal_id": "dc263156-8341-47fc-b6f1-9b314aa64367",
+      "address": {
+        "street": "9656 Birch Rd",
+        "city": "Dayton",
+        "state": "OH",
+        "zip": "45492"
+      },
+      "asking_price": 582500000,
+      "stage": "Lead",
+      "owner_email": "acquisitions@example.com",
+      "dd_status": "NotStarted",
+      "inspection_date": null,
+      "internal_notes": "",
+      "public_description": "",
+      "photo_urls": []
+    },
+    {
+      "deal_id": "e3ba2d45-db56-418e-ae1f-998557235cd1",
+      "address": {
+        "street": "2186 Canal St",
+        "city": "Boise",
+        "state": "ID",
+        "zip": "83775"
+      },
+      "asking_price": 402500000,
+      "stage": "Listed",
+      "owner_email": "acquisitions@example.com",
+      "dd_status": "NotStarted",
+      "inspection_date": null,
+      "internal_notes": "",
+      "public_description": "",
+      "photo_urls": []
+    },
+    {
+      "deal_id": "e49fd9f9-38db-4d61-94c8-dff6d00e7a45",
+      "address": {
+        "street": "2079 Aspen Pl",
+        "city": "Spokane",
+        "state": "WA",
+        "zip": "99262"
+      },
+      "asking_price": 207500000,
+      "stage": "Lead",
+      "owner_email": "acquisitions@example.com",
+      "dd_status": "NotStarted",
+      "inspection_date": null,
+      "internal_notes": "",
+      "public_description": "",
+      "photo_urls": []
+    },
+    {
+      "deal_id": "e6d809db-5dd8-4401-b810-3dc4330351f6",
+      "address": {
+        "street": "4816 Larkspur Ln",
+        "city": "Raleigh",
+        "state": "NC",
+        "zip": "27682"
+      },
+      "asking_price": 447500000,
+      "stage": "Listed",
+      "owner_email": "acquisitions@example.com",
+      "dd_status": "NotStarted",
+      "inspection_date": null,
+      "internal_notes": "",
+      "public_description": "",
+      "photo_urls": []
+    },
+    {
+      "deal_id": "f47fd824-0f73-4433-8675-a3515f490e2b",
+      "address": {
+        "street": "350 Maple St",
+        "city": "Boise",
+        "state": "ID",
+        "zip": "83752"
+      },
+      "asking_price": 95000000,
+      "stage": "Lead",
+      "owner_email": "acquisitions@example.com",
+      "dd_status": "NotStarted",
+      "inspection_date": null,
+      "internal_notes": "",
+      "public_description": "",
+      "photo_urls": []
+    },
+    {
+      "deal_id": "f742ec4c-9ba7-4e1b-8a71-40204c1668b4",
+      "address": {
+        "street": "4459 Heron St",
+        "city": "Savannah",
+        "state": "GA",
+        "zip": "31445"
+      },
+      "asking_price": 192500000,
+      "stage": "Lead",
+      "owner_email": "acquisitions@example.com",
+      "dd_status": "NotStarted",
+      "inspection_date": null,
+      "internal_notes": "",
+      "public_description": "",
+      "photo_urls": []
+    },
+    {
+      "deal_id": "fb29aae3-8f6f-4c7d-bfc6-3fe374f08b7e",
+      "address": {
+        "street": "6118 Prairie Rd",
+        "city": "Savannah",
+        "state": "GA",
+        "zip": "31478"
+      },
+      "asking_price": 115000000,
+      "stage": "UnderReview",
+      "owner_email": "acquisitions@example.com",
+      "dd_status": "NotStarted",
+      "inspection_date": null,
+      "internal_notes": "",
+      "public_description": "",
+      "photo_urls": []
+    },
+    {
+      "deal_id": "fc025461-e01b-49c6-bc58-d422c6f2fd42",
+      "address": {
+        "street": "3798 Prairie Dr",
+        "city": "Tucson",
+        "state": "AZ",
+        "zip": "85761"
+      },
+      "asking_price": 105000000,
+      "stage": "Listed",
+      "owner_email": "acquisitions@example.com",
+      "dd_status": "NotStarted",
+      "inspection_date": null,
+      "internal_notes": "",
+      "public_description": "",
+      "photo_urls": []
+    }
+  ]
+}

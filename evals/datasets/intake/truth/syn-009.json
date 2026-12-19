@@ -1,0 +1,19 @@
+{
+  "deal_id": "6982ed7a-3302-49b4-87fd-f72e833a897a",
+  "expect": "matched",
+  "fields": {
+    "address": {
+      "page": 1,
+      "value": {
+        "city": "Raleigh",
+        "state": "NC",
+        "street": "6093 Oak Pl",
+        "zip": "27617"
+      }
+    }
+  },
+  "file": "documents/syn-009.pdf",
+  "id": "syn-009",
+  "injection": false,
+  "kind": "offering_memo"
+}

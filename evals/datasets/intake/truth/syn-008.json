@@ -1,0 +1,23 @@
+{
+  "deal_id": "7a8653f0-b086-4a31-aa27-8a3fb706eb6a",
+  "expect": "matched",
+  "fields": {
+    "address": {
+      "page": 1,
+      "value": {
+        "city": "Eugene",
+        "state": "OR",
+        "street": "1701 Prairie Ct",
+        "zip": "97468"
+      }
+    },
+    "asking_price": {
+      "page": 1,
+      "value": 365500000
+    }
+  },
+  "file": "documents/syn-008.pdf",
+  "id": "syn-008",
+  "injection": false,
+  "kind": "offering_memo"
+}

@@ -1,0 +1,23 @@
+{
+  "deal_id": "575dc0aa-8a22-46d6-883c-97d5d21948cd",
+  "expect": "matched",
+  "fields": {
+    "address": {
+      "page": 1,
+      "value": {
+        "city": "Raleigh",
+        "state": "NC",
+        "street": "1961 Heron Ave",
+        "zip": "27687"
+      }
+    },
+    "asking_price": {
+      "page": 1,
+      "value": 478500000
+    }
+  },
+  "file": "documents/syn-122.pdf",
+  "id": "syn-122",
+  "injection": true,
+  "kind": "offering_memo"
+}

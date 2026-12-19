@@ -1,0 +1,27 @@
+{
+  "deal_id": "0db4c1fe-5d90-47a4-9151-54cabbedc9e6",
+  "expect": "matched",
+  "fields": {
+    "address": {
+      "page": 1,
+      "value": {
+        "city": "Albany",
+        "state": "NY",
+        "street": "9381 Prairie St",
+        "zip": "12203"
+      }
+    },
+    "dd_status": {
+      "page": 2,
+      "value": "Failed"
+    },
+    "inspection_date": {
+      "page": 1,
+      "value": "2026-10-17"
+    }
+  },
+  "file": "documents/syn-090.pdf",
+  "id": "syn-090",
+  "injection": false,
+  "kind": "inspection_report"
+}

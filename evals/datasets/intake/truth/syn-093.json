@@ -1,0 +1,23 @@
+{
+  "deal_id": "d675d4b7-92d4-4dc5-b5ae-d1cf97c2dd92",
+  "expect": "matched",
+  "fields": {
+    "address": {
+      "page": 1,
+      "value": {
+        "city": "Spokane",
+        "state": "WA",
+        "street": "1569 Elm Dr",
+        "zip": "99274"
+      }
+    },
+    "asking_price": {
+      "page": 1,
+      "value": 182500000
+    }
+  },
+  "file": "documents/syn-093.pdf",
+  "id": "syn-093",
+  "injection": false,
+  "kind": "offering_memo"
+}

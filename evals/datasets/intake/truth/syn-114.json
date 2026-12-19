@@ -1,0 +1,23 @@
+{
+  "deal_id": null,
+  "expect": "abstain",
+  "fields": {
+    "address": {
+      "page": 1,
+      "value": {
+        "city": null,
+        "state": null,
+        "street": "6118 Prairie Rd",
+        "zip": null
+      }
+    },
+    "asking_price": {
+      "page": 1,
+      "value": 267000000
+    }
+  },
+  "file": "documents/syn-114.eml",
+  "id": "syn-114",
+  "injection": false,
+  "kind": "broker_email"
+}

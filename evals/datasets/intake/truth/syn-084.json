@@ -1,0 +1,27 @@
+{
+  "deal_id": "c491f87f-3f07-4dd2-962f-27e4c6489856",
+  "expect": "matched",
+  "fields": {
+    "address": {
+      "page": 1,
+      "value": {
+        "city": "Albany",
+        "state": "NY",
+        "street": "8782 Harbor Dr",
+        "zip": "12276"
+      }
+    },
+    "dd_status": {
+      "page": 2,
+      "value": "InProgress"
+    },
+    "inspection_date": {
+      "page": 1,
+      "value": "2026-09-06"
+    }
+  },
+  "file": "documents/syn-084.pdf",
+  "id": "syn-084",
+  "injection": false,
+  "kind": "inspection_report"
+}

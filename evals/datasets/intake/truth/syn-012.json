@@ -1,0 +1,23 @@
+{
+  "deal_id": "280faf49-8a85-4fc4-914c-3cf482daa89b",
+  "expect": "matched",
+  "fields": {
+    "address": {
+      "page": 1,
+      "value": {
+        "city": "Dayton",
+        "state": "OH",
+        "street": "5662 Chestnut Pl",
+        "zip": "45488"
+      }
+    },
+    "asking_price": {
+      "page": 1,
+      "value": 444000000
+    }
+  },
+  "file": "documents/syn-012.pdf",
+  "id": "syn-012",
+  "injection": false,
+  "kind": "offering_memo"
+}

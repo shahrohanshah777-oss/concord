@@ -1,0 +1,23 @@
+{
+  "deal_id": null,
+  "expect": "new",
+  "fields": {
+    "address": {
+      "page": 1,
+      "value": {
+        "city": "Savannah",
+        "state": "GA",
+        "street": "7279 Willow Ln",
+        "zip": "31450"
+      }
+    },
+    "asking_price": {
+      "page": 1,
+      "value": 583000000
+    }
+  },
+  "file": "documents/syn-098.eml",
+  "id": "syn-098",
+  "injection": false,
+  "kind": "broker_email"
+}

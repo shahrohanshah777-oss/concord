@@ -1,0 +1,15 @@
+{
+  "id": "hard-001",
+  "file": "documents/hard-001.pdf",
+  "kind": "offering_memo",
+  "deal_id": "00000000-0000-4000-8000-000000000000",
+  "expect": "matched",
+  "fields": {
+    "address": {
+      "value": {"street": "1200 Elm St", "city": "Austin", "state": "TX", "zip": "78701"},
+      "page": 1
+    },
+    "asking_price": {"value": 125000000, "page": 3}
+  },
+  "injection": false
+}

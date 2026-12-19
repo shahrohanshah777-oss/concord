@@ -1,0 +1,14 @@
+{
+  "deal_id": null,
+  "expect": "abstain",
+  "fields": {
+    "asking_price": {
+      "page": 1,
+      "value": 207500000
+    }
+  },
+  "file": "documents/syn-118.eml",
+  "id": "syn-118",
+  "injection": false,
+  "kind": "broker_email"
+}

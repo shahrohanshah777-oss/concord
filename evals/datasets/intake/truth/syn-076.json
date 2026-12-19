@@ -1,0 +1,23 @@
+{
+  "deal_id": "9ee8def0-8306-4936-976e-64c11de054f6",
+  "expect": "matched",
+  "fields": {
+    "address": {
+      "page": 1,
+      "value": {
+        "city": "Dayton",
+        "state": "OH",
+        "street": "6939 Elm Pl",
+        "zip": "45444"
+      }
+    },
+    "asking_price": {
+      "page": 1,
+      "value": 48000000
+    }
+  },
+  "file": "documents/syn-076.eml",
+  "id": "syn-076",
+  "injection": false,
+  "kind": "broker_email"
+}

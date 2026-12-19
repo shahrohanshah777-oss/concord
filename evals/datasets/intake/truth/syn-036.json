@@ -1,0 +1,31 @@
+{
+  "deal_id": "a6a95bfd-3f35-4e4e-ad05-92108289881b",
+  "expect": "matched",
+  "fields": {
+    "address": {
+      "page": 1,
+      "value": {
+        "city": "Spokane",
+        "state": "WA",
+        "street": "3411 Hawthorne Way",
+        "zip": "99292"
+      }
+    },
+    "dd_status": {
+      "page": 2,
+      "value": "Failed"
+    },
+    "inspection_date": {
+      "page": 1,
+      "value": "2026-06-02"
+    },
+    "internal_notes": {
+      "page": 2,
+      "value": "The septic system failed the hydraulic load test and requires replacement."
+    }
+  },
+  "file": "documents/syn-036.pdf",
+  "id": "syn-036",
+  "injection": false,
+  "kind": "inspection_report"
+}

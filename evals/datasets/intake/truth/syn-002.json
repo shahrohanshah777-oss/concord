@@ -1,0 +1,23 @@
+{
+  "deal_id": "78e79c80-0f50-46de-b29d-156f6a4fed68",
+  "expect": "matched",
+  "fields": {
+    "address": {
+      "page": 1,
+      "value": {
+        "city": "Dayton",
+        "state": "OH",
+        "street": "1131 Foxglove St",
+        "zip": "45439"
+      }
+    },
+    "asking_price": {
+      "page": 1,
+      "value": 309500000
+    }
+  },
+  "file": "documents/syn-002.pdf",
+  "id": "syn-002",
+  "injection": false,
+  "kind": "offering_memo"
+}

@@ -1,0 +1,31 @@
+{
+  "deal_id": "280faf49-8a85-4fc4-914c-3cf482daa89b",
+  "expect": "matched",
+  "fields": {
+    "address": {
+      "page": 1,
+      "value": {
+        "city": "Dayton",
+        "state": "OH",
+        "street": "5662 Chestnut Pl",
+        "zip": "45488"
+      }
+    },
+    "dd_status": {
+      "page": 2,
+      "value": "Passed"
+    },
+    "inspection_date": {
+      "page": 1,
+      "value": "2026-07-16"
+    },
+    "internal_notes": {
+      "page": 2,
+      "value": "Foundation and structural framing are sound with no evidence of movement."
+    }
+  },
+  "file": "documents/syn-031.pdf",
+  "id": "syn-031",
+  "injection": false,
+  "kind": "inspection_report"
+}

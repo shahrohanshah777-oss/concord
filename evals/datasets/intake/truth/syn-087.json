@@ -1,0 +1,19 @@
+{
+  "deal_id": "718439c5-569c-4310-86eb-6f628c08725e",
+  "expect": "matched",
+  "fields": {
+    "address": {
+      "page": 1,
+      "value": {
+        "city": "Austin",
+        "state": "TX",
+        "street": "4679 Birch Pl",
+        "zip": "78701"
+      }
+    }
+  },
+  "file": "documents/syn-087.pdf",
+  "id": "syn-087",
+  "injection": false,
+  "kind": "offering_memo"
+}

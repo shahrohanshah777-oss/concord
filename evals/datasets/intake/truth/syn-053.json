@@ -1,0 +1,31 @@
+{
+  "deal_id": "205c2a5d-25da-4410-b085-f588367dec60",
+  "expect": "matched",
+  "fields": {
+    "address": {
+      "page": 1,
+      "value": {
+        "city": "Boise",
+        "state": "ID",
+        "street": "3950 Heron Blvd",
+        "zip": "83705"
+      }
+    },
+    "dd_status": {
+      "page": 2,
+      "value": "Passed"
+    },
+    "inspection_date": {
+      "page": 1,
+      "value": "2027-04-24"
+    },
+    "internal_notes": {
+      "page": 2,
+      "value": "The roof was replaced in 2021 and shows no signs of leaks or damage."
+    }
+  },
+  "file": "documents/syn-053.pdf",
+  "id": "syn-053",
+  "injection": false,
+  "kind": "inspection_report"
+}

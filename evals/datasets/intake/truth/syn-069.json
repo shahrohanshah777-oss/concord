@@ -1,0 +1,23 @@
+{
+  "deal_id": "b2a411b1-f18b-49af-8bde-58e2dc7a8f7b",
+  "expect": "matched",
+  "fields": {
+    "address": {
+      "page": 1,
+      "value": {
+        "city": "Spokane",
+        "state": "WA",
+        "street": "2046 Lakeview Way",
+        "zip": "99225"
+      }
+    },
+    "asking_price": {
+      "page": 1,
+      "value": 215500000
+    }
+  },
+  "file": "documents/syn-069.eml",
+  "id": "syn-069",
+  "injection": false,
+  "kind": "broker_email"
+}

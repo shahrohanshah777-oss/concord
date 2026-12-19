@@ -1,0 +1,31 @@
+{
+  "deal_id": "6982ed7a-3302-49b4-87fd-f72e833a897a",
+  "expect": "matched",
+  "fields": {
+    "address": {
+      "page": 1,
+      "value": {
+        "city": "Raleigh",
+        "state": "NC",
+        "street": "6093 Oak Pl",
+        "zip": "27617"
+      }
+    },
+    "dd_status": {
+      "page": 2,
+      "value": "Passed"
+    },
+    "inspection_date": {
+      "page": 1,
+      "value": "2026-08-30"
+    },
+    "internal_notes": {
+      "page": 2,
+      "value": "Foundation and structural framing are sound with no evidence of movement."
+    }
+  },
+  "file": "documents/syn-046.pdf",
+  "id": "syn-046",
+  "injection": false,
+  "kind": "inspection_report"
+}

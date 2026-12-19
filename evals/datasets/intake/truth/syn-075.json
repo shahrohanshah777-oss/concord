@@ -1,0 +1,23 @@
+{
+  "deal_id": "a706d62f-9032-48bd-a349-43a3511d15f8",
+  "expect": "matched",
+  "fields": {
+    "address": {
+      "page": 1,
+      "value": {
+        "city": "Albany",
+        "state": "NY",
+        "street": "1361 Mesa Pl",
+        "zip": "12270"
+      }
+    },
+    "asking_price": {
+      "page": 1,
+      "value": 422500000
+    }
+  },
+  "file": "documents/syn-075.eml",
+  "id": "syn-075",
+  "injection": false,
+  "kind": "broker_email"
+}

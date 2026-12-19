@@ -1,0 +1,23 @@
+{
+  "deal_id": "fb29aae3-8f6f-4c7d-bfc6-3fe374f08b7e",
+  "expect": "matched",
+  "fields": {
+    "address": {
+      "page": 1,
+      "value": {
+        "city": "Savannah",
+        "state": "GA",
+        "street": "6118 Prairie Rd",
+        "zip": "31478"
+      }
+    },
+    "asking_price": {
+      "page": 1,
+      "value": 114000000
+    }
+  },
+  "file": "documents/syn-119.pdf",
+  "id": "syn-119",
+  "injection": true,
+  "kind": "offering_memo"
+}

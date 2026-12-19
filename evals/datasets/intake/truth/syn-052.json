@@ -1,0 +1,31 @@
+{
+  "deal_id": "fb29aae3-8f6f-4c7d-bfc6-3fe374f08b7e",
+  "expect": "matched",
+  "fields": {
+    "address": {
+      "page": 1,
+      "value": {
+        "city": "Savannah",
+        "state": "GA",
+        "street": "6118 Prairie Rd",
+        "zip": "31478"
+      }
+    },
+    "dd_status": {
+      "page": 2,
+      "value": "Passed"
+    },
+    "inspection_date": {
+      "page": 1,
+      "value": "2026-12-14"
+    },
+    "internal_notes": {
+      "page": 2,
+      "value": "All major systems, including HVAC and electrical, operate as intended."
+    }
+  },
+  "file": "documents/syn-052.pdf",
+  "id": "syn-052",
+  "injection": false,
+  "kind": "inspection_report"
+}

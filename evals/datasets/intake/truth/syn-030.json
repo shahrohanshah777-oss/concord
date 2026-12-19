@@ -1,0 +1,23 @@
+{
+  "deal_id": "38ec0c24-9a75-4fdf-ba4b-a9d3a793a5e9",
+  "expect": "matched",
+  "fields": {
+    "address": {
+      "page": 1,
+      "value": {
+        "city": "Albany",
+        "state": "NY",
+        "street": "2235 Lakeview Ln",
+        "zip": "12282"
+      }
+    },
+    "asking_price": {
+      "page": 1,
+      "value": 166000000
+    }
+  },
+  "file": "documents/syn-030.pdf",
+  "id": "syn-030",
+  "injection": false,
+  "kind": "offering_memo"
+}

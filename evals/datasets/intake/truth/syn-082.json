@@ -1,0 +1,23 @@
+{
+  "deal_id": "205c2a5d-25da-4410-b085-f588367dec60",
+  "expect": "matched",
+  "fields": {
+    "address": {
+      "page": 1,
+      "value": {
+        "city": "Boise",
+        "state": "ID",
+        "street": "3950 Heron Blvd",
+        "zip": "83705"
+      }
+    },
+    "asking_price": {
+      "page": 1,
+      "value": 236000000
+    }
+  },
+  "file": "documents/syn-082.eml",
+  "id": "syn-082",
+  "injection": false,
+  "kind": "broker_email"
+}

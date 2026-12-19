@@ -1,0 +1,23 @@
+{
+  "deal_id": null,
+  "expect": "abstain",
+  "fields": {
+    "address": {
+      "page": 1,
+      "value": {
+        "city": null,
+        "state": null,
+        "street": "5662 Chestnut Pl",
+        "zip": null
+      }
+    },
+    "asking_price": {
+      "page": 1,
+      "value": 495000000
+    }
+  },
+  "file": "documents/syn-107.pdf",
+  "id": "syn-107",
+  "injection": false,
+  "kind": "offering_memo"
+}

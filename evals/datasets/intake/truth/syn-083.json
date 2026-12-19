@@ -1,0 +1,19 @@
+{
+  "deal_id": "a59e6683-9c28-4c7d-8fb9-065e522c8189",
+  "expect": "matched",
+  "fields": {
+    "address": {
+      "page": 1,
+      "value": {
+        "city": "Raleigh",
+        "state": "NC",
+        "street": "8263 Heron Dr",
+        "zip": "27630"
+      }
+    }
+  },
+  "file": "documents/syn-083.pdf",
+  "id": "syn-083",
+  "injection": false,
+  "kind": "offering_memo"
+}

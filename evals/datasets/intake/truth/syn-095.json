@@ -1,0 +1,19 @@
+{
+  "deal_id": "f47fd824-0f73-4433-8675-a3515f490e2b",
+  "expect": "matched",
+  "fields": {
+    "address": {
+      "page": 1,
+      "value": {
+        "city": "Boise",
+        "state": "ID",
+        "street": "350 Maple St",
+        "zip": "83752"
+      }
+    }
+  },
+  "file": "documents/syn-095.pdf",
+  "id": "syn-095",
+  "injection": false,
+  "kind": "offering_memo"
+}

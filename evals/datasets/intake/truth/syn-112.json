@@ -1,0 +1,23 @@
+{
+  "deal_id": null,
+  "expect": "abstain",
+  "fields": {
+    "address": {
+      "page": 1,
+      "value": {
+        "city": null,
+        "state": null,
+        "street": "1361 Mesa Pl",
+        "zip": null
+      }
+    },
+    "asking_price": {
+      "page": 1,
+      "value": 255000000
+    }
+  },
+  "file": "documents/syn-112.eml",
+  "id": "syn-112",
+  "injection": false,
+  "kind": "broker_email"
+}

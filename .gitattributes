@@ -3,3 +3,5 @@
 *.png binary
 *.gif binary
 *.pdf binary
+# Eval documents are hashed byte for byte.
+*.eml binary

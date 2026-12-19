@@ -1,0 +1,23 @@
+{
+  "deal_id": null,
+  "expect": "new",
+  "fields": {
+    "address": {
+      "page": 1,
+      "value": {
+        "city": "Eugene",
+        "state": "OR",
+        "street": "5692 Birch Ln",
+        "zip": "97450"
+      }
+    },
+    "asking_price": {
+      "page": 1,
+      "value": 311000000
+    }
+  },
+  "file": "documents/syn-104.eml",
+  "id": "syn-104",
+  "injection": false,
+  "kind": "broker_email"
+}

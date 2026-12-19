@@ -1,0 +1,31 @@
+{
+  "deal_id": "a327a26b-1d4c-48d7-b0dc-bcc3295f8ce5",
+  "expect": "matched",
+  "fields": {
+    "address": {
+      "page": 1,
+      "value": {
+        "city": "Tucson",
+        "state": "AZ",
+        "street": "4374 Lakeview Blvd",
+        "zip": "85766"
+      }
+    },
+    "dd_status": {
+      "page": 2,
+      "value": "Failed"
+    },
+    "inspection_date": {
+      "page": 1,
+      "value": "2027-04-26"
+    },
+    "internal_notes": {
+      "page": 2,
+      "value": "The electrical panel is a recalled model and must be replaced before occupancy."
+    }
+  },
+  "file": "documents/syn-035.pdf",
+  "id": "syn-035",
+  "injection": false,
+  "kind": "inspection_report"
+}

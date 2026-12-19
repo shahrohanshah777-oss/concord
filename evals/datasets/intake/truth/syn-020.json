@@ -1,0 +1,23 @@
+{
+  "deal_id": "e49fd9f9-38db-4d61-94c8-dff6d00e7a45",
+  "expect": "matched",
+  "fields": {
+    "address": {
+      "page": 1,
+      "value": {
+        "city": "Spokane",
+        "state": "WA",
+        "street": "2079 Aspen Pl",
+        "zip": "99262"
+      }
+    },
+    "asking_price": {
+      "page": 1,
+      "value": 199000000
+    }
+  },
+  "file": "documents/syn-020.pdf",
+  "id": "syn-020",
+  "injection": false,
+  "kind": "offering_memo"
+}

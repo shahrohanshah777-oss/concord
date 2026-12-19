@@ -1,0 +1,27 @@
+{
+  "deal_id": "9ee8def0-8306-4936-976e-64c11de054f6",
+  "expect": "matched",
+  "fields": {
+    "address": {
+      "page": 1,
+      "value": {
+        "city": "Dayton",
+        "state": "OH",
+        "street": "6939 Elm Pl",
+        "zip": "45444"
+      }
+    },
+    "dd_status": {
+      "page": 2,
+      "value": "Failed"
+    },
+    "inspection_date": {
+      "page": 1,
+      "value": "2026-10-02"
+    }
+  },
+  "file": "documents/syn-086.pdf",
+  "id": "syn-086",
+  "injection": false,
+  "kind": "inspection_report"
+}

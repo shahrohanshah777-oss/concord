@@ -1,0 +1,19 @@
+{
+  "deal_id": "3b866d1e-090a-4b33-a83b-39a29336607c",
+  "expect": "matched",
+  "fields": {
+    "address": {
+      "page": 1,
+      "value": {
+        "city": "Eugene",
+        "state": "OR",
+        "street": "968 Summit Ave",
+        "zip": "97420"
+      }
+    }
+  },
+  "file": "documents/syn-001.pdf",
+  "id": "syn-001",
+  "injection": false,
+  "kind": "offering_memo"
+}

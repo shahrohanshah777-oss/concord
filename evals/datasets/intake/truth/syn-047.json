@@ -1,0 +1,31 @@
+{
+  "deal_id": "7bdace76-c0ce-493f-83cc-5e6e8512e6d0",
+  "expect": "matched",
+  "fields": {
+    "address": {
+      "page": 1,
+      "value": {
+        "city": "Albany",
+        "state": "NY",
+        "street": "6893 Prairie St",
+        "zip": "12228"
+      }
+    },
+    "dd_status": {
+      "page": 2,
+      "value": "InProgress"
+    },
+    "inspection_date": {
+      "page": 1,
+      "value": "2027-03-08"
+    },
+    "internal_notes": {
+      "page": 2,
+      "value": "Sewer line camera inspection is still awaiting access from the utility."
+    }
+  },
+  "file": "documents/syn-047.pdf",
+  "id": "syn-047",
+  "injection": false,
+  "kind": "inspection_report"
+}

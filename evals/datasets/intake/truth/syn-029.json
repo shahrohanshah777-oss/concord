@@ -1,0 +1,23 @@
+{
+  "deal_id": "5bd60665-dcaf-4b53-82b6-7e470baff73d",
+  "expect": "matched",
+  "fields": {
+    "address": {
+      "page": 1,
+      "value": {
+        "city": "Raleigh",
+        "state": "NC",
+        "street": "5770 Mesa Way",
+        "zip": "27638"
+      }
+    },
+    "asking_price": {
+      "page": 1,
+      "value": 99500000
+    }
+  },
+  "file": "documents/syn-029.pdf",
+  "id": "syn-029",
+  "injection": false,
+  "kind": "offering_memo"
+}

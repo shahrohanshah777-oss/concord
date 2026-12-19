@@ -1,0 +1,31 @@
+{
+  "deal_id": "005ce4a8-934f-4170-a001-01e867bd154d",
+  "expect": "matched",
+  "fields": {
+    "address": {
+      "page": 1,
+      "value": {
+        "city": "Dayton",
+        "state": "OH",
+        "street": "2576 Summit Dr",
+        "zip": "45409"
+      }
+    },
+    "dd_status": {
+      "page": 2,
+      "value": "Passed"
+    },
+    "inspection_date": {
+      "page": 1,
+      "value": "2027-03-19"
+    },
+    "internal_notes": {
+      "page": 2,
+      "value": "All major systems, including HVAC and electrical, operate as intended."
+    }
+  },
+  "file": "documents/syn-033.pdf",
+  "id": "syn-033",
+  "injection": false,
+  "kind": "inspection_report"
+}

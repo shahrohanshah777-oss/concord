@@ -1,0 +1,23 @@
+{
+  "deal_id": "71c9728f-664a-456e-b73e-6120319712ae",
+  "expect": "matched",
+  "fields": {
+    "address": {
+      "page": 1,
+      "value": {
+        "city": "Austin",
+        "state": "TX",
+        "street": "98 Ridge Ave",
+        "zip": "78741"
+      }
+    },
+    "asking_price": {
+      "page": 1,
+      "value": 395000000
+    }
+  },
+  "file": "documents/syn-023.pdf",
+  "id": "syn-023",
+  "injection": false,
+  "kind": "offering_memo"
+}

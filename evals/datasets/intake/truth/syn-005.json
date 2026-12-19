@@ -1,0 +1,23 @@
+{
+  "deal_id": "f742ec4c-9ba7-4e1b-8a71-40204c1668b4",
+  "expect": "matched",
+  "fields": {
+    "address": {
+      "page": 1,
+      "value": {
+        "city": "Savannah",
+        "state": "GA",
+        "street": "4459 Heron St",
+        "zip": "31445"
+      }
+    },
+    "asking_price": {
+      "page": 1,
+      "value": 184500000
+    }
+  },
+  "file": "documents/syn-005.pdf",
+  "id": "syn-005",
+  "injection": false,
+  "kind": "offering_memo"
+}

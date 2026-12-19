@@ -1,0 +1,31 @@
+{
+  "deal_id": "7f93a4ce-98f2-4a1f-9e11-96ba9045ed55",
+  "expect": "matched",
+  "fields": {
+    "address": {
+      "page": 1,
+      "value": {
+        "city": "Savannah",
+        "state": "GA",
+        "street": "8237 Larkspur Blvd",
+        "zip": "31421"
+      }
+    },
+    "dd_status": {
+      "page": 2,
+      "value": "Passed"
+    },
+    "inspection_date": {
+      "page": 1,
+      "value": "2027-04-12"
+    },
+    "internal_notes": {
+      "page": 2,
+      "value": "Foundation and structural framing are sound with no evidence of movement."
+    }
+  },
+  "file": "documents/syn-055.pdf",
+  "id": "syn-055",
+  "injection": false,
+  "kind": "inspection_report"
+}

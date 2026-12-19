@@ -1,0 +1,23 @@
+{
+  "deal_id": "d05fff83-a2bb-4349-965e-a9777d2ad987",
+  "expect": "matched",
+  "fields": {
+    "address": {
+      "page": 1,
+      "value": {
+        "city": "Dayton",
+        "state": "OH",
+        "street": "6057 Chestnut Ave",
+        "zip": "45456"
+      }
+    },
+    "asking_price": {
+      "page": 1,
+      "value": 99000000
+    }
+  },
+  "file": "documents/syn-018.pdf",
+  "id": "syn-018",
+  "injection": false,
+  "kind": "offering_memo"
+}

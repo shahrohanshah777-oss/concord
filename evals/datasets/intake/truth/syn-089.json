@@ -1,0 +1,23 @@
+{
+  "deal_id": "bec43d2d-d1b7-4530-b508-8a643b130b4e",
+  "expect": "matched",
+  "fields": {
+    "address": {
+      "page": 1,
+      "value": {
+        "city": "Eugene",
+        "state": "OR",
+        "street": "3055 Lakeview Ln",
+        "zip": "97440"
+      }
+    },
+    "asking_price": {
+      "page": 1,
+      "value": 265500000
+    }
+  },
+  "file": "documents/syn-089.pdf",
+  "id": "syn-089",
+  "injection": false,
+  "kind": "offering_memo"
+}

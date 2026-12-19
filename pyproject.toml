@@ -72,7 +72,7 @@ select = [
 [tool.mypy]
 plugins = ["pydantic.mypy"]
 strict = true
-files = ["src", "simulators", "tests", "migrations"]
+files = ["src", "simulators", "tests", "migrations", "evals"]
 mypy_path = "src"
 explicit_package_bases = true
 

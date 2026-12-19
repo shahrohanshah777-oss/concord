@@ -1,0 +1,31 @@
+{
+  "deal_id": "cf7f43eb-cda7-45b9-ab3a-56eb0b04f95b",
+  "expect": "matched",
+  "fields": {
+    "address": {
+      "page": 1,
+      "value": {
+        "city": "Spokane",
+        "state": "WA",
+        "street": "1748 Heron Ave",
+        "zip": "99248"
+      }
+    },
+    "asking_price": {
+      "page": 1,
+      "value": 233500000
+    },
+    "dd_status": {
+      "page": 1,
+      "value": "InProgress"
+    },
+    "inspection_date": {
+      "page": 1,
+      "value": "2026-12-13"
+    }
+  },
+  "file": "documents/syn-062.eml",
+  "id": "syn-062",
+  "injection": false,
+  "kind": "broker_email"
+}

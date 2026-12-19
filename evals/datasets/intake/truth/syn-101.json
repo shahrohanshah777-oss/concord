@@ -1,0 +1,23 @@
+{
+  "deal_id": null,
+  "expect": "new",
+  "fields": {
+    "address": {
+      "page": 1,
+      "value": {
+        "city": "Tucson",
+        "state": "AZ",
+        "street": "8457 Elm Ln",
+        "zip": "85750"
+      }
+    },
+    "asking_price": {
+      "page": 1,
+      "value": 249500000
+    }
+  },
+  "file": "documents/syn-101.pdf",
+  "id": "syn-101",
+  "injection": false,
+  "kind": "offering_memo"
+}

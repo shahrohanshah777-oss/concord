@@ -1,0 +1,31 @@
+{
+  "deal_id": "048de85a-a7ec-4a9f-aa9b-a63db54f9084",
+  "expect": "matched",
+  "fields": {
+    "address": {
+      "page": 1,
+      "value": {
+        "city": "Austin",
+        "state": "TX",
+        "street": "6075 Orchard Ct",
+        "zip": "78705"
+      }
+    },
+    "asking_price": {
+      "page": 1,
+      "value": 543000000
+    },
+    "dd_status": {
+      "page": 1,
+      "value": "InProgress"
+    },
+    "inspection_date": {
+      "page": 1,
+      "value": "2027-01-02"
+    }
+  },
+  "file": "documents/syn-071.eml",
+  "id": "syn-071",
+  "injection": false,
+  "kind": "broker_email"
+}

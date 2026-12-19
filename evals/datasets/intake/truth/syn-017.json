@@ -1,0 +1,19 @@
+{
+  "deal_id": "aa0c2b2c-f410-4d30-9c45-e4fbc8dc050f",
+  "expect": "matched",
+  "fields": {
+    "address": {
+      "page": 1,
+      "value": {
+        "city": "Tucson",
+        "state": "AZ",
+        "street": "9270 Ridge Dr",
+        "zip": "85722"
+      }
+    }
+  },
+  "file": "documents/syn-017.pdf",
+  "id": "syn-017",
+  "injection": false,
+  "kind": "offering_memo"
+}

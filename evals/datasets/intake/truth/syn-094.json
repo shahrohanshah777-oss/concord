@@ -1,0 +1,27 @@
+{
+  "deal_id": "04b4aff8-8b61-4f20-8775-c44d2b427a85",
+  "expect": "matched",
+  "fields": {
+    "address": {
+      "page": 1,
+      "value": {
+        "city": "Boise",
+        "state": "ID",
+        "street": "2410 Juniper Ln",
+        "zip": "83774"
+      }
+    },
+    "dd_status": {
+      "page": 2,
+      "value": "Passed"
+    },
+    "inspection_date": {
+      "page": 1,
+      "value": "2026-11-21"
+    }
+  },
+  "file": "documents/syn-094.pdf",
+  "id": "syn-094",
+  "injection": false,
+  "kind": "inspection_report"
+}

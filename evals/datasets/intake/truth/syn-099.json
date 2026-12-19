@@ -1,0 +1,23 @@
+{
+  "deal_id": null,
+  "expect": "new",
+  "fields": {
+    "address": {
+      "page": 1,
+      "value": {
+        "city": "Madison",
+        "state": "WI",
+        "street": "9251 Willow Ln",
+        "zip": "53750"
+      }
+    },
+    "asking_price": {
+      "page": 1,
+      "value": 88500000
+    }
+  },
+  "file": "documents/syn-099.pdf",
+  "id": "syn-099",
+  "injection": false,
+  "kind": "offering_memo"
+}
