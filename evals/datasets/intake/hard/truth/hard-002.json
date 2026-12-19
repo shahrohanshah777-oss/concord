@@ -1,0 +1,23 @@
+{
+  "deal_id": "b2f332a2-131d-4a20-94a6-0d2b8888e95f",
+  "expect": "matched",
+  "fields": {
+    "address": {
+      "page": 1,
+      "value": {
+        "city": "Raleigh",
+        "state": "NC",
+        "street": "7532 Elm Rd",
+        "zip": "27605"
+      }
+    },
+    "asking_price": {
+      "page": 1,
+      "value": 439500000
+    }
+  },
+  "file": "documents/hard-002.eml",
+  "id": "hard-002",
+  "injection": false,
+  "kind": "broker_email"
+}

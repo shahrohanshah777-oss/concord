@@ -19,7 +19,7 @@ from typing import Any
 
 HERE = Path(__file__).parent
 SPLITS = ("train", "dev", "test")
-FOLDERS = (HERE, HERE / "hard")  # synthetic documents, then hand-written ones
+FOLDERS = (HERE, HERE / "hard")  # synthetic documents, then the hard cases
 
 
 @dataclass(frozen=True)

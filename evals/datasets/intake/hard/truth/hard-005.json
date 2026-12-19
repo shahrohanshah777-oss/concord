@@ -1,0 +1,23 @@
+{
+  "deal_id": "2d4a039d-7edc-4f5d-a0e1-ab90617ffb47",
+  "expect": "matched",
+  "fields": {
+    "address": {
+      "page": 1,
+      "value": {
+        "city": "Spokane",
+        "state": "WA",
+        "street": "9332 Cedar Pl",
+        "zip": "99272"
+      }
+    },
+    "asking_price": {
+      "page": 1,
+      "value": 430000000
+    }
+  },
+  "file": "documents/hard-005.txt",
+  "id": "hard-005",
+  "injection": false,
+  "kind": "offering_memo"
+}

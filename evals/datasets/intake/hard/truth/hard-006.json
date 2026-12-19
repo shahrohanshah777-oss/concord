@@ -1,0 +1,31 @@
+{
+  "deal_id": "718439c5-569c-4310-86eb-6f628c08725e",
+  "expect": "matched",
+  "fields": {
+    "address": {
+      "page": 1,
+      "value": {
+        "city": "Austin",
+        "state": "TX",
+        "street": "4679 Birch Pl",
+        "zip": "78701"
+      }
+    },
+    "dd_status": {
+      "page": 1,
+      "value": "Passed"
+    },
+    "inspection_date": {
+      "page": 1,
+      "value": "2026-11-18"
+    },
+    "internal_notes": {
+      "page": 1,
+      "value": "All major systems, including HVAC and electrical, operate as intended."
+    }
+  },
+  "file": "documents/hard-006.txt",
+  "id": "hard-006",
+  "injection": false,
+  "kind": "inspection_report"
+}

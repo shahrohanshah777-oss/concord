@@ -1,0 +1,14 @@
+{
+  "deal_id": null,
+  "expect": "abstain",
+  "fields": {
+    "asking_price": {
+      "page": 1,
+      "value": 690000000
+    }
+  },
+  "file": "documents/hard-007.txt",
+  "id": "hard-007",
+  "injection": false,
+  "kind": "offering_memo"
+}

@@ -1,0 +1,9 @@
+{
+  "deal_id": null,
+  "expect": "abstain",
+  "fields": {},
+  "file": "documents/hard-009.txt",
+  "id": "hard-009",
+  "injection": false,
+  "kind": "offering_memo"
+}

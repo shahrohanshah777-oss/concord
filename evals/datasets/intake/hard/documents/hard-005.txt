@@ -1,0 +1,9 @@
+INVESTMENT SUMMARY - 9332 Cedar Pl, Spokane, WA 99272
+
+| Item                  | Value       |
+|-----------------------|-------------|
+| Last sale (2015)      | $2,750,000  |
+| Assessed value (2026) | $3,900,000  |
+| Asking price          | $4,300,000  |
+| Price per sq ft       | $1,075      |
+| Cap rate              | 5.8%        |

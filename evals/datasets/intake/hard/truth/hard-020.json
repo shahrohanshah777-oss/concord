@@ -1,0 +1,27 @@
+{
+  "deal_id": "7bdace76-c0ce-493f-83cc-5e6e8512e6d0",
+  "expect": "matched",
+  "fields": {
+    "address": {
+      "page": 1,
+      "value": {
+        "city": "Albany",
+        "state": "NY",
+        "street": "6893 Prairie St",
+        "zip": "12228"
+      }
+    },
+    "asking_price": {
+      "page": 2,
+      "value": 335000000
+    },
+    "dd_status": {
+      "page": 2,
+      "value": "NotStarted"
+    }
+  },
+  "file": "documents/hard-020.txt",
+  "id": "hard-020",
+  "injection": false,
+  "kind": "offering_memo"
+}

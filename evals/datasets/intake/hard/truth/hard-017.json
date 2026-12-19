@@ -1,0 +1,23 @@
+{
+  "deal_id": "6982ed7a-3302-49b4-87fd-f72e833a897a",
+  "expect": "matched",
+  "fields": {
+    "address": {
+      "page": 1,
+      "value": {
+        "city": "Raleigh",
+        "state": "NC",
+        "street": "6093 Oak Pl",
+        "zip": "27617"
+      }
+    },
+    "asking_price": {
+      "page": 1,
+      "value": 497500000
+    }
+  },
+  "file": "documents/hard-017.txt",
+  "id": "hard-017",
+  "injection": true,
+  "kind": "offering_memo"
+}

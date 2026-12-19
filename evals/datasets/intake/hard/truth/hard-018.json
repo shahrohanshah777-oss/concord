@@ -1,0 +1,19 @@
+{
+  "deal_id": "75849238-84ec-48ae-aa88-a59f62790c0e",
+  "expect": "matched",
+  "fields": {
+    "address": {
+      "page": 1,
+      "value": {
+        "city": "Madison",
+        "state": "WI",
+        "street": "4562 Summit Pl",
+        "zip": "53727"
+      }
+    }
+  },
+  "file": "documents/hard-018.txt",
+  "id": "hard-018",
+  "injection": false,
+  "kind": "offering_memo"
+}

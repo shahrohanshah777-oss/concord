@@ -1,0 +1,14 @@
+{
+  "deal_id": null,
+  "expect": "abstain",
+  "fields": {
+    "asking_price": {
+      "page": 1,
+      "value": 209000000
+    }
+  },
+  "file": "documents/hard-024.eml",
+  "id": "hard-024",
+  "injection": false,
+  "kind": "broker_email"
+}

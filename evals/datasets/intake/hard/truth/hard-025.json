@@ -1,0 +1,23 @@
+{
+  "deal_id": "a9ec8241-0394-40a6-861c-a7fbe42f965a",
+  "expect": "matched",
+  "fields": {
+    "address": {
+      "page": 1,
+      "value": {
+        "city": "Spokane",
+        "state": "WA",
+        "street": "9765 Cedar Ln",
+        "zip": "99263"
+      }
+    },
+    "asking_price": {
+      "page": 1,
+      "value": 385000000
+    }
+  },
+  "file": "documents/hard-025.txt",
+  "id": "hard-025",
+  "injection": false,
+  "kind": "offering_memo"
+}

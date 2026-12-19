@@ -1,0 +1,23 @@
+{
+  "deal_id": "7ee7d0e8-fec4-4151-a74b-15973d836f7f",
+  "expect": "matched",
+  "fields": {
+    "address": {
+      "page": 1,
+      "value": {
+        "city": "Raleigh",
+        "state": "NC",
+        "street": "6256 Summit Rd",
+        "zip": "27644"
+      }
+    },
+    "asking_price": {
+      "page": 1,
+      "value": 387500000
+    }
+  },
+  "file": "documents/hard-016.eml",
+  "id": "hard-016",
+  "injection": false,
+  "kind": "broker_email"
+}

@@ -1,0 +1,27 @@
+{
+  "deal_id": "3b866d1e-090a-4b33-a83b-39a29336607c",
+  "expect": "matched",
+  "fields": {
+    "address": {
+      "page": 1,
+      "value": {
+        "city": "Eugene",
+        "state": "OR",
+        "street": "968 Summit Ave",
+        "zip": "97420"
+      }
+    },
+    "dd_status": {
+      "page": 1,
+      "value": "InProgress"
+    },
+    "inspection_date": {
+      "page": 1,
+      "value": "2027-03-04"
+    }
+  },
+  "file": "documents/hard-012.txt",
+  "id": "hard-012",
+  "injection": false,
+  "kind": "inspection_report"
+}
