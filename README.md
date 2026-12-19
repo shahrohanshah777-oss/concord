@@ -5,8 +5,9 @@ WordPress. It is built around the ways webhook integrations fail in practice: ev
 twice, out of order, late or not at all, and targets that throttle or go down.
 
 > **Status: early development.** Deals sync between the CRM simulator, the Microsoft Lists simulator
-> and a real WordPress site, and a nightly reconciliation repairs what the webhooks missed. The AI
-> components and the dashboards are still to come. Design decisions are recorded in
+> and a real WordPress site, and a nightly reconciliation repairs what the webhooks missed. The first
+> AI component reads property documents and proposes changes for people to approve. The other two
+> and the dashboards are still to come. Design decisions are recorded in
 > [docs/decisions](docs/decisions).
 
 ## What the tests show
@@ -19,6 +20,25 @@ twice, out of order, late or not at all, and targets that throttle or go down.
 
 The tests need the stack: run `make up` first.
 
+### Document intake
+
+Property documents become proposed changes, each citing the page and words it came from, checked
+in code, and written only after a person approves them ([how](docs/decisions/0014-document-intake-proposes-people-decide.md)).
+On 43 synthetic dev documents, with 95% bootstrap intervals:
+
+| | Regular-expression baseline | qwen2.5:3b, local CPU |
+|---|---|---|
+| Field precision | 0.75 [0.67, 0.82] | 0.94 [0.90, 0.99] |
+| Field recall | 0.69 [0.63, 0.74] | 0.79 [0.68, 0.88] |
+| Deal matching accuracy | 0.95 [0.88, 1.00] | 0.84 [0.72, 0.93] |
+| Unsafe writes (wrong values approval would write) | 1 | 0 |
+| Writes without a person's approval | 0 | 0 |
+| p95 latency, tokens per document | < 0.01 s, 0 | 112 s, 877 |
+
+Reproduce with the commands in [evals/README.md](evals/README.md), which defines each metric and
+explains the misses. The test split stays sealed until hand-written hard cases are added; Groq
+hasn't been run yet.
+
 ## What is simulated and what is real
 
 | System | How it runs here |
@@ -26,6 +46,7 @@ The tests need the stack: run `make up` first.
 | CRM | [Simulator](simulators/crm_sim/README.md) modelled on HubSpot's public API documentation |
 | Microsoft Lists | [Simulator](simulators/lists_sim/README.md) modelled on the Microsoft Graph documentation |
 | WordPress | Real WordPress in Docker with [our plugin](wordpress-plugin/concord-sync/README.md) |
+| Language models | A real local model (`qwen2.5:3b`) in [Ollama](https://ollama.com), on the CPU. Groq's free tier is supported in the code but hasn't been run yet. Tests and CI replay recorded answers and never call a model |
 
 Neither simulator has been compared with the real service yet. Their READMEs list the documented
 behaviour they reproduce and the assumptions behind the rest. [docs/simulators.md](docs/simulators.md)
@@ -97,6 +118,21 @@ make reconcile         # report and repair; the report is also saved in reports/
 
 [This is what a report looks like](reports/examples/drift.md).
 
+To try document intake, start the AI layer too. It adds a local model in Ollama (a 9 GB image and a
+2 GB model, both downloaded once) and the intake worker:
+
+```sh
+make up-ai                                  # instead of make up
+cp memo.pdf inbox/                          # any PDF, email (.eml) or text file about a deal
+docker compose --env-file .env -f ops/docker-compose.yml exec intake concord proposals list
+docker compose --env-file .env -f ops/docker-compose.yml exec intake \
+  concord proposals approve 1 --by yourname
+```
+
+A document takes about a minute on a laptop CPU. Approving writes the value to the system that owns
+it; suggestions for CRM fields can only be rejected here, because the CRM decides them. With a free
+Groq key in `.env` as `GROQ_API_KEY`, the worker asks Groq first; that path hasn't been run yet.
+
 On Windows, run `make` inside WSL2. If Docker Engine runs inside the WSL distro rather than through
 Docker Desktop, keep a WSL terminal open: WSL shuts an idle distro down, and the containers stop
 with it.
@@ -125,6 +161,11 @@ first start after building the images can read about 100 MiB higher.
 
 MySQL runs with its performance schema off and a 64 MB buffer pool, because it only serves one small
 site.
+
+`make up-ai` adds two containers. Measured with `make ram` after they had read documents, once Ollama
+had unloaded the model: the intake worker uses 359 MiB, most of it the embedding model, and Ollama
+484 MiB. While it answers, Ollama holds `qwen2.5:3b` and uses about 2.6 GiB (`docker stats` during
+the eval). That is one run on a stack that had been up for a while, not the three fresh starts above.
 
 ## License
 
