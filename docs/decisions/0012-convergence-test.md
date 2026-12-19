@@ -43,6 +43,11 @@ ends up holding the right values.
   always fail the same way. Hypothesis then shrinks less, and says so. The failing history and the
   faults' seed are still printed, and the history is saved in `.hypothesis/` to be tried first next
   time.
-- To show the test can fail, we broke Concord on purpose in five ways. It caught four. The fifth,
-  accepting outdated reads, could only show with lagging reads, which led to ADR 11. Since the
-  simulator can serve them, the test catches it.
+- To show the test can fail, we broke Concord on purpose in five ways. It caught four. It misses
+  the fifth, applying a read that is older than one already applied, even now that the CRM
+  simulator serves outdated reads: the final reconciliation reads the owner again and repairs
+  whatever the outdated read reverted. So this test proves where the systems end up, not that
+  they are right between reconciliations. For that check,
+  `test_a_state_older_than_the_last_one_is_ignored` in `tests/integration/test_engine.py` fails
+  when it is removed. Adding outdated reads to find out is what found
+  [bug 1](../bugs-found.md) and led to [ADR 11](0011-reads-from-a-lagging-copy.md).
