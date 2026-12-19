@@ -98,6 +98,8 @@ services:
       OLLAMA_URL: http://ollama:11434
       OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:3b}
       EMBEDDING_CACHE_DIR: /models
+      # The download library caches in the home directory otherwise, which the app user hasn't got.
+      HF_HOME: /models/huggingface
       INTAKE_WATCH_DIR: /inbox
     volumes:
       - embedding-models:/models

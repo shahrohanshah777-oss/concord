@@ -284,8 +284,9 @@ async def _decide(
 def describe(row: Any) -> str:
     when: datetime = row.created_at
     flags = f"  [{', '.join(row.flags)}]" if row.flags else ""
+    decided = "" if row.state == ProposalState.PENDING else f"  {row.state} by {row.decided_by}"
     return (
         f"{row.id}  {when:%Y-%m-%d %H:%M}  {row.route}  deal {row.deal_id or '(new)'}  "
         f"{row.field} = {row.value!r}  (page {row.citation.get('page')}, "
-        f"confidence {row.confidence:.2f}){flags}"
+        f"confidence {row.confidence:.2f}){flags}{decided}"
     )

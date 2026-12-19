@@ -28,6 +28,11 @@ Revised asking price: $425,000
 """
 
 
+class Broken:
+    async def extract(self, pages: list[str], **_: Any) -> Extracted:
+        raise RuntimeError("a bug")
+
+
 class Unavailable:
     async def extract(self, pages: list[str], **_: Any) -> Extracted:
         raise LlmUnavailableError("groq: 429; ollama: connection refused")
@@ -157,6 +162,20 @@ async def test_a_document_waits_while_no_model_can_answer(world: World) -> None:
         due = await db.scalar(select(documents.c.run_after > func.now()))
     assert due  # later, not now
     assert await list_proposals(world.database) == []
+
+
+async def test_an_unexpected_error_is_retried_a_few_times_then_fails(world: World) -> None:
+    document_id, _ = await add_document(world.database, "memo.txt", REPORT.encode())
+    broken = IntakeWorker(
+        world.database, Broken(), HashingEmbedder(), RetryPolicy(0, 0, 3), today=date(2026, 12, 1)
+    )
+    states = []
+    for _ in range(3):
+        assert await broken.run_next("test")
+        (row,) = await world.rows(documents, id=document_id)
+        states.append((row.state, row.attempts))
+    assert states == [("queued", 1), ("queued", 2), ("failed", 3)]
+    assert "a bug" in row.error
 
 
 async def test_a_file_that_cannot_be_read_fails_for_good(world: World) -> None:

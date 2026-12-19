@@ -148,6 +148,11 @@ class IntakeWorker:
             await put_back(self._engine, document, retry_in=None, error=describe(error))
             INTAKE_DOCUMENTS.labels("failed").inc()
             bound.info("intake_failed", error=describe(error))
+        except Exception as error:  # a bug, or a dependency down: try again, but not forever
+            again = self._retry.next_try(error, document.attempts)
+            await put_back(self._engine, document, retry_in=again, error=describe(error))
+            INTAKE_DOCUMENTS.labels("failed" if again is None else "retrying").inc()
+            bound.exception("intake_error", attempts=document.attempts, retry_in=again)
         return True
 
     async def _read(self, document: Document, bound: Any) -> None:

@@ -272,7 +272,8 @@ class LlmClient:
         }
         async with self._engine.begin() as db:
             await db.execute(insert(llm_calls).values(row))
-        log.info("llm_call", **{k: v for k, v in row.items() if k != "request_hash"})
+        shown = {k: str(v) if isinstance(v, UUID) else v for k, v in row.items()}
+        log.info("llm_call", **{k: v for k, v in shown.items() if k != "request_hash"})
 
 
 class _PassOn(Exception):
