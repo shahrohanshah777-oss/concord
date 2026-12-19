@@ -1,11 +1,16 @@
 import asyncio
 import json
+from typing import Any
 
 import pytest
 from typer.testing import CliRunner, Result
 
+from concord.ai.embeddings import HashingEmbedder
+from concord.ai.intake.extraction import HeuristicExtractor
+from concord.ai.intake.worker import IntakeWorker
 from concord.cli import app
 from concord.db.schema import audit_log, jobs
+from concord.retry import RetryPolicy
 from tests.world import World
 
 pytestmark = pytest.mark.integration
@@ -77,3 +82,39 @@ async def test_reconcile_and_report(world: World, monkeypatch: pytest.MonkeyPatc
 @pytest.mark.usefixtures("use_test_database")
 async def test_replaying_needs_a_name(world: World) -> None:
     assert (await concord("dlq", "replay", "1")).exit_code == 2
+
+
+@pytest.mark.usefixtures("use_test_database")
+async def test_an_operator_decides_what_a_document_proposes(world: World, tmp_path: Any) -> None:
+    crm_id = await world.new_deal()
+    await world.settle()
+    report = tmp_path / "inspection.txt"
+    report.write_text(
+        "Property: 12 Elm St, Austin, TX 78701\nOverall result: FAIL\n"
+        "Revised asking price: $425,000\n",
+        encoding="utf-8",
+    )
+
+    queued = await concord("intake", str(report))
+    assert "queued" in queued.output
+    assert "already known" in (await concord("intake", str(report))).output
+    worker = IntakeWorker(world.database, HeuristicExtractor(), HashingEmbedder(), RetryPolicy())
+    assert await worker.run_next("test")
+
+    listed = (await concord("proposals", "list")).output.splitlines()
+    by_field = {line.split()[6]: int(line.split()[0]) for line in listed}
+    assert set(by_field) == {"asking_price", "dd_status"}
+    suggestions = (await concord("proposals", "list", "--suggestions")).output
+    assert "asking_price" in suggestions and "dd_status" not in suggestions
+
+    refused = await concord("proposals", "approve", str(by_field["asking_price"]), "--by", "dana")
+    assert (refused.exit_code, "only be rejected" in refused.output) == (1, True)
+    approved = await concord("proposals", "approve", str(by_field["dd_status"]), "--by", "dana")
+    assert approved.exit_code == 0, approved.output
+    reason = ("--by", "dana", "--reason", "seller disagrees")
+    rejected = await concord("proposals", "reject", str(by_field["asking_price"]), *reason)
+    assert rejected.exit_code == 0
+    await world.settle()
+
+    assert (await world.list_item(crm_id))["DdStatus"] == "Failed"
+    assert "No proposals are waiting" in (await concord("proposals", "list")).output

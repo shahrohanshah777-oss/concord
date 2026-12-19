@@ -4,6 +4,8 @@ import asyncio
 import json
 import sys
 from collections.abc import Awaitable, Callable
+from functools import partial
+from pathlib import Path
 from typing import Annotated
 
 import httpx
@@ -14,10 +16,21 @@ from sqlalchemy.ext.asyncio import AsyncEngine, create_async_engine
 from concord import dlq
 from concord.adapters.base import CallError
 from concord.adapters.gateway import TIMEOUT_SECONDS
+from concord.ai.intake.documents import UnreadableError
+from concord.ai.intake.store import (
+    ProposalError,
+    add_document,
+    approve,
+    describe,
+    list_proposals,
+    reject,
+)
+from concord.ai.intake.worker import run_intake
+from concord.db.schema import ProposalRoute
 from concord.logs import configure_logging
 from concord.reconcile.reconciler import AlreadyRunningError
 from concord.reconcile.report import as_markdown, load_report
-from concord.settings import DatabaseSettings, WorkerSettings
+from concord.settings import AiSettings, DatabaseSettings, WorkerSettings
 from concord.worker.runner import Runner, run_worker
 
 app = typer.Typer(no_args_is_help=True, pretty_exceptions_show_locals=False)
@@ -25,8 +38,11 @@ dlq_app = typer.Typer(no_args_is_help=True, help="Work that failed and needs a d
 app.add_typer(dlq_app, name="dlq")
 subscriptions_app = typer.Typer(no_args_is_help=True, help="Change notifications from Graph.")
 app.add_typer(subscriptions_app, name="subscriptions")
+proposals_app = typer.Typer(no_args_is_help=True, help="Changes that documents suggest.")
+app.add_typer(proposals_app, name="proposals")
 
 EntryId = Annotated[int, typer.Argument(help="The number shown by `concord dlq list`.")]
+ProposalId = Annotated[int, typer.Argument(help="The number shown by `concord proposals list`.")]
 By = Annotated[str, typer.Option(help="Your name, for the audit log.")]
 
 
@@ -69,6 +85,67 @@ def report(
         typer.echo("Error: there is no such report", err=True)
         raise typer.Exit(1)
     typer.echo(found.model_dump_json(indent=2) if as_json else as_markdown(found))
+
+
+@app.command()
+def intake(
+    files: Annotated[list[Path], typer.Argument(help="PDFs, emails (.eml) or text files.")],
+) -> None:
+    """Queue documents to be read. They wait while no language model is available."""
+    for path in files:
+        added = partial(add_document, filename=path.name, content=path.read_bytes())
+        document_id, new = _with_database(added)
+        state = "queued" if new else "already known"
+        typer.echo(f"{path.name}: document {document_id}, {state}.")
+
+
+@app.command("intake-worker")
+def intake_worker() -> None:
+    """Read queued documents and propose changes, until stopped."""
+    configure_logging()
+    asyncio.run(run_intake(AiSettings()))
+
+
+@proposals_app.command("list")
+def proposals_list(
+    everything: Annotated[bool, typer.Option("--all", help="Decided ones as well.")] = False,
+    suggestions: Annotated[
+        bool, typer.Option("--suggestions", help="Only those for the CRM's owners to decide.")
+    ] = False,
+) -> None:
+    """Show proposals waiting for a decision, oldest first."""
+    route = ProposalRoute.SUGGEST_TO_OWNER if suggestions else None
+    rows = _with_database(lambda e: list_proposals(e, route=route, pending_only=not everything))
+    for row in rows:
+        typer.echo(describe(row))
+    if not rows:
+        typer.echo("No proposals are waiting.")
+
+
+@proposals_app.command("approve")
+def proposals_approve(
+    proposal_id: ProposalId,
+    by: By,
+    accept_flags: Annotated[
+        bool, typer.Option("--accept-flags", help="Approve although the document is flagged.")
+    ] = False,
+) -> None:
+    """Write the proposed value to the field's owner, through the normal outbox."""
+    write_id = _with_database(
+        lambda engine: approve(engine, proposal_id, by, accept_flags=accept_flags)
+    )
+    typer.echo(f"Proposal {proposal_id} is approved; write {write_id} is queued.")
+
+
+@proposals_app.command("reject")
+def proposals_reject(
+    proposal_id: ProposalId,
+    by: By,
+    reason: Annotated[str, typer.Option(help="Why, for the audit log.")],
+) -> None:
+    """Close a proposal without writing anything."""
+    _with_database(lambda engine: reject(engine, proposal_id, by, reason))
+    typer.echo(f"Proposal {proposal_id} is rejected.")
 
 
 @subscriptions_app.command("renew")
@@ -135,6 +212,12 @@ def _with_database[T](work: Callable[[AsyncEngine], Awaitable[T]]) -> T:
 
     try:
         return asyncio.run(run())
-    except (dlq.DlqError, AlreadyRunningError, CallError) as error:
+    except (
+        dlq.DlqError,
+        AlreadyRunningError,
+        CallError,
+        ProposalError,
+        UnreadableError,
+    ) as error:
         typer.echo(f"Error: {error}", err=True)
         raise typer.Exit(1) from error
