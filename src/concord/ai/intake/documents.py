@@ -35,7 +35,8 @@ def read_pages(content: bytes, media: str) -> list[str]:
     elif media == "message/rfc822":
         pages = _email_pages(content)
     elif media == "text/plain":
-        pages = [content.decode("utf-8", errors="replace")]
+        # A form feed starts a new page, as in the text that pdftotext writes.
+        pages = content.decode("utf-8", errors="replace").split("\f")
     else:
         raise UnreadableError(f"unsupported media type {media}")
     pages = [clean(page) for page in pages]

@@ -20,6 +20,11 @@ def test_a_pdf_gives_one_text_per_page() -> None:
     assert pages == ["Asking price: $900,000", "Inspection: passed"]
 
 
+def test_a_form_feed_starts_a_new_page_of_a_text_file() -> None:
+    pages = read_pages(b"Cover: $900,000\n\fRevised: $850,000\n", "text/plain")
+    assert pages == ["Cover: $900,000", "Revised: $850,000"]
+
+
 def test_an_email_gives_its_message_then_its_pdf_attachments() -> None:
     message = EmailMessage()
     message["From"] = "broker@example.com"
