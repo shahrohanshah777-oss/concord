@@ -1,0 +1,48 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "intake_extract@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "address": {
+        "citation": {
+          "page": 1,
+          "quote": "0FFERING MEM0RANDUM\n9765 Cedar Ln, Spokane, WA 99263\nAsking Price: $3, 850, 000\nBui1ding size: 2,780 sq ft\nInternal Notes: None\nInspection Date: 2023-03-15\nDD Status: Passed\nInternal Notes: None\nInspection Date: 2023-03-15\nDD Status: Passed\nInternal Notes: None\nInspection Date: 2023-03-15\nDD Status: Passed\nInternal Notes: None\nInspection Date: 2023-03-15\nDD Status: Passed\nInternal Notes: None\nIns"
+        },
+        "city": "Spokane",
+        "confidence": 0.95,
+        "state": "WA",
+        "street": "0FFERING MEM0RANDUM",
+        "zip": "99263"
+      },
+      "asking_price": {
+        "citation": {
+          "page": 1,
+          "quote": "Asking Price: $3, 850, 000"
+        },
+        "confidence": 0.99,
+        "value": "3,850,000"
+      },
+      "dd_status": {
+        "citation": {
+          "page": 1,
+          "quote": "DD Status: Passed"
+        },
+        "confidence": 0.99,
+        "value": "Passed"
+      },
+      "inspection_date": {
+        "citation": {
+          "page": 1,
+          "quote": "Inspection Date: 2023-03-15"
+        },
+        "confidence": 0.99,
+        "value": "2023-03-15"
+      },
+      "internal_notes": null,
+      "suspicious_instructions": false
+    },
+    "input_tokens": 561,
+    "output_tokens": 402
+  }
+}

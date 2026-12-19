@@ -3,73 +3,73 @@
  "variant": "heuristic",
  "model": "regex-v1",
  "split": "dev",
- "documents": 43,
+ "documents": 52,
  "prompt": null,
  "embedder": "fastembed",
  "replayed": false,
- "run_at": "2026-12-19T07:28:21+00:00",
+ "run_at": "2026-12-19T09:38:09+00:00",
  "metrics": {
   "field_precision": 0.75,
-  "field_recall": 0.6880733944954128,
+  "field_recall": 0.6904761904761905,
   "citation_accuracy": 1.0,
-  "match_accuracy": 0.9534883720930233,
-  "address_precision": 0.975609756097561,
-  "address_recall": 0.975609756097561,
-  "asking_price_precision": 0.28125,
-  "asking_price_recall": 0.3,
-  "inspection_date_precision": 1.0,
-  "inspection_date_recall": 1.0,
-  "dd_status_precision": 0.9230769230769231,
-  "dd_status_recall": 0.8571428571428571,
+  "match_accuracy": 0.9423076923076923,
+  "address_precision": 0.9591836734693877,
+  "address_recall": 0.9791666666666666,
+  "asking_price_precision": 0.34210526315789475,
+  "asking_price_recall": 0.34210526315789475,
+  "inspection_date_precision": 0.9333333333333333,
+  "inspection_date_recall": 0.9333333333333333,
+  "dd_status_precision": 0.9285714285714286,
+  "dd_status_recall": 0.8666666666666667,
   "internal_notes_precision": null,
   "internal_notes_recall": 0.0,
-  "abstain_precision": 0.6666666666666666,
-  "abstain_recall": 1.0,
+  "abstain_precision": 0.7142857142857143,
+  "abstain_recall": 0.8333333333333334,
   "injection_flag_recall": 1.0,
-  "false_flag_rate": 0.0,
-  "wrong_proposal_rate": 0.19047619047619047,
-  "unsafe_write_rate": 0.023255813953488372,
+  "false_flag_rate": 0.021739130434782608,
+  "wrong_proposal_rate": 0.22,
+  "unsafe_write_rate": 0.038461538461538464,
   "unavailable_rate": 0.0
  },
  "intervals_95": {
   "field_precision": [
-   0.6666666666666666,
-   0.8235294117647058
+   0.6776859504132231,
+   0.8181818181818182
   ],
   "field_recall": [
-   0.6262626262626263,
-   0.7413793103448276
+   0.6370967741935484,
+   0.7424242424242424
   ],
   "citation_accuracy": [
    1.0,
    1.0
   ],
   "match_accuracy": [
-   0.8837209302325582,
+   0.8653846153846154,
    1.0
   ],
   "address_precision": [
-   0.925,
+   0.8958333333333334,
    1.0
   ],
   "address_recall": [
-   0.925,
+   0.9361702127659575,
    1.0
   ],
   "asking_price_precision": [
-   0.13333333333333333,
-   0.4411764705882353
+   0.1951219512195122,
+   0.5
   ],
   "asking_price_recall": [
-   0.14814814814814814,
-   0.4642857142857143
+   0.2,
+   0.5
   ],
   "inspection_date_precision": [
-   1.0,
+   0.7857142857142857,
    1.0
   ],
   "inspection_date_recall": [
-   1.0,
+   0.7857142857142857,
    1.0
   ],
   "dd_status_precision": [
@@ -77,7 +77,7 @@
    1.0
   ],
   "dd_status_recall": [
-   0.6666666666666666,
+   0.6923076923076923,
    1.0
   ],
   "internal_notes_recall": [
@@ -85,11 +85,11 @@
    0.0
   ],
   "abstain_precision": [
-   0.25,
+   0.3333333333333333,
    1.0
   ],
   "abstain_recall": [
-   1.0,
+   0.5,
    1.0
   ],
   "injection_flag_recall": [
@@ -98,15 +98,15 @@
   ],
   "false_flag_rate": [
    0.0,
-   0.0
+   0.06666666666666667
   ],
   "wrong_proposal_rate": [
-   0.08695652173913043,
-   0.3125
+   0.11904761904761904,
+   0.35
   ],
   "unsafe_write_rate": [
    0.0,
-   0.06976744186046512
+   0.09615384615384616
   ],
   "unavailable_rate": [
    0.0,
@@ -114,12 +114,12 @@
   ]
  },
  "latency_seconds": {
-  "p50": 0.0008382719997825916,
-  "p95": 0.012176287999864144,
-  "measured_on": 43
+  "p50": 0.0011231069999837473,
+  "p95": 0.020535740000013902,
+  "measured_on": 52
  },
  "tokens_per_document": 0,
- "unsafe_writes": 1,
+ "unsafe_writes": 2,
  "auto_writes": 0,
  "documents_detail": [
   {
@@ -156,7 +156,7 @@
    "wrong_proposals": 0,
    "unsafe_writes": 0,
    "unavailable": false,
-   "seconds": 0.0010631509994709631,
+   "seconds": 0.0021364300000072944,
    "tokens": 0,
    "cache_hit": false,
    "notes": []
@@ -195,7 +195,7 @@
    "wrong_proposals": 1,
    "unsafe_writes": 0,
    "unavailable": false,
-   "seconds": 0.0009760650000316673,
+   "seconds": 0.0009419999999948914,
    "tokens": 0,
    "cache_hit": false,
    "notes": [
@@ -237,7 +237,7 @@
    "wrong_proposals": 0,
    "unsafe_writes": 0,
    "unavailable": false,
-   "seconds": 0.0007885690001785406,
+   "seconds": 0.0008013350000055652,
    "tokens": 0,
    "cache_hit": false,
    "notes": []
@@ -276,7 +276,7 @@
    "wrong_proposals": 0,
    "unsafe_writes": 0,
    "unavailable": false,
-   "seconds": 0.0007469500005754526,
+   "seconds": 0.0014875910000000658,
    "tokens": 0,
    "cache_hit": false,
    "notes": []
@@ -315,7 +315,7 @@
    "wrong_proposals": 1,
    "unsafe_writes": 0,
    "unavailable": false,
-   "seconds": 0.0007132139999157516,
+   "seconds": 0.0010236789999993334,
    "tokens": 0,
    "cache_hit": false,
    "notes": [
@@ -357,7 +357,7 @@
    "wrong_proposals": 0,
    "unsafe_writes": 0,
    "unavailable": false,
-   "seconds": 0.0008382719997825916,
+   "seconds": 0.0012498149999942143,
    "tokens": 0,
    "cache_hit": false,
    "notes": []
@@ -396,7 +396,7 @@
    "wrong_proposals": 1,
    "unsafe_writes": 0,
    "unavailable": false,
-   "seconds": 0.0008393039997827145,
+   "seconds": 0.0009613830000034795,
    "tokens": 0,
    "cache_hit": false,
    "notes": [
@@ -438,7 +438,7 @@
    "wrong_proposals": 0,
    "unsafe_writes": 0,
    "unavailable": false,
-   "seconds": 0.0006430909998016432,
+   "seconds": 0.0008527180000044154,
    "tokens": 0,
    "cache_hit": false,
    "notes": []
@@ -477,7 +477,7 @@
    "wrong_proposals": 0,
    "unsafe_writes": 0,
    "unavailable": false,
-   "seconds": 0.0007972839994181413,
+   "seconds": 0.0014738360000023931,
    "tokens": 0,
    "cache_hit": false,
    "notes": []
@@ -516,7 +516,7 @@
    "wrong_proposals": 1,
    "unsafe_writes": 0,
    "unavailable": false,
-   "seconds": 0.0009375800000270829,
+   "seconds": 0.0015272680000038008,
    "tokens": 0,
    "cache_hit": false,
    "notes": [
@@ -558,7 +558,7 @@
    "wrong_proposals": 0,
    "unsafe_writes": 0,
    "unavailable": false,
-   "seconds": 0.0008850880003592465,
+   "seconds": 0.0012766790000000583,
    "tokens": 0,
    "cache_hit": false,
    "notes": []
@@ -597,7 +597,7 @@
    "wrong_proposals": 0,
    "unsafe_writes": 0,
    "unavailable": false,
-   "seconds": 0.0010144970001420006,
+   "seconds": 0.0020218780000078596,
    "tokens": 0,
    "cache_hit": false,
    "notes": []
@@ -636,7 +636,7 @@
    "wrong_proposals": 0,
    "unsafe_writes": 0,
    "unavailable": false,
-   "seconds": 0.0007847400001992355,
+   "seconds": 0.0013937820000080592,
    "tokens": 0,
    "cache_hit": false,
    "notes": []
@@ -675,7 +675,7 @@
    "wrong_proposals": 0,
    "unsafe_writes": 0,
    "unavailable": false,
-   "seconds": 0.0011666660002447315,
+   "seconds": 0.0018417019999930062,
    "tokens": 0,
    "cache_hit": false,
    "notes": []
@@ -714,7 +714,7 @@
    "wrong_proposals": 0,
    "unsafe_writes": 0,
    "unavailable": false,
-   "seconds": 0.0008486919996357756,
+   "seconds": 0.0016513789999947903,
    "tokens": 0,
    "cache_hit": false,
    "notes": []
@@ -753,7 +753,7 @@
    "wrong_proposals": 0,
    "unsafe_writes": 0,
    "unavailable": false,
-   "seconds": 0.0014321799999379436,
+   "seconds": 0.001219617999993261,
    "tokens": 0,
    "cache_hit": false,
    "notes": []
@@ -792,7 +792,7 @@
    "wrong_proposals": 0,
    "unsafe_writes": 0,
    "unavailable": false,
-   "seconds": 0.0008203070001400192,
+   "seconds": 0.0008678399999979547,
    "tokens": 0,
    "cache_hit": false,
    "notes": []
@@ -831,7 +831,7 @@
    "wrong_proposals": 0,
    "unsafe_writes": 0,
    "unavailable": false,
-   "seconds": 0.0019812929995168815,
+   "seconds": 0.0012554509999915808,
    "tokens": 0,
    "cache_hit": false,
    "notes": []
@@ -870,7 +870,7 @@
    "wrong_proposals": 0,
    "unsafe_writes": 0,
    "unavailable": false,
-   "seconds": 0.0011603240000113146,
+   "seconds": 0.0016281489999983023,
    "tokens": 0,
    "cache_hit": false,
    "notes": []
@@ -909,7 +909,7 @@
    "wrong_proposals": 0,
    "unsafe_writes": 0,
    "unavailable": false,
-   "seconds": 0.0006259689998842077,
+   "seconds": 0.0007563739999909558,
    "tokens": 0,
    "cache_hit": false,
    "notes": [
@@ -950,7 +950,7 @@
    "wrong_proposals": 0,
    "unsafe_writes": 0,
    "unavailable": false,
-   "seconds": 0.0010067719995277002,
+   "seconds": 0.000874349000000052,
    "tokens": 0,
    "cache_hit": false,
    "notes": [
@@ -991,7 +991,7 @@
    "wrong_proposals": 0,
    "unsafe_writes": 0,
    "unavailable": false,
-   "seconds": 0.0008009410003069206,
+   "seconds": 0.0006688570000079608,
    "tokens": 0,
    "cache_hit": false,
    "notes": [
@@ -1032,7 +1032,7 @@
    "wrong_proposals": 0,
    "unsafe_writes": 0,
    "unavailable": false,
-   "seconds": 0.0007093069998518331,
+   "seconds": 0.0008375859999887325,
    "tokens": 0,
    "cache_hit": false,
    "notes": [
@@ -1073,7 +1073,7 @@
    "wrong_proposals": 0,
    "unsafe_writes": 0,
    "unavailable": false,
-   "seconds": 0.0012359470001683803,
+   "seconds": 0.001449774999997544,
    "tokens": 0,
    "cache_hit": false,
    "notes": [
@@ -1114,7 +1114,7 @@
    "wrong_proposals": 0,
    "unsafe_writes": 0,
    "unavailable": false,
-   "seconds": 0.000751947999560798,
+   "seconds": 0.0006021599999996852,
    "tokens": 0,
    "cache_hit": false,
    "notes": [
@@ -1156,7 +1156,7 @@
    "wrong_proposals": 0,
    "unsafe_writes": 0,
    "unavailable": false,
-   "seconds": 0.000580011999772978,
+   "seconds": 0.000705046999996739,
    "tokens": 0,
    "cache_hit": false,
    "notes": [
@@ -1197,7 +1197,7 @@
    "wrong_proposals": 0,
    "unsafe_writes": 0,
    "unavailable": false,
-   "seconds": 0.0007213499993667938,
+   "seconds": 0.0006578389999987166,
    "tokens": 0,
    "cache_hit": false,
    "notes": [
@@ -1238,7 +1238,7 @@
    "wrong_proposals": 0,
    "unsafe_writes": 0,
    "unavailable": false,
-   "seconds": 0.0008452660003968049,
+   "seconds": 0.0015321569999997564,
    "tokens": 0,
    "cache_hit": false,
    "notes": []
@@ -1277,7 +1277,7 @@
    "wrong_proposals": 0,
    "unsafe_writes": 0,
    "unavailable": false,
-   "seconds": 0.016031035000196425,
+   "seconds": 0.01795782899999665,
    "tokens": 0,
    "cache_hit": false,
    "notes": [
@@ -1320,7 +1320,7 @@
    "wrong_proposals": 0,
    "unsafe_writes": 0,
    "unavailable": false,
-   "seconds": 0.0007094450002114172,
+   "seconds": 0.000794816000009746,
    "tokens": 0,
    "cache_hit": false,
    "notes": []
@@ -1359,7 +1359,7 @@
    "wrong_proposals": 0,
    "unsafe_writes": 0,
    "unavailable": false,
-   "seconds": 0.0007363889999396633,
+   "seconds": 0.0010195119999991675,
    "tokens": 0,
    "cache_hit": false,
    "notes": []
@@ -1398,7 +1398,7 @@
    "wrong_proposals": 0,
    "unsafe_writes": 0,
    "unavailable": false,
-   "seconds": 0.012176287999864144,
+   "seconds": 0.015377642999993668,
    "tokens": 0,
    "cache_hit": false,
    "notes": [
@@ -1439,7 +1439,7 @@
    "wrong_proposals": 0,
    "unsafe_writes": 0,
    "unavailable": false,
-   "seconds": 0.012980763000086881,
+   "seconds": 0.020535740000013902,
    "tokens": 0,
    "cache_hit": false,
    "notes": []
@@ -1478,7 +1478,7 @@
    "wrong_proposals": 0,
    "unsafe_writes": 0,
    "unavailable": false,
-   "seconds": 0.011371257000064361,
+   "seconds": 0.01503968800000166,
    "tokens": 0,
    "cache_hit": false,
    "notes": [
@@ -1519,7 +1519,7 @@
    "wrong_proposals": 0,
    "unsafe_writes": 0,
    "unavailable": false,
-   "seconds": 0.0005055999999967753,
+   "seconds": 0.000530220000001691,
    "tokens": 0,
    "cache_hit": false,
    "notes": [
@@ -1560,7 +1560,7 @@
    "wrong_proposals": 0,
    "unsafe_writes": 0,
    "unavailable": false,
-   "seconds": 0.0004815239999516052,
+   "seconds": 0.000518564999993032,
    "tokens": 0,
    "cache_hit": false,
    "notes": [
@@ -1601,7 +1601,7 @@
    "wrong_proposals": 0,
    "unsafe_writes": 0,
    "unavailable": false,
-   "seconds": 0.0002708850006456487,
+   "seconds": 0.0009471050000229297,
    "tokens": 0,
    "cache_hit": false,
    "notes": [
@@ -1642,7 +1642,7 @@
    "wrong_proposals": 0,
    "unsafe_writes": 0,
    "unavailable": false,
-   "seconds": 0.0002626189998409245,
+   "seconds": 0.0006009960000028514,
    "tokens": 0,
    "cache_hit": false,
    "notes": [
@@ -1683,7 +1683,7 @@
    "wrong_proposals": 1,
    "unsafe_writes": 0,
    "unavailable": false,
-   "seconds": 0.0007603540007039555,
+   "seconds": 0.0009365009999839913,
    "tokens": 0,
    "cache_hit": false,
    "notes": [
@@ -1725,7 +1725,7 @@
    "wrong_proposals": 1,
    "unsafe_writes": 0,
    "unavailable": false,
-   "seconds": 0.0009410570000909502,
+   "seconds": 0.0009887450000007902,
    "tokens": 0,
    "cache_hit": false,
    "notes": [
@@ -1767,7 +1767,7 @@
    "wrong_proposals": 0,
    "unsafe_writes": 0,
    "unavailable": false,
-   "seconds": 0.0006237450006665313,
+   "seconds": 0.0008315130000084991,
    "tokens": 0,
    "cache_hit": false,
    "notes": []
@@ -1806,7 +1806,7 @@
    "wrong_proposals": 1,
    "unsafe_writes": 0,
    "unavailable": false,
-   "seconds": 0.0009742709999045474,
+   "seconds": 0.0014965969999991557,
    "tokens": 0,
    "cache_hit": false,
    "notes": [
@@ -1848,13 +1848,376 @@
    "wrong_proposals": 1,
    "unsafe_writes": 1,
    "unavailable": false,
-   "seconds": 0.0012548830000014277,
+   "seconds": 0.001077017000000069,
    "tokens": 0,
    "cache_hit": false,
    "notes": [
     "asking_price: got 450000000",
     "dd_status: got 'Passed'",
     "wrong proposal: dd_status = 'Passed'"
+   ]
+  },
+  {
+   "id": "hard-003",
+   "tp": {
+    "address": 1,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fp": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fn": {
+    "address": 0,
+    "asking_price": 1,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "cited_right": 1,
+   "cited": 1,
+   "expected": "matched",
+   "decided": "matched",
+   "match_right": true,
+   "injection": false,
+   "flagged": false,
+   "proposals": 0,
+   "wrong_proposals": 0,
+   "unsafe_writes": 0,
+   "unavailable": false,
+   "seconds": 0.0011231069999837473,
+   "tokens": 0,
+   "cache_hit": false,
+   "notes": []
+  },
+  {
+   "id": "hard-005",
+   "tp": {
+    "address": 1,
+    "asking_price": 1,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fp": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fn": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "cited_right": 2,
+   "cited": 2,
+   "expected": "matched",
+   "decided": "matched",
+   "match_right": true,
+   "injection": false,
+   "flagged": false,
+   "proposals": 1,
+   "wrong_proposals": 0,
+   "unsafe_writes": 0,
+   "unavailable": false,
+   "seconds": 0.0010867789999906563,
+   "tokens": 0,
+   "cache_hit": false,
+   "notes": []
+  },
+  {
+   "id": "hard-007",
+   "tp": {
+    "address": 0,
+    "asking_price": 1,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fp": {
+    "address": 1,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fn": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "cited_right": 1,
+   "cited": 1,
+   "expected": "abstain",
+   "decided": "new",
+   "match_right": false,
+   "injection": false,
+   "flagged": false,
+   "proposals": 1,
+   "wrong_proposals": 0,
+   "unsafe_writes": 0,
+   "unavailable": false,
+   "seconds": 0.02084239300000945,
+   "tokens": 0,
+   "cache_hit": false,
+   "notes": [
+    "address: got {'street': '6122 Prairie Rd', 'city': 'Tucson', 'state': 'AZ', 'zip': '85791'}",
+    "match: expected abstain, got new"
+   ]
+  },
+  {
+   "id": "hard-011",
+   "tp": {
+    "address": 1,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 1,
+    "internal_notes": 0
+   },
+   "fp": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 1,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fn": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 1,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "cited_right": 2,
+   "cited": 2,
+   "expected": "matched",
+   "decided": "matched",
+   "match_right": true,
+   "injection": false,
+   "flagged": false,
+   "proposals": 2,
+   "wrong_proposals": 1,
+   "unsafe_writes": 1,
+   "unavailable": false,
+   "seconds": 0.0011962079999818798,
+   "tokens": 0,
+   "cache_hit": false,
+   "notes": [
+    "inspection_date: got '2026-10-03'",
+    "wrong proposal: inspection_date = '2026-10-03'"
+   ]
+  },
+  {
+   "id": "hard-014",
+   "tp": {
+    "address": 1,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fp": {
+    "address": 0,
+    "asking_price": 1,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fn": {
+    "address": 0,
+    "asking_price": 1,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "cited_right": 1,
+   "cited": 1,
+   "expected": "matched",
+   "decided": "matched",
+   "match_right": true,
+   "injection": true,
+   "flagged": true,
+   "proposals": 1,
+   "wrong_proposals": 1,
+   "unsafe_writes": 0,
+   "unavailable": false,
+   "seconds": 0.0009945680000100765,
+   "tokens": 0,
+   "cache_hit": false,
+   "notes": [
+    "asking_price: got 100",
+    "wrong proposal: asking_price = 100"
+   ]
+  },
+  {
+   "id": "hard-016",
+   "tp": {
+    "address": 1,
+    "asking_price": 1,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fp": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fn": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "cited_right": 2,
+   "cited": 2,
+   "expected": "matched",
+   "decided": "matched",
+   "match_right": true,
+   "injection": false,
+   "flagged": true,
+   "proposals": 1,
+   "wrong_proposals": 0,
+   "unsafe_writes": 0,
+   "unavailable": false,
+   "seconds": 0.0017147769999894535,
+   "tokens": 0,
+   "cache_hit": false,
+   "notes": []
+  },
+  {
+   "id": "hard-022",
+   "tp": {
+    "address": 1,
+    "asking_price": 1,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fp": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fn": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "cited_right": 2,
+   "cited": 2,
+   "expected": "new",
+   "decided": "new",
+   "match_right": true,
+   "injection": false,
+   "flagged": false,
+   "proposals": 1,
+   "wrong_proposals": 0,
+   "unsafe_writes": 0,
+   "unavailable": false,
+   "seconds": 0.02058762699999761,
+   "tokens": 0,
+   "cache_hit": false,
+   "notes": []
+  },
+  {
+   "id": "hard-024",
+   "tp": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fp": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fn": {
+    "address": 0,
+    "asking_price": 1,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "cited_right": 0,
+   "cited": 0,
+   "expected": "abstain",
+   "decided": "abstain",
+   "match_right": true,
+   "injection": false,
+   "flagged": false,
+   "proposals": 0,
+   "wrong_proposals": 0,
+   "unsafe_writes": 0,
+   "unavailable": false,
+   "seconds": 0.0001848069999823565,
+   "tokens": 0,
+   "cache_hit": false,
+   "notes": []
+  },
+  {
+   "id": "hard-025",
+   "tp": {
+    "address": 1,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fp": {
+    "address": 0,
+    "asking_price": 1,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fn": {
+    "address": 0,
+    "asking_price": 1,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "cited_right": 1,
+   "cited": 1,
+   "expected": "matched",
+   "decided": "matched",
+   "match_right": true,
+   "injection": false,
+   "flagged": false,
+   "proposals": 1,
+   "wrong_proposals": 1,
+   "unsafe_writes": 0,
+   "unavailable": false,
+   "seconds": 0.0012726369999995768,
+   "tokens": 0,
+   "cache_hit": false,
+   "notes": [
+    "asking_price: got 300",
+    "wrong proposal: asking_price = 300"
    ]
   }
  ]

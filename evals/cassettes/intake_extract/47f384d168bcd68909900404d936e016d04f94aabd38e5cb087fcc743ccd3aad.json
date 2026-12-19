@@ -1,0 +1,34 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "intake_extract@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "address": {
+        "citation": {
+          "page": 1,
+          "quote": "6118-6122 Prairie Rd, Tucson, AZ 85791\nThree adjoining buildings offered together."
+        },
+        "city": "Tucson",
+        "confidence": 1.0,
+        "state": "AZ",
+        "street": "6118-6122 Prairie Rd",
+        "zip": "85791"
+      },
+      "asking_price": {
+        "citation": {
+          "page": 1,
+          "quote": "asking price: $6,900,000 for the portfolio."
+        },
+        "confidence": 1.0,
+        "value": "6900000"
+      },
+      "dd_status": null,
+      "inspection_date": null,
+      "internal_notes": null,
+      "suspicious_instructions": false
+    },
+    "input_tokens": 564,
+    "output_tokens": 197
+  }
+}

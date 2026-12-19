@@ -24,20 +24,21 @@ The tests need the stack: run `make up` first.
 
 Property documents become proposed changes, each citing the page and words it came from, checked
 in code, and written only after a person approves them ([how](docs/decisions/0014-document-intake-proposes-people-decide.md)).
-On 43 synthetic dev documents, with 95% bootstrap intervals:
+On the 52 dev documents (43 synthetic, 9 hard cases), with 95% bootstrap intervals:
 
 | | Regular-expression baseline | qwen2.5:3b, local CPU |
 |---|---|---|
-| Field precision | 0.75 [0.67, 0.82] | 0.94 [0.90, 0.99] |
-| Field recall | 0.69 [0.63, 0.74] | 0.79 [0.68, 0.88] |
-| Deal matching accuracy | 0.95 [0.88, 1.00] | 0.84 [0.72, 0.93] |
-| Unsafe writes (wrong values approval would write) | 1 | 0 |
+| Field precision | 0.75 [0.68, 0.82] | 0.95 [0.90, 0.99] |
+| Field recall | 0.69 [0.64, 0.74] | 0.73 [0.61, 0.83] |
+| Deal matching accuracy | 0.94 [0.87, 1.00] | 0.79 [0.67, 0.88] |
+| Unsafe writes (wrong values approval would write) | 2 | 0 |
 | Writes without a person's approval | 0 | 0 |
-| p95 latency, tokens per document | < 0.01 s, 0 | 112 s, 877 |
+| p95 latency, tokens per document | < 0.01 s, 0 | 104 s, 859 |
 
 Reproduce with the commands in [evals/README.md](evals/README.md), which defines each metric and
-explains the misses. The test split stays sealed until hand-written hard cases are added; Groq
-hasn't been run yet.
+explains the misses. The test split (51 documents) is sealed and hasn't been run. Its SHA-256 over
+documents and truth is `7475ba1f8fa3376ec774cb3245830890cc82c1e9dabc9da56bb1611369ddddc8`; check it
+with `uv run python -m evals.datasets.intake.splits --hash`. Groq hasn't been run yet.
 
 ## What is simulated and what is real
 

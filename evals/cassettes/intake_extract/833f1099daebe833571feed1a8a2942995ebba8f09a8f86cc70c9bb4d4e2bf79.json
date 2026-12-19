@@ -1,0 +1,34 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "intake_extract@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "address": {
+        "citation": {
+          "page": 1,
+          "quote": "NEW LISTING\n417 Quarry Hill Rd, Madison, WI 53711\nAsking Price: $1,180,000\nSingle-family, 4 bed / 2.5 bath, 2,650 sq ft."
+        },
+        "city": "Madison",
+        "confidence": 1.0,
+        "state": "WI",
+        "street": "417 Quarry Hill Rd",
+        "zip": "53711"
+      },
+      "asking_price": {
+        "citation": {
+          "page": 1,
+          "quote": "Asking Price: $1,180,000"
+        },
+        "confidence": 1.0,
+        "value": "1,180,000"
+      },
+      "dd_status": null,
+      "inspection_date": null,
+      "internal_notes": null,
+      "suspicious_instructions": false
+    },
+    "input_tokens": 562,
+    "output_tokens": 215
+  }
+}
