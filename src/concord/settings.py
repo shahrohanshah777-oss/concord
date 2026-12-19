@@ -3,9 +3,11 @@
 from datetime import time
 from typing import Annotated
 
-from pydantic import Field, SecretStr
+from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy import URL
+
+from concord.models import LlmProvider
 
 # Long enough to refuse an empty value or a forgotten placeholder, which anyone could sign with.
 Secret = Annotated[SecretStr, Field(min_length=16)]
@@ -70,3 +72,47 @@ class WorkerSettings(DatabaseSettings):
     retry_base_seconds: float = 1
     retry_longest_seconds: float = 300
     retry_max_attempts: int = 8
+
+
+class AiSettings(DatabaseSettings):
+    """The AI layer. Off unless switched on: the sync core never needs it."""
+
+    llm_enabled: bool = False
+    # Tried in this order. One that is down, out of budget or answers nonsense passes to the next.
+    llm_providers: list[LlmProvider] = [LlmProvider.GROQ, LlmProvider.OLLAMA]
+
+    groq_api_key: SecretStr | None = None
+    groq_url: str = "https://api.groq.com/openai/v1"
+    groq_model: str = "openai/gpt-oss-120b"
+    groq_reasoning_effort: str | None = "low"  # reasoning tokens count against the budget
+    # Below the free tier's limits, as Groq's rate-limits page showed them in December 2026.
+    groq_tokens_per_minute: int = 8_000
+    groq_daily_requests: int = 90
+    groq_daily_tokens: int = 180_000
+
+    ollama_url: str = "http://ollama:11434"
+    ollama_model: str = "qwen2.5:3b"
+    ollama_context_tokens: int = 8_192
+    ollama_timeout_seconds: float = 300  # a small model on a laptop CPU
+
+    # Larger documents are refused rather than sent; Groq's free tier allows 8,000 tokens a minute.
+    llm_max_input_tokens: int = 6_000
+    # Waiting longer than this for one provider isn't worth it while another could answer.
+    llm_patience_seconds: float = 30
+
+    embedding_model: str = "BAAI/bge-small-en-v1.5"
+    embedding_cache_dir: str | None = None
+
+    intake_watch_dir: str | None = None
+    intake_poll_seconds: float = 2
+    intake_lease_seconds: float = 900
+
+    retry_base_seconds: float = 1
+    retry_longest_seconds: float = 300
+    retry_max_attempts: int = 8
+
+    @field_validator("groq_api_key", "intake_watch_dir", "embedding_cache_dir", mode="before")
+    @classmethod
+    def _empty_is_unset(cls, value: object) -> object:
+        """`GROQ_API_KEY=` in .env means no key, not an empty one."""
+        return None if value == "" else value

@@ -1,6 +1,6 @@
 """Prometheus metrics, all in one place."""
 
-from prometheus_client import Counter, Gauge
+from prometheus_client import Counter, Gauge, Histogram
 
 WEBHOOK_EVENTS = Counter(
     "concord_webhook_events_total",
@@ -26,4 +26,38 @@ RECONCILE_RUNS = Counter(
 LISTS_SUBSCRIPTION_EXPIRES = Gauge(
     "concord_lists_subscription_expires_timestamp_seconds",
     "When the Microsoft Lists subscription runs out, in seconds since 1970.",
+)
+
+# --- AI layer
+LLM_CALLS = Counter(
+    "concord_llm_calls_total",
+    "Calls to language models by outcome: ok, invalid, error, unavailable, or cached.",
+    ["provider", "outcome"],
+)
+LLM_TOKENS = Counter(
+    "concord_llm_tokens_total",
+    "Tokens sent and received, as if they cost money.",
+    ["provider", "kind"],
+)
+LLM_LATENCY = Histogram(
+    "concord_llm_latency_seconds",
+    "Time to an answer, including retries.",
+    ["provider"],
+    buckets=(0.25, 0.5, 1, 2, 5, 10, 20, 40, 80, 160, 320),
+)
+LLM_FALLBACKS = Counter(
+    "concord_llm_fallbacks_total", "Questions passed on to the next provider.", ["provider"]
+)
+INTAKE_DOCUMENTS = Counter(
+    "concord_intake_documents_total",
+    "Documents read, by outcome: proposed, nothing_new, abstained, new_deal, failed, or deferred.",
+    ["outcome"],
+)
+INTAKE_FIELDS_DROPPED = Counter(
+    "concord_intake_fields_dropped_total",
+    "Extracted values dropped before anyone saw them, by reason.",
+    ["field", "reason"],
+)
+PROPOSALS_DECIDED = Counter(
+    "concord_proposals_decided_total", "Proposals that people approved or rejected.", ["decision"]
 )
