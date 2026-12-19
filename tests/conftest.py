@@ -20,7 +20,8 @@ def database_url() -> Iterator[URL]:
     """An empty throwaway database, so tests never touch local development data."""
     configured = DatabaseSettings().database_url
     name = f"concord_test_{uuid4().hex}"
-    admin = create_engine(configured, isolation_level="AUTOCOMMIT")
+    # Pinged before use: a chaos test restarts Postgres, which ends the connection kept for later.
+    admin = create_engine(configured, isolation_level="AUTOCOMMIT", pool_pre_ping=True)
     with admin.connect() as connection:
         connection.execute(text(f"CREATE DATABASE {name}"))
     try:
