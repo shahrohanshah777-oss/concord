@@ -14,7 +14,8 @@ COPY src/ src/
 COPY migrations/ migrations/
 RUN uv sync --frozen --no-dev
 
-RUN useradd --no-create-home app
+# Folders the AI layer writes to: downloaded embedding models, and documents dropped in for intake.
+RUN useradd --no-create-home --uid 1000 app && mkdir /models /inbox && chown app /models /inbox
 USER app
 
 # Our own log line per webhook replaces uvicorn's access log.

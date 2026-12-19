@@ -9,7 +9,7 @@ ifneq (,$(filter /mnt/%,$(CURDIR)))
 export UV_PROJECT_ENVIRONMENT ?= $(HOME)/.cache/concord/venv
 endif
 
-.PHONY: help secrets up down reset logs migrate migration seed drift reconcile test test-integration test-php lint lint-php format scan ram
+.PHONY: help secrets up up-ai down reset logs migrate migration seed drift reconcile test test-integration test-php lint lint-php format scan ram
 
 help: ## List the targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  %-18s %s\n", $$1, $$2}'
@@ -23,11 +23,16 @@ secrets: ## Create .env with random secrets; existing values are kept
 up: .env ## Build and start the stack, then wait until it is healthy
 	$(COMPOSE) up --build --detach --wait
 
+up-ai: .env ## The stack plus the AI layer: the intake worker and a local model in Ollama
+	@mkdir -p inbox
+	$(COMPOSE) --profile ai up --build --detach --wait
+	$(COMPOSE) exec -T ollama ollama pull $${OLLAMA_MODEL:-qwen2.5:3b}
+
 down: .env ## Stop the stack and keep its data
-	$(COMPOSE) down
+	$(COMPOSE) --profile ai down
 
 reset: .env ## Stop the stack and DELETE its data volumes
-	$(COMPOSE) down --volumes
+	$(COMPOSE) --profile ai down --volumes
 
 logs: .env ## Follow the logs of every service
 	$(COMPOSE) logs --follow

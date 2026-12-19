@@ -30,6 +30,9 @@ htmlcov/
 vendor/
 node_modules/
 
+# Documents dropped in for intake
+inbox/
+
 # Throwaway experiments and generated drift reports
 scratch/
 reports/*
