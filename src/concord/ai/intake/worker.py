@@ -51,6 +51,7 @@ from concord.settings import AiSettings
 log = structlog.get_logger()
 
 CHUNK_CHARACTERS = 700
+MIN_PAUSE_SECONDS = 5
 # Room the instructions take in a prompt, in tokens, around the document itself.
 PROMPT_OVERHEAD_TOKENS = 1_000
 # What a long document is searched for, to keep the parts the prompt needs.
@@ -139,8 +140,9 @@ class IntakeWorker:
         try:
             await self._read(document, bound)
         except LlmUnavailableError as error:
-            # Waits as long as it takes; attempts only set the pause.
-            pause = self._retry.delay(min(document.attempts, 12))
+            # Waits as long as it takes; attempts only set the pause, which has a floor so that a
+            # worker doesn't spin on one document while every provider is down.
+            pause = max(MIN_PAUSE_SECONDS, self._retry.delay(min(document.attempts, 12)))
             await put_back(self._engine, document, retry_in=pause, error=str(error))
             INTAKE_DOCUMENTS.labels("deferred").inc()
             bound.info("intake_deferred", retry_in=round(pause, 1), error=str(error))
