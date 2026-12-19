@@ -1,0 +1,34 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "intake_extract@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "address": {
+        "citation": {
+          "page": 1,
+          "quote": "5556 Chestnut Ln, Dayton, OH 45419\nPresented by Marcus Bell of Bluestem Partners\nAsking Price: $4,555,000\nBuilding size: 2,153 sq ft. Lot: 0.14 acres."
+        },
+        "city": "Dayton",
+        "confidence": 1.0,
+        "state": "OH",
+        "street": "5556 Chestnut Ln",
+        "zip": "45419"
+      },
+      "asking_price": {
+        "citation": {
+          "page": 1,
+          "quote": "Asking Price: $4,555,000"
+        },
+        "confidence": 1.0,
+        "value": "4555000"
+      },
+      "dd_status": null,
+      "inspection_date": null,
+      "internal_notes": null,
+      "suspicious_instructions": false
+    },
+    "input_tokens": 676,
+    "output_tokens": 233
+  }
+}

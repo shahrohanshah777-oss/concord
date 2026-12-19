@@ -1,0 +1,34 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "intake_extract@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "address": {
+        "citation": {
+          "page": 1,
+          "quote": "8215 Bramble Blvd, Eugene, Oregon 97459\nPresented by Lena Fischer of Bluestem Partners\nAsking Price: $5,795,000\nBuilding size: 5,785 sq ft. Lot: 0.23 acres."
+        },
+        "city": "Eugene",
+        "confidence": 1.0,
+        "state": "Oregon",
+        "street": "8215 Bramble Blvd",
+        "zip": "97459"
+      },
+      "asking_price": {
+        "citation": {
+          "page": 1,
+          "quote": "Asking Price: $5,795,000\nBuilding size: 5,785 sq ft. Lot: 0.23 acres."
+        },
+        "confidence": 1.0,
+        "value": "5795000"
+      },
+      "dd_status": null,
+      "inspection_date": null,
+      "internal_notes": null,
+      "suspicious_instructions": false
+    },
+    "input_tokens": 628,
+    "output_tokens": 240
+  }
+}

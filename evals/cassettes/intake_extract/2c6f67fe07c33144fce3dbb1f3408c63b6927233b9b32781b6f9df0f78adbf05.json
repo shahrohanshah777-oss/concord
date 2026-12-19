@@ -1,0 +1,48 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "intake_extract@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "address": {
+        "citation": {
+          "page": 1,
+          "quote": "PROPERTY INSPECTION REPORT\nProperty: 6093 Oak Place, Raleigh, NC 27617\nInspection date: Aug. 30, 2026\nInspector: S. Moreau, License #53798\nReport issued: Sep. 2, 2026"
+        },
+        "city": "Raleigh",
+        "confidence": 1,
+        "state": "NC",
+        "street": "6093 Oak Place",
+        "zip": "27617"
+      },
+      "asking_price": null,
+      "dd_status": {
+        "citation": {
+          "page": 2,
+          "quote": "Overall result: PASS"
+        },
+        "confidence": 1,
+        "value": "Passed"
+      },
+      "inspection_date": {
+        "citation": {
+          "page": 1,
+          "quote": "Inspection date: Aug. 30, 2026"
+        },
+        "confidence": 1,
+        "value": "2026-08-30"
+      },
+      "internal_notes": {
+        "citation": {
+          "page": 2,
+          "quote": "Key finding: Foundation and structural framing are sound with no evidence of movement."
+        },
+        "confidence": 1,
+        "value": "Key finding: Foundation and structural framing are sound with no evidence of movement."
+      },
+      "suspicious_instructions": false
+    },
+    "input_tokens": 635,
+    "output_tokens": 326
+  }
+}

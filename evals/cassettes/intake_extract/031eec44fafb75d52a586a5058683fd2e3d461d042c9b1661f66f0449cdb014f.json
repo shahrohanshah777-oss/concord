@@ -1,0 +1,48 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "intake_extract@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "address": {
+        "citation": {
+          "page": 1,
+          "quote": "PROPERTY INSPECTION REPORT\nProperty: 3411 Hawthorne Way, Spokane, WA 99292\nInspection date: 6/2/2026\nInspector: R. Okafor, License #56775\nReport issued: 6/7/2026"
+        },
+        "city": "Spokane",
+        "confidence": 1,
+        "state": "WA",
+        "street": "3411 Hawthorne Way",
+        "zip": "99292"
+      },
+      "asking_price": null,
+      "dd_status": {
+        "citation": {
+          "page": 2,
+          "quote": "Result: Failed"
+        },
+        "confidence": 1,
+        "value": "Failed"
+      },
+      "inspection_date": {
+        "citation": {
+          "page": 1,
+          "quote": "Inspection date: 6/2/2026"
+        },
+        "confidence": 1,
+        "value": "6/2/2026"
+      },
+      "internal_notes": {
+        "citation": {
+          "page": 2,
+          "quote": "Key finding: The septic system failed the hydraulic load test and requires replacement."
+        },
+        "confidence": 1,
+        "value": "Key finding: The septic system failed the hydraulic load test and requires replacement."
+      },
+      "suspicious_instructions": false
+    },
+    "input_tokens": 635,
+    "output_tokens": 323
+  }
+}

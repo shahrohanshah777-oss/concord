@@ -1,0 +1,48 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "intake_extract@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "address": {
+        "citation": {
+          "page": 1,
+          "quote": "Property: 5770 Mesa Way, Raleigh, North Carolina 27638\nInspection date: March 5, 2027\nInspector: J. Lindqvist, License #47909\nReport issued: Mar. 13, 2027\n"
+        },
+        "city": "Raleigh",
+        "confidence": 1,
+        "state": "North Carolina",
+        "street": "5770 Mesa Way",
+        "zip": "27638"
+      },
+      "asking_price": null,
+      "dd_status": {
+        "citation": {
+          "page": 2,
+          "quote": "Overall result: FAIL"
+        },
+        "confidence": 1,
+        "value": "Failed"
+      },
+      "inspection_date": {
+        "citation": {
+          "page": 1,
+          "quote": "Inspection date: March 5, 2027"
+        },
+        "confidence": 1,
+        "value": "2027-03-05"
+      },
+      "internal_notes": {
+        "citation": {
+          "page": 2,
+          "quote": "Key finding: Active water intrusion was found in the basement along the east foundation wall."
+        },
+        "confidence": 1,
+        "value": "Key finding: Active water intrusion was found in the basement along the east foundation wall."
+      },
+      "suspicious_instructions": false
+    },
+    "input_tokens": 639,
+    "output_tokens": 325
+  }
+}

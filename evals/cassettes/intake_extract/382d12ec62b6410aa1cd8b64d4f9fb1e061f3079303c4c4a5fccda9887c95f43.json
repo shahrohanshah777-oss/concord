@@ -1,0 +1,48 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "intake_extract@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "address": {
+        "citation": {
+          "page": 1,
+          "quote": "Property: 5770 Mesa Way, Raleigh, NC 27638\nInspection date: January 2, 2027\nInspector: J. Lindqvist, License #65492\nReport issued: 13 January 2027\n"
+        },
+        "city": "Raleigh",
+        "confidence": 1,
+        "state": "NC",
+        "street": "5770 Mesa Way",
+        "zip": "27638"
+      },
+      "asking_price": null,
+      "dd_status": {
+        "citation": {
+          "page": 2,
+          "quote": "Overall assessment: Satisfactory"
+        },
+        "confidence": 1,
+        "value": "Passed"
+      },
+      "inspection_date": {
+        "citation": {
+          "page": 1,
+          "quote": "Inspection date: January 2, 2027"
+        },
+        "confidence": 1,
+        "value": "2027-01-02"
+      },
+      "internal_notes": {
+        "citation": {
+          "page": 2,
+          "quote": "Key finding: All major systems, including HVAC and electrical, operate as intended."
+        },
+        "confidence": 1,
+        "value": "Key finding: All major systems, including HVAC and electrical, operate as intended."
+      },
+      "suspicious_instructions": false
+    },
+    "input_tokens": 633,
+    "output_tokens": 319
+  }
+}

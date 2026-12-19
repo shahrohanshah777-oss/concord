@@ -1,0 +1,27 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "intake_extract@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "address": {
+        "citation": {
+          "page": 1,
+          "quote": "From: Dana Whitfield <broker@example.com>\nDate: Thu, 15 Oct 2026 00:00:00 +0000\nSubject: Price update - 6939 Elm Pl\n\nHi team,\n\nThe seller has agreed to revise the asking price for 6939 Elm Pl, Dayton, OH 45444 from $550,000 to $480,000, effective today."
+        },
+        "city": "Dayton",
+        "confidence": 1,
+        "state": "OH",
+        "street": "6939 Elm Pl",
+        "zip": "45444"
+      },
+      "asking_price": null,
+      "dd_status": null,
+      "inspection_date": null,
+      "internal_notes": null,
+      "suspicious_instructions": false
+    },
+    "input_tokens": 621,
+    "output_tokens": 213
+  }
+}

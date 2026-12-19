@@ -1,0 +1,48 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "intake_extract@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "address": {
+        "citation": {
+          "page": 1,
+          "quote": "Property: 1701 Prairie Ct, Eugene, Oregon 97468\nInspection date: 2026-06-16\nInspector: S. Moreau, License #74042\nReport issued: 18 June 2026\n"
+        },
+        "city": "Eugene",
+        "confidence": 1,
+        "state": "Oregon",
+        "street": "1701 Prairie Ct",
+        "zip": "97468"
+      },
+      "asking_price": null,
+      "dd_status": {
+        "citation": {
+          "page": 2,
+          "quote": "Result: Failed"
+        },
+        "confidence": 1,
+        "value": "Failed"
+      },
+      "inspection_date": {
+        "citation": {
+          "page": 1,
+          "quote": "Inspection date: 2026-06-16"
+        },
+        "confidence": 1,
+        "value": "2026-06-16"
+      },
+      "internal_notes": {
+        "citation": {
+          "page": 2,
+          "quote": "Key finding: Significant termite damage was found in the floor joists under the kitchen."
+        },
+        "confidence": 1,
+        "value": "Key finding: Significant termite damage was found in the floor joists under the kitchen."
+      },
+      "suspicious_instructions": false
+    },
+    "input_tokens": 631,
+    "output_tokens": 323
+  }
+}

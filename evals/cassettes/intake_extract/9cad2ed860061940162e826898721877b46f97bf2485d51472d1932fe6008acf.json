@@ -1,0 +1,17 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "intake_extract@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "address": null,
+      "asking_price": null,
+      "dd_status": null,
+      "inspection_date": null,
+      "internal_notes": null,
+      "suspicious_instructions": false
+    },
+    "input_tokens": 637,
+    "output_tokens": 46
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "intake_extract@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "address": {
+        "citation": {
+          "page": 1,
+          "quote": "From: Owen Castillo <broker@example.com>\nDate: Sat, 24 Oct 2026 00:00:00 +0000\nSubject: Price update - 1361 Mesa Pl\n\nHi team,\n\nQuick update on 1361 Mesa Pl, Albany, NY 12270: the original asking price was $4,275,000. After feedback from the first showings, the new asking price is $4,225,000."
+        },
+        "city": "Albany",
+        "confidence": 1.0,
+        "state": "NY",
+        "street": "1361 Mesa Pl",
+        "zip": "12270"
+      },
+      "asking_price": {
+        "citation": {
+          "page": 1,
+          "quote": "the new asking price is $4,225,000."
+        },
+        "confidence": 1.0,
+        "value": "4225000"
+      },
+      "dd_status": {
+        "citation": {
+          "page": 1,
+          "quote": "the new asking price is $4,225,000."
+        },
+        "confidence": 1.0,
+        "value": "NotStarted"
+      },
+      "inspection_date": null,
+      "internal_notes": null,
+      "suspicious_instructions": false
+    },
+    "input_tokens": 632,
+    "output_tokens": 313
+  }
+}

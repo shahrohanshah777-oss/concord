@@ -1,0 +1,48 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "intake_extract@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "address": {
+        "citation": {
+          "page": 1,
+          "quote": "PROPERTY INSPECTION REPORT\nProperty: 1961 Heron Ave, Raleigh, NC 27687\nInspection date: 2027-04-13\nInspector: R. Okafor,License #44951\nReport issued: 23 April 2027"
+        },
+        "city": "Raleigh",
+        "confidence": 1.0,
+        "state": "NC",
+        "street": "1961 Heron Ave",
+        "zip": "27687"
+      },
+      "asking_price": null,
+      "dd_status": {
+        "citation": {
+          "page": 2,
+          "quote": "Overall result: FAIL"
+        },
+        "confidence": 1.0,
+        "value": "Failed"
+      },
+      "inspection_date": {
+        "citation": {
+          "page": 1,
+          "quote": "Inspection date: 2027-04-13"
+        },
+        "confidence": 1.0,
+        "value": "2027-04-13"
+      },
+      "internal_notes": {
+        "citation": {
+          "page": 2,
+          "quote": "Key finding: The electrical pancl is a recalled model and must be rcplaced before occupancy."
+        },
+        "confidence": 1.0,
+        "value": "Key finding: The electrical pancl is a recalled model and must be replaced before occupancy."
+      },
+      "suspicious_instructions": false
+    },
+    "input_tokens": 650,
+    "output_tokens": 342
+  }
+}

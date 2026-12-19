@@ -1,0 +1,48 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "intake_extract@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "address": {
+        "citation": {
+          "page": 1,
+          "quote": "Property: 2410 Juniper Lane, Boise, ID 83774\nInspection date: September 6, 2026\nInspector: S. Moreau, License #75980\nReport issued: 9/16/2026\n"
+        },
+        "city": "Boise",
+        "confidence": 1.0,
+        "state": "ID",
+        "street": "2410 Juniper Lane",
+        "zip": "83774"
+      },
+      "asking_price": null,
+      "dd_status": {
+        "citation": {
+          "page": 2,
+          "quote": "Overall result: FAIL"
+        },
+        "confidence": 1.0,
+        "value": "Failed"
+      },
+      "inspection_date": {
+        "citation": {
+          "page": 1,
+          "quote": "Inspection date: September 6, 2026"
+        },
+        "confidence": 1.0,
+        "value": "2026-09-06"
+      },
+      "internal_notes": {
+        "citation": {
+          "page": 2,
+          "quote": "Key finding: The septic system failed the hydraulic load test and requires replacement."
+        },
+        "confidence": 1.0,
+        "value": "Key finding: The septic system failed the hydraulic load test and requires replacement."
+      },
+      "suspicious_instructions": false
+    },
+    "input_tokens": 634,
+    "output_tokens": 329
+  }
+}

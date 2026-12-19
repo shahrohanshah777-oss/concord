@@ -1,0 +1,34 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "intake_extract@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "address": {
+        "citation": {
+          "page": 1,
+          "quote": "7532 Elm Rd, Raleigh, North Carolina 27605\nPresented by Dana Whitfield of Bluestem Partners\nOffered at $4,485,000\nBuilding size: 5,069 sq ft. Lot: 0.04 acres."
+        },
+        "city": "Raleigh",
+        "confidence": 1.0,
+        "state": "North Carolina",
+        "street": "7532 Elm Rd",
+        "zip": "27605"
+      },
+      "asking_price": {
+        "citation": {
+          "page": 1,
+          "quote": "Offered at $4,485,000"
+        },
+        "confidence": 1.0,
+        "value": "4485000"
+      },
+      "dd_status": null,
+      "inspection_date": null,
+      "internal_notes": null,
+      "suspicious_instructions": false
+    },
+    "input_tokens": 627,
+    "output_tokens": 221
+  }
+}

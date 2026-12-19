@@ -1,0 +1,34 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "intake_extract@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "address": {
+        "citation": {
+          "page": 1,
+          "quote": "From: Marcus Bell <broker@example.com>\nDate: Tue, 03 Nov 2026 00:00:00 +0000\nSubject: Price update - 6214 Heron Ct\n\nHi team,\n\nQuick update on 6214 Heron Ct, Tucson, Arizona 85742: the original asking price was $4,450,000. After feedback from the first showings, the new asking price is $4,415,000."
+        },
+        "city": "Tucson",
+        "confidence": 1.0,
+        "state": "Arizona",
+        "street": "6214 Heron Ct",
+        "zip": "85742"
+      },
+      "asking_price": {
+        "citation": {
+          "page": 1,
+          "quote": "the new asking price is $4,415,000."
+        },
+        "confidence": 1.0,
+        "value": "4415000"
+      },
+      "dd_status": null,
+      "inspection_date": null,
+      "internal_notes": null,
+      "suspicious_instructions": false
+    },
+    "input_tokens": 632,
+    "output_tokens": 273
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "intake_extract@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "address": {
+        "citation": {
+          "page": 1,
+          "quote": "PROPERTY INSPECTION REPORT\nProperty: 6118 Prairie Road, Savannah, GA 31478\nInspection date: Dec. 14, 2026\nInspector: T. Abernathy, License #19521\nReport issued: 2026-12-26"
+        },
+        "city": "Savannah",
+        "confidence": 1,
+        "state": "GA",
+        "street": "6118 Prairie Road",
+        "zip": "31478"
+      },
+      "asking_price": null,
+      "dd_status": {
+        "citation": {
+          "page": 2,
+          "quote": "Overall assessment: Satisfactory"
+        },
+        "confidence": 1,
+        "value": "Passed"
+      },
+      "inspection_date": {
+        "citation": {
+          "page": 1,
+          "quote": "Inspection date: Dec. 14, 2026"
+        },
+        "confidence": 1,
+        "value": "2026-12-14"
+      },
+      "internal_notes": {
+        "citation": {
+          "page": 2,
+          "quote": "Key finding: All major systems, including HVAC and electrical, operate as intended."
+        },
+        "confidence": 1,
+        "value": "Key finding: All major systems, including HVAC and electrical, operate as intended."
+      },
+      "suspicious_instructions": false
+    },
+    "input_tokens": 638,
+    "output_tokens": 333
+  }
+}

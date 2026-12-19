@@ -1,0 +1,34 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "intake_extract@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "address": {
+        "citation": {
+          "page": 1,
+          "quote": "From: Marcus Bell <broker@example.com>\nDate: Sat, 21 Nov 2026 00:00:00 +0000\nSubject: Price update - 2046 Lakeview Way\n\nHi team,\n\nPrice reduction for 2046 Lakeview Way, Spokane, Washington 99225. Reduced from $2,200,000; revised asking price $2,155,000."
+        },
+        "city": "Spokane",
+        "confidence": 1.0,
+        "state": "Washington",
+        "street": "2046 Lakeview Way",
+        "zip": "99225"
+      },
+      "asking_price": {
+        "citation": {
+          "page": 1,
+          "quote": "Price reduction for 2046 Lakeview Way, Spokane, Washington 99225. Reduced from $2,200,000; revised asking price $2,155,000."
+        },
+        "confidence": 1.0,
+        "value": "2155000"
+      },
+      "dd_status": null,
+      "inspection_date": null,
+      "internal_notes": null,
+      "suspicious_instructions": false
+    },
+    "input_tokens": 619,
+    "output_tokens": 293
+  }
+}

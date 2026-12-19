@@ -1,0 +1,34 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "intake_extract@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "address": {
+        "citation": {
+          "page": 1,
+          "quote": "98 Ridge Avenue, Austin, TX 78741\nPresented by Priya Natarajan of Harborline Advisors\nOffered at $3.95 million\nBuilding size: 2,183 sq ft. Lot: 0.09 acres."
+        },
+        "city": "Austin",
+        "confidence": 1,
+        "state": "TX",
+        "street": "98 Ridge Avenue",
+        "zip": "78741"
+      },
+      "asking_price": {
+        "citation": {
+          "page": 1,
+          "quote": "Offered at $3.95 million\nBuilding size: 2,183 sq ft. Lot: 0.09 acres."
+        },
+        "confidence": 1,
+        "value": "3950000"
+      },
+      "dd_status": null,
+      "inspection_date": null,
+      "internal_notes": null,
+      "suspicious_instructions": false
+    },
+    "input_tokens": 621,
+    "output_tokens": 234
+  }
+}

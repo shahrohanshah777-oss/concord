@@ -1,0 +1,48 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "intake_extract@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "address": {
+        "citation": {
+          "page": 1,
+          "quote": "Property: 8782 Harbor Dr, Albany, NY 12276\nInspection date: September 6, 2026\nInspect0r: S. M0rcau, License #70760\nReport i5sued: 16 September 2026\n"
+        },
+        "city": "Albany",
+        "confidence": 1,
+        "state": "NY",
+        "street": "8782 Harbor Dr",
+        "zip": "12276"
+      },
+      "asking_price": null,
+      "dd_status": {
+        "citation": {
+          "page": 2,
+          "quote": "Overall result: Pending further evaluation"
+        },
+        "confidence": 1,
+        "value": "InProgress"
+      },
+      "inspection_date": {
+        "citation": {
+          "page": 1,
+          "quote": "Inspection date: September 6, 2026"
+        },
+        "confidence": 1,
+        "value": "2026-09-06"
+      },
+      "internal_notes": {
+        "citation": {
+          "page": 2,
+          "quote": "Key finding: Sewer llnc camera inspection is still awaiting access from the utility."
+        },
+        "confidence": 1,
+        "value": "Key finding: Sewer llnc camera inspection is still awaiting access from the utility."
+      },
+      "suspicious_instructions": false
+    },
+    "input_tokens": 660,
+    "output_tokens": 329
+  }
+}
