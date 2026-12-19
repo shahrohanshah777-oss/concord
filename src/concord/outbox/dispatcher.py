@@ -95,10 +95,10 @@ class Dispatcher:
                 db, write, state=OutboxState.DELIVERED, delivered_at=func.clock_timestamp()
             )
             await close_dead_letters(db, write)
-            written = {
-                "external_id": external_id,
-                "last_written_hash": fields_hash(write.fields),
-            }
+            # Of the copies only. An approved proposal also writes a field the target owns, and
+            # echo detection compares the copies (docs/decisions/0014).
+            copies = {k: v for k, v in write.fields.items() if k not in owned}
+            written = {"external_id": external_id, "last_written_hash": fields_hash(copies)}
             await db.execute(
                 upsert(mappings)
                 .values(deal_id=write.deal_id, system=write.target, **written)

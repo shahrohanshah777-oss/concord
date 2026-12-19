@@ -50,7 +50,8 @@ class ListsAdapter:
             # Also covers a create whose response got lost: the item exists, we just don't know it.
             item = item or await self._find(deal_id)
             if item is None:
-                return await self._create(deal_id, fields | owned)
+                # The fields in the write win: a person may have approved a value of the list's.
+                return await self._create(deal_id, owned | fields)
             present = _snapshot(item)
             if present.deal_id == deal_id and fields.items() <= present.fields.items():
                 return str(item["id"])  # an earlier attempt already got through
@@ -180,24 +181,33 @@ def _snapshot(item: Any) -> Snapshot:
 
 
 def _columns(deal_id: UUID, fields: Fields) -> Fields:
-    address, price = fields["address"], to_dollars(fields["asking_price"])
-    columns = {
-        "ConcordDealId": str(deal_id),
-        "Title": f"{address['street']}, {address['city']}",
-        "Street": address["street"],
-        "City": address["city"],
-        "State": address["state"],
-        "Zip": address["zip"],
-        "AskingPrice": None if price is None else float(price),
-        "Stage": fields["stage"],
-        "OwnerEmail": fields["owner_email"],
-        "PublicDescription": fields["public_description"],
-        "PhotoUrls": "\n".join(fields["photo_urls"]),
-    }
-    if "dd_status" in fields:  # only when creating: these belong to the people using the list
+    """The columns for the fields given, and only those.
+
+    Syncs give the fields that Concord copies here. The list's own fields come only when an item is
+    created, or when a person approved a value for one of them (docs/decisions/0014).
+    """
+    columns: Fields = {"ConcordDealId": str(deal_id)}
+    if "address" in fields:
+        address = fields["address"]
         columns |= {
-            "DdStatus": fields["dd_status"],
-            "InspectionDate": fields["inspection_date"],
-            "InternalNotes": fields["internal_notes"],
+            "Title": f"{address['street']}, {address['city']}",
+            "Street": address["street"],
+            "City": address["city"],
+            "State": address["state"],
+            "Zip": address["zip"],
         }
+    if "asking_price" in fields:
+        price = to_dollars(fields["asking_price"])
+        columns["AskingPrice"] = None if price is None else float(price)
+    if "photo_urls" in fields:
+        columns["PhotoUrls"] = "\n".join(fields["photo_urls"])
+    names = {
+        "stage": "Stage",
+        "owner_email": "OwnerEmail",
+        "public_description": "PublicDescription",
+        "dd_status": "DdStatus",
+        "inspection_date": "InspectionDate",
+        "internal_notes": "InternalNotes",
+    }
+    columns |= {column: fields[name] for name, column in names.items() if name in fields}
     return columns

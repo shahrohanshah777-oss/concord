@@ -23,6 +23,7 @@ from concord.db.schema import (
     outbox,
 )
 from concord.models import Fields, PropertyDeal, System
+from concord.ownership import fields_owned_by
 from concord.worker.planner import fields_for
 
 
@@ -64,28 +65,55 @@ async def queue_writes(
         )
     )
     for target in sorted(set(targets) - set(deleted)):
-        fields = fields_for(deal, target)
-        await db.execute(
-            update(outbox)
-            .where(
-                outbox.c.deal_id == deal.deal_id,
-                outbox.c.target == target,
-                outbox.c.state == OutboxState.PENDING,
-            )
-            .values(state=OutboxState.SUPERSEDED)
+        await queue_write(db, deal, target, job_id=job.id, correlation_id=job.correlation_id)
+
+
+async def queue_write(
+    db: AsyncConnection,
+    deal: PropertyDeal,
+    target: System,
+    *,
+    correlation_id: UUID,
+    job_id: int | None = None,
+    approved: Fields | None = None,
+) -> int:
+    """One write to one system, replacing the one that is still waiting. Returns its id.
+
+    `approved` holds values a person approved for fields the target owns (docs/decisions/0014).
+    """
+    fields = fields_for(deal, target)
+    replaced = await db.scalars(
+        update(outbox)
+        .where(
+            outbox.c.deal_id == deal.deal_id,
+            outbox.c.target == target,
+            outbox.c.state == OutboxState.PENDING,
         )
-        await db.execute(
-            insert(outbox).values(
-                deal_id=deal.deal_id,
-                target=target,
-                fields=fields,
-                # Every retry reads this key from the row, so it identifies one decision to write.
-                # docs/decisions/0006 explains why it isn't derived from the content.
-                idempotency_key=uuid4().hex,
-                job_id=job.id,
-                correlation_id=job.correlation_id,
-            )
+        .values(state=OutboxState.SUPERSEDED)
+        .returning(outbox.c.fields)
+    )
+    # A replaced write may carry an approved value. Copies are recomputed; that value must not be
+    # lost with it. A newer approval, passed in now, wins over it.
+    owned = fields_owned_by(target)
+    for earlier in replaced:
+        fields |= {name: value for name, value in earlier.items() if name in owned}
+    fields |= approved or {}
+    query = (
+        insert(outbox)
+        .values(
+            deal_id=deal.deal_id,
+            target=target,
+            fields=fields,
+            # Every retry reads this key from the row, so it identifies one decision to write.
+            # docs/decisions/0006 explains why it isn't derived from the content.
+            idempotency_key=uuid4().hex,
+            job_id=job_id,
+            correlation_id=correlation_id,
         )
+        .returning(outbox.c.id)
+    )
+    write_id: int = (await db.execute(query)).scalar_one()
+    return write_id
 
 
 async def queue_job(
