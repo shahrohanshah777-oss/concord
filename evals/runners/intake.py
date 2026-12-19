@@ -6,7 +6,8 @@
 
 The language model variants need Postgres from `make up` (for the cache, traces and budgets) and,
 for Ollama, `make up-ai`. Every answer is recorded under evals/cassettes/, so a run can be repeated
-without the model: add --replay. Results go to evals/results/<date>-intake-<variant>-<split>.json.
+without the model: add --replay. Results go to evals/results/<date>-intake-<variant>-<split>.json;
+a replay's name ends in -replay, so it never overwrites the live run whose latencies it lacks.
 
 The pipeline is exactly the one the worker runs (`analyse`); only the deals come from a file.
 What each number means is in evals/README.md.
@@ -387,7 +388,11 @@ def main() -> None:
         print("The test split is for final runs only: prompts must not be tuned on it.")
     result = asyncio.run(run(args))
     model = str(result["model"]).replace("/", "-").replace(":", "-")
-    name = f"{datetime.now(UTC).date().isoformat()}-intake-{args.variant}-{model}-{args.split}.json"
+    replay = "-replay" if args.replay else ""
+    name = (
+        f"{datetime.now(UTC).date().isoformat()}-intake-{args.variant}-{model}-{args.split}"
+        f"{replay}.json"
+    )
     out = args.out or RESULTS / name
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(result, indent=1, default=str) + "\n", encoding="utf-8")
