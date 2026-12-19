@@ -10,11 +10,14 @@ requires-python = "==3.12.*"
 dependencies = [
     "alembic",
     "fastapi",
+    "fastembed>=0.10.0",
     "httpx",
+    "pgvector>=0.5.1",
     "prometheus-client",
     "psycopg[binary]",
-    "pydantic[email]",
     "pydantic-settings",
+    "pydantic[email]",
+    "pypdf>=7.4.1",
     "sqlalchemy[asyncio]",
     "structlog",
     "typer",
@@ -26,6 +29,7 @@ concord = "concord.cli:app"
 
 [dependency-groups]
 dev = [
+    "fpdf2>=2.9.0",
     "hypothesis>=6.177.1",
     "mypy",
     "pre-commit",

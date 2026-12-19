@@ -17,6 +17,13 @@ class System(StrEnum):
     WORDPRESS = "wordpress"
 
 
+class LlmProvider(StrEnum):
+    """Where language models run: a hosted free tier, and a small model on our own CPU."""
+
+    GROQ = "groq"
+    OLLAMA = "ollama"
+
+
 class Stage(StrEnum):
     LEAD = "Lead"
     UNDER_REVIEW = "UnderReview"

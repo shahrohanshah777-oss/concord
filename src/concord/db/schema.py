@@ -10,11 +10,13 @@ runs out and another worker takes the row over.
 
 from enum import StrEnum
 
+from pgvector.sqlalchemy import Vector
 from sqlalchemy import (
     BigInteger,
     Boolean,
     CheckConstraint,
     Column,
+    Date,
     DateTime,
     Double,
     Enum,
@@ -22,6 +24,7 @@ from sqlalchemy import (
     Identity,
     Index,
     Integer,
+    LargeBinary,
     MetaData,
     Table,
     Text,
@@ -32,7 +35,7 @@ from sqlalchemy import (
 )
 from sqlalchemy.dialects.postgresql import JSONB
 
-from concord.models import System
+from concord.models import LlmProvider, System
 
 metadata = MetaData(
     naming_convention={
@@ -74,6 +77,26 @@ class BreakerState(StrEnum):
     CLOSED = "closed"
     OPEN = "open"
     HALF_OPEN = "half_open"  # one request is testing whether the system works again
+
+
+class DocumentState(StrEnum):
+    QUEUED = "queued"
+    RUNNING = "running"
+    DONE = "done"  # read, with or without proposals
+    FAILED = "failed"  # can't be read, such as a damaged PDF
+
+
+class ProposalState(StrEnum):
+    PENDING = "pending"
+    APPROVED = "approved"  # a write to the owner is queued
+    REJECTED = "rejected"
+
+
+class ProposalRoute(StrEnum):
+    # A field Concord may write to its owner once a person approves.
+    APPROVE_AND_WRITE = "approve_and_write"
+    # A field of the CRM's, or a new deal: only its owner's people may change it, in the CRM.
+    SUGGEST_TO_OWNER = "suggest_to_owner"
 
 
 class DlqState(StrEnum):
@@ -290,7 +313,18 @@ source_cursors = Table(
 target_health = Table(
     "target_health",
     metadata,
-    Column("system", _enum(System, "system"), primary_key=True),
+    # A system Concord syncs, or a language model provider (docs/decisions/0013).
+    Column(
+        "system",
+        Enum(
+            *[*System, *LlmProvider],
+            name="system",
+            native_enum=False,
+            create_constraint=True,
+            length=32,
+        ),
+        primary_key=True,
+    ),
     Column("tokens", Double, nullable=False, server_default=text("0")),
     _timestamp("refilled_at"),
     Column(
@@ -315,4 +349,135 @@ reconcile_runs = Table(
     Column("finished_at", DateTime(timezone=True)),
     Column("report", JSONB),
     Column("error", Text),
+)
+
+
+# --- AI layer (docs/decisions/0013, 0014). Nothing in the sync core reads these tables.
+
+EMBEDDING_DIMENSIONS = 384  # BAAI/bge-small-en-v1.5
+
+# A document to read, such as an offering memorandum. Claimed like a job.
+documents = Table(
+    "documents",
+    metadata,
+    _id(),
+    Column("sha256", Text, nullable=False, unique=True),  # the same file twice is read once
+    Column("filename", Text, nullable=False),
+    Column("media_type", Text, nullable=False),
+    Column("content", LargeBinary, nullable=False),
+    Column(
+        "state", _enum(DocumentState, "state"), nullable=False, server_default=DocumentState.QUEUED
+    ),
+    _timestamp("run_after"),
+    Column("claimed_by", Text),
+    Column("claimed_until", DateTime(timezone=True)),
+    Column("attempts", Integer, nullable=False, server_default=text("0")),
+    Column("error", Text),
+    # The deal it was matched to, if any, and how: candidates, scores and the decision.
+    Column("deal_id", ForeignKey("deals.deal_id")),
+    Column("match", JSONB),
+    # What happened, for the eval and for people: fields found, dropped and why, tokens, model.
+    Column("result", JSONB),
+    Column("correlation_id", Uuid, nullable=False),
+    _timestamp("created_at"),
+    Column("finished_at", DateTime(timezone=True)),
+    Index("ix_documents_queued", "run_after", postgresql_where=text("state = 'queued'")),
+)
+
+document_chunks = Table(
+    "document_chunks",
+    metadata,
+    _id(),
+    Column("document_id", ForeignKey("documents.id", ondelete="CASCADE"), nullable=False),
+    Column("page", Integer, nullable=False),  # from 1
+    Column("ordinal", Integer, nullable=False),
+    Column("text", Text, nullable=False),
+    Column("embedding", Vector(EMBEDDING_DIMENSIONS), nullable=False),
+    UniqueConstraint("document_id", "ordinal"),
+)
+
+# Embeddings of deal addresses, to match documents to deals. Refreshed when an address changes.
+deal_embeddings = Table(
+    "deal_embeddings",
+    metadata,
+    Column("deal_id", ForeignKey("deals.deal_id", ondelete="CASCADE"), primary_key=True),
+    Column("text", Text, nullable=False),
+    Column("embedding", Vector(EMBEDDING_DIMENSIONS), nullable=False),
+    _timestamp("updated_at"),
+)
+
+# A change that a document suggests. Never written anywhere until a person approves it.
+proposals = Table(
+    "proposals",
+    metadata,
+    _id(),
+    Column("document_id", ForeignKey("documents.id"), nullable=False),
+    Column("deal_id", ForeignKey("deals.deal_id")),  # none for a proposed new deal
+    Column("field", Text, nullable=False),
+    Column("value", JSONB, nullable=False),
+    Column("owner", _enum(System, "owner"), nullable=False),
+    Column("route", _enum(ProposalRoute, "route"), nullable=False),
+    # Where in the document the value comes from: page, quote, and that the quote was checked.
+    Column("citation", JSONB, nullable=False),
+    Column("confidence", Double, nullable=False),
+    # Reasons for a person to look twice, such as text in the document that reads like orders.
+    Column("flags", JSONB, nullable=False, server_default=text("'[]'::jsonb")),
+    Column(
+        "state", _enum(ProposalState, "state"), nullable=False, server_default=ProposalState.PENDING
+    ),
+    Column("decided_by", Text),
+    Column("decided_at", DateTime(timezone=True)),
+    Column("reason", Text),
+    Column("outbox_id", ForeignKey("outbox.id")),
+    Column("correlation_id", Uuid, nullable=False),
+    _timestamp("created_at"),
+    CheckConstraint("(state = 'pending') = (decided_at IS NULL)", name="decided_at_set"),
+    CheckConstraint(
+        "state <> 'approved' OR route = 'approve_and_write'", name="only_approved_writes"
+    ),
+    Index("ix_proposals_pending", "created_at", postgresql_where=text("state = 'pending'")),
+)
+
+# One row per call to a language model, or per answer from the cache: the trace.
+llm_calls = Table(
+    "llm_calls",
+    metadata,
+    _id(),
+    _timestamp("at"),
+    Column("prompt", Text, nullable=False),  # name@version
+    Column("provider", Text, nullable=False),
+    Column("model", Text, nullable=False),
+    Column("request_hash", Text, nullable=False),
+    Column("input_tokens", Integer, nullable=False, server_default=text("0")),
+    Column("output_tokens", Integer, nullable=False, server_default=text("0")),
+    Column("latency_ms", Integer, nullable=False),
+    Column("cache_hit", Boolean, nullable=False),
+    # ok, invalid (didn't match the schema), error, or unavailable (not sent)
+    Column("outcome", Text, nullable=False),
+    Column("error", Text),
+    Column("document_id", ForeignKey("documents.id", ondelete="SET NULL")),
+    Column("correlation_id", Uuid),
+)
+
+# Answers by content hash of the request, so the same question isn't paid for twice.
+llm_cache = Table(
+    "llm_cache",
+    metadata,
+    Column("request_hash", Text, primary_key=True),
+    Column("provider", Text, nullable=False),
+    Column("model", Text, nullable=False),
+    Column("response", JSONB, nullable=False),
+    Column("input_tokens", Integer, nullable=False),
+    Column("output_tokens", Integer, nullable=False),
+    _timestamp("created_at"),
+)
+
+# Requests and tokens per provider and UTC day, against the daily budget.
+llm_usage = Table(
+    "llm_usage",
+    metadata,
+    Column("provider", Text, primary_key=True),
+    Column("day", Date, primary_key=True),
+    Column("requests", Integer, nullable=False, server_default=text("0")),
+    Column("tokens", Integer, nullable=False, server_default=text("0")),
 )
