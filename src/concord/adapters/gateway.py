@@ -35,6 +35,8 @@ class Limits:
     failures_to_open: int = 5
     open_seconds: float = 10  # doubles after each failed probe
     longest_open_seconds: float = 300
+    # The longest a request may take. A probe keeps others out for twice that.
+    timeout_seconds: float = TIMEOUT_SECONDS
 
 
 # The first two stay within the limits documented in the simulators' READMEs.
@@ -47,8 +49,9 @@ DEFAULT_LIMITS = {
 
 class Gateway:
     def __init__(
-        self, system: System, engine: AsyncEngine, http: httpx.AsyncClient, limits: Limits
+        self, system: str, engine: AsyncEngine, http: httpx.AsyncClient, limits: Limits
     ) -> None:
+        """`system` is a System, or an LlmProvider: language models get the same treatment."""
         self._system = system
         self._engine = engine
         self._http = http
@@ -100,7 +103,7 @@ class Gateway:
                     is_probe = health.breaker != BreakerState.CLOSED
                     if is_probe:
                         # Keeps everyone else out while we test. If we die, the next one may try.
-                        lease = timedelta(seconds=TIMEOUT_SECONDS * 2)
+                        lease = timedelta(seconds=limits.timeout_seconds * 2)
                         changes["breaker"] = BreakerState.HALF_OPEN
                         changes["blocked_until"] = health.now + lease
                     await connection.execute(update(target_health).where(self._row).values(changes))
