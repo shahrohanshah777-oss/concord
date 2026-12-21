@@ -15,6 +15,7 @@ from sqlalchemy.ext.asyncio import AsyncEngine, create_async_engine
 
 from concord.adapters.connect import connect
 from concord.adapters.gateway import DEFAULT_LIMITS, TIMEOUT_SECONDS, Limits
+from concord.config_audit import record_settings
 from concord.models import System
 from concord.outbox.dispatcher import Dispatcher
 from concord.reconcile.reconciler import Reconciler
@@ -107,6 +108,10 @@ async def run_worker(settings: WorkerSettings) -> None:
         pool_size=settings.job_workers + settings.write_workers,
         pool_pre_ping=True,  # replaces connections that died in a database restart
     )
+    try:
+        await record_settings(engine, settings)
+    except Exception:
+        log.exception("settings_not_recorded")  # worth a log line, not worth refusing to start
     async with httpx.AsyncClient(timeout=TIMEOUT_SECONDS) as http:
         runner = Runner(settings, engine, http)
         await asyncio.gather(runner.run(stop), runner.maintenance.run(stop))
