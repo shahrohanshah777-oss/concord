@@ -1,0 +1,144 @@
+# Runbook
+
+What to do when Concord misbehaves. The first part starts from what you see; the second from what
+is wrong. Each cause has an id, such as `target-auth-failing`, which the ops agent uses to name it
+(`concord ask`).
+
+Commands that change anything (`concord dlq replay`, `concord dlq discard`) are always run by a
+person. The ops agent only proposes them.
+
+## Symptoms
+
+### The DLQ is growing
+
+`concord dlq list` shows the open entries, oldest first, one per record. Look at the error of
+several entries before acting on any of them: entries with the same status code from the same
+system almost always share one cause.
+
+- Find the cause in the second part of this runbook, by status code and system.
+- Replaying before the cause is fixed only fails again. Fix first, then replay.
+- Never discard an entry to make the queue shorter: a discarded entry is a change that one system
+  will never get. Discard only when the change no longer matters, and say why.
+
+### Writes are waiting, and sync lag is rising
+
+Writes wait in the outbox when a target refuses to take them now. Check the target's circuit
+breaker and the status codes of the latest attempts: 429 means `target-throttling`, connection
+errors and timeouts mean `target-unreachable`. Neither puts anything in the DLQ, and both clear by
+themselves when the target recovers. Waiting writes are delivered in order afterwards.
+
+### A circuit breaker stays open
+
+A breaker opens after several failures in a row and lets one probe through after a pause. If it
+stays open, the probes keep failing: see `target-unreachable`. Restarting Concord doesn't help;
+the breaker's state is in Postgres and describes the target, not Concord.
+
+### A deal's value keeps changing back
+
+Each field has one owner system (the ownership table in the README). A change made in another system
+is reverted to the owner's value, and recorded in the audit log as a `conflict`. See
+`ownership-conflict`.
+
+### Reconciliation finds drift
+
+The nightly reconciliation compares all three systems and repairs differences. A few repairs a
+night are expected: they are changes whose webhooks were lost. Many repairs of one kind from one
+system point to a cause: no webhooks at all from Microsoft Lists means `subscription-renewal-failing`.
+
+## Causes
+
+### target-auth-failing
+
+**Seen as:** 401 or 403 from one system, on every write to it or every read from it, starting at
+one moment. The DLQ fills with entries from that system only.
+
+**Usually because** a secret or token was changed on one side only: Concord's `.env` and the
+system's settings disagree. `recent_changes` shows when Concord's own settings changed.
+
+**What to do:** make the secret the same on both sides (`make secrets` writes Concord's; the
+WordPress plugin's is on its settings page), restart Concord, then replay the entries. A replayed
+entry writes what is true now, so replaying is safe.
+
+### target-rejects-writes
+
+**Seen as:** 400 or 422 from a target for some writes, with a validation message. Other writes to
+the same target succeed.
+
+**Usually because** the target refuses a value: a field too long, a format it doesn't accept, or a
+plugin or list setting that changed.
+
+**What to do:** read the error and the planned write in `concord dlq show`. Fix the cause in the
+target (or in Concord, if Concord sends something wrong), then replay. Replaying first only fails
+again.
+
+### source-record-invalid
+
+**Seen as:** jobs from the CRM in the DLQ with an error saying the record is invalid, such as a
+missing or negative price, and the fetched state showing the bad value.
+
+**Usually because** someone saved an incomplete deal in the CRM. Concord refuses to copy it.
+
+**What to do:** fix the deal in the CRM. Saving it sends a new webhook, and the deal syncs. Then
+replay the entry, or let a later change to the deal close it.
+
+### target-throttling
+
+**Seen as:** 429 answers with `Retry-After` from one target, writes waiting in the outbox, nothing
+new in the DLQ.
+
+**Usually because** of a burst of changes, or another client using the same quota.
+
+**What to do:** nothing. Concord sends nothing to the target until `Retry-After` has passed, then
+catches up. If it happens every day, lower the rate limit for that target in Concord's settings.
+
+### target-unreachable
+
+**Seen as:** connection errors or timeouts to one target, its circuit breaker open, writes waiting
+in the outbox, nothing new in the DLQ.
+
+**Usually because** the target is down, restarting, or cut off by the network.
+
+**What to do:** check that the target is running (`docker compose ps`, or the system's status
+page). Concord retries by itself, and the backlog drains in order once the breaker closes.
+
+### retries-exhausted
+
+**Seen as:** DLQ entries from one target whose attempts all failed with 5xx answers, timeouts or
+connection errors, eight in a row, while that target works again now: its breaker is closed and
+recent writes to it are delivered.
+
+**Usually because** the target failed often for a while without being down long enough to open
+its breaker, and these writes were unlucky on every attempt.
+
+**What to do:** check that the target works now (`attempts_last_hour`, `breakers`), then replay
+the entries. A replay writes the deal's current values, so it can't put back an old one.
+
+### transient-errors
+
+**Seen as:** some 5xx answers or timeouts in the attempt logs, every write delivered in the end,
+nothing in the DLQ.
+
+**What to do:** nothing. This is what retries are for. If the share of failed attempts keeps
+growing, the target is degrading: watch for `target-unreachable`.
+
+### ownership-conflict
+
+**Seen as:** `conflict` records in the audit log for one field of one deal, and the value in a
+non-owner system changing back.
+
+**Usually because** someone edits a field where Concord doesn't take it from, such as the asking
+price in WordPress. This is Concord working as designed, not a failure.
+
+**What to do:** nothing in Concord. Tell the person where the field is owned (the CRM, for the
+price) and ask them to edit it there.
+
+### subscription-renewal-failing
+
+**Seen as:** `lists_subscription_failed` in the audit log, and no webhooks from Microsoft Lists for
+a long time while people keep editing items.
+
+**Usually because** Concord can't reach Graph's subscription endpoint, or its Lists token is no
+longer accepted, so the subscription runs out and Graph stops sending notifications.
+
+**What to do:** fix what the failure's error names, then run `concord subscriptions renew`. A new
+subscription reads the change feed, and the next reconciliation repairs anything still missing.
