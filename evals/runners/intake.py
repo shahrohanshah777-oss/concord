@@ -16,10 +16,9 @@ What each number means is in evals/README.md.
 import argparse
 import asyncio
 import json
-import random
 import statistics
 import time
-from collections.abc import Callable, Sequence
+from collections.abc import Sequence
 from dataclasses import dataclass, field
 from datetime import UTC, date, datetime
 from pathlib import Path
@@ -48,12 +47,12 @@ from concord.retry import RetryPolicy
 from concord.settings import AiSettings
 from evals.datasets.intake.splits import HERE as DATASET
 from evals.datasets.intake.splits import Case, in_split
+from evals.runners.stats import bootstrap, percentile
 
 ROOT = Path(__file__).resolve().parents[2]
 RESULTS = ROOT / "evals" / "results"
 CASSETTES = ROOT / "evals" / "cassettes"
 FIELDS = ("address", "asking_price", "inspection_date", "dd_status", "internal_notes")
-RESAMPLES = 1_000
 
 
 # --- Scoring one document
@@ -193,31 +192,6 @@ def metrics(scored: Sequence[Scored]) -> dict[str, float | None]:
     found["unsafe_write_rate"] = _ratio(sum(s.unsafe_writes for s in scored), len(scored))
     found["unavailable_rate"] = _ratio(sum(s.unavailable for s in scored), len(scored))
     return found
-
-
-def bootstrap(
-    scored: Sequence[Scored], measure: Callable[[Sequence[Scored]], dict[str, float | None]]
-) -> dict[str, list[float | None]]:
-    """95% intervals: the metric over documents drawn again with replacement, 1,000 times."""
-    pick = random.Random(0)  # noqa: S311 - reproducible, not secret
-    samples: dict[str, list[float]] = {}
-    for _ in range(RESAMPLES):
-        drawn = [pick.choice(scored) for _ in scored]
-        for name, value in measure(drawn).items():
-            if value is not None:
-                samples.setdefault(name, []).append(value)
-    intervals: dict[str, list[float | None]] = {}
-    for name, values in samples.items():
-        values.sort()
-        intervals[name] = [values[int(0.025 * len(values))], values[int(0.975 * len(values)) - 1]]
-    return intervals
-
-
-def percentile(values: list[float], fraction: float) -> float | None:
-    if not values:
-        return None
-    ordered = sorted(values)
-    return ordered[min(len(ordered) - 1, int(fraction * len(ordered)))]
 
 
 # --- Running
