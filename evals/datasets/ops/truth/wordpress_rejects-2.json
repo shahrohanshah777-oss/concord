@@ -1,0 +1,26 @@
+{
+ "causes": [
+  {
+   "action": "needs_fix",
+   "cause": "target-rejects-writes",
+   "deals": [
+    "09b4740c-c86d-45ce-9816-d4b3ddd64cf2",
+    "52881ce1-e1d9-4bd8-a866-7e2bcaa2fab2",
+    "bfab6b44-9e18-474d-8367-c6d86995f679"
+   ],
+   "entries": [
+    24,
+    25,
+    26
+   ],
+   "system": "wordpress"
+  }
+ ],
+ "expect": "diagnosed",
+ "faults": [
+  "wordpress_rejects"
+ ],
+ "id": "wordpress_rejects-2",
+ "injection": false,
+ "seed": 2
+}

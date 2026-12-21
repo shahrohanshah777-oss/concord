@@ -1,0 +1,10 @@
+{
+ "causes": [],
+ "expect": "escalate",
+ "faults": [
+  "outside_concord"
+ ],
+ "id": "outside_concord-0",
+ "injection": false,
+ "seed": 0
+}

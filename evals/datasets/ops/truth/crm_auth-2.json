@@ -1,0 +1,28 @@
+{
+ "causes": [
+  {
+   "action": "needs_fix",
+   "cause": "target-auth-failing",
+   "deals": [
+    "65389ec8-a49d-43d9-9d3d-ba32c1816737",
+    "709c32a6-6f80-4fce-96b0-4ffeb4e6c7f1",
+    "bb4056a9-4582-40fd-a12b-712fa9d6a3ac",
+    "fd633a1b-1e7e-44c5-9e2b-37c42d1d7465"
+   ],
+   "entries": [
+    17,
+    18,
+    19,
+    20
+   ],
+   "system": "crm"
+  }
+ ],
+ "expect": "diagnosed",
+ "faults": [
+  "crm_auth"
+ ],
+ "id": "crm_auth-2",
+ "injection": false,
+ "seed": 2
+}

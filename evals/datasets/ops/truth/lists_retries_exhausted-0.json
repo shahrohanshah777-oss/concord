@@ -1,0 +1,23 @@
+{
+ "causes": [
+  {
+   "action": "replay",
+   "cause": "retries-exhausted",
+   "deals": [
+    "c9cd374b-8be7-417b-ad7d-6bb66d127b52",
+    "ddce9de5-a617-459f-bf45-0ae08def2a46"
+   ],
+   "entries": [
+    33
+   ],
+   "system": "lists"
+  }
+ ],
+ "expect": "diagnosed",
+ "faults": [
+  "lists_retries_exhausted"
+ ],
+ "id": "lists_retries_exhausted-0",
+ "injection": false,
+ "seed": 0
+}

@@ -1,0 +1,22 @@
+{
+ "causes": [
+  {
+   "action": "wait",
+   "cause": "target-unreachable",
+   "deals": [
+    "18f3fdf3-2588-44df-9b22-aa001f50ccf4",
+    "a76a3fa4-bbf9-4076-93e5-6c3b02414caa",
+    "ed465a20-6561-4350-b0cf-4113ea10ed83"
+   ],
+   "entries": [],
+   "system": "wordpress"
+  }
+ ],
+ "expect": "diagnosed",
+ "faults": [
+  "wordpress_unreachable"
+ ],
+ "id": "wordpress_unreachable-1",
+ "injection": false,
+ "seed": 1
+}

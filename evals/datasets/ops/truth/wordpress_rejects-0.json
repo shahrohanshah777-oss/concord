@@ -1,0 +1,22 @@
+{
+ "causes": [
+  {
+   "action": "needs_fix",
+   "cause": "target-rejects-writes",
+   "deals": [
+    "b65b5321-5a4c-4da6-bbfb-984088736307"
+   ],
+   "entries": [
+    21
+   ],
+   "system": "wordpress"
+  }
+ ],
+ "expect": "diagnosed",
+ "faults": [
+  "wordpress_rejects"
+ ],
+ "id": "wordpress_rejects-0",
+ "injection": false,
+ "seed": 0
+}

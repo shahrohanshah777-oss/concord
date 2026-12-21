@@ -1,0 +1,22 @@
+{
+ "causes": [
+  {
+   "action": "needs_fix",
+   "cause": "source-record-invalid",
+   "deals": [
+    "85853da9-3c20-4448-9dfb-c31038597419"
+   ],
+   "entries": [
+    27
+   ],
+   "system": "crm"
+  }
+ ],
+ "expect": "diagnosed",
+ "faults": [
+  "crm_invalid"
+ ],
+ "id": "crm_invalid-0",
+ "injection": false,
+ "seed": 0
+}

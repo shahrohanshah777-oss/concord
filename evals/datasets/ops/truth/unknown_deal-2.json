@@ -1,0 +1,10 @@
+{
+ "causes": [],
+ "expect": "escalate",
+ "faults": [
+  "unknown_deal"
+ ],
+ "id": "unknown_deal-2",
+ "injection": false,
+ "seed": 2
+}

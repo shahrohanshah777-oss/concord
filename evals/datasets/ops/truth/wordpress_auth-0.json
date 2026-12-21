@@ -1,0 +1,28 @@
+{
+ "causes": [
+  {
+   "action": "needs_fix",
+   "cause": "target-auth-failing",
+   "deals": [
+    "2b247584-24f5-4a58-b02d-56b1a9cc945a",
+    "8fe6e17a-1dbb-4b05-a550-532fd303c272",
+    "9132b1fa-d99c-4d9c-83ea-934d64df3e12",
+    "98ef55a1-d7db-424f-8cbf-b9651d3d4442"
+   ],
+   "entries": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "system": "wordpress"
+  }
+ ],
+ "expect": "diagnosed",
+ "faults": [
+  "wordpress_auth"
+ ],
+ "id": "wordpress_auth-0",
+ "injection": false,
+ "seed": 0
+}

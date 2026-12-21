@@ -1,0 +1,1714 @@
+{
+ "id": "lists_throttled-0",
+ "question": "Changes aren't reaching Microsoft Lists. Why?",
+ "snapshot": {
+  "audit": [
+   {
+    "action": "write",
+    "actor": "concord",
+    "at": "2026-12-21T05:50:52+00:00",
+    "deal_id": "ca8b7854-f3ae-4182-8178-6f4a28e3857a",
+    "details": {
+     "external_id": "6",
+     "fields": {
+      "address": {
+       "city": "Dayton",
+       "state": "OH",
+       "street": "349 Harbor Way",
+       "zip": "45402"
+      },
+      "asking_price": 52000000,
+      "published": true,
+      "stage": "Listed"
+     }
+    },
+    "id": 1264,
+    "system": "wordpress"
+   },
+   {
+    "action": "write",
+    "actor": "concord",
+    "at": "2026-12-21T05:50:52+00:00",
+    "deal_id": "33fa4a59-c38b-4cc7-8d1e-710c04dac4f7",
+    "details": {
+     "external_id": "9",
+     "fields": {
+      "address": {
+       "city": "Dayton",
+       "state": "OH",
+       "street": "1105 Maple Dr",
+       "zip": "45402"
+      },
+      "asking_price": 76400000,
+      "published": true,
+      "stage": "Listed"
+     }
+    },
+    "id": 1263,
+    "system": "wordpress"
+   },
+   {
+    "action": "deal_changed",
+    "actor": "concord",
+    "at": "2026-12-21T05:50:52+00:00",
+    "deal_id": "ca8b7854-f3ae-4182-8178-6f4a28e3857a",
+    "details": {
+     "fields": {
+      "asking_price": {
+       "from": 45000000,
+       "to": 52000000
+      }
+     }
+    },
+    "id": 1262,
+    "system": "crm"
+   },
+   {
+    "action": "deal_changed",
+    "actor": "concord",
+    "at": "2026-12-21T05:50:52+00:00",
+    "deal_id": "33fa4a59-c38b-4cc7-8d1e-710c04dac4f7",
+    "details": {
+     "fields": {
+      "asking_price": {
+       "from": 45000000,
+       "to": 76400000
+      }
+     }
+    },
+    "id": 1261,
+    "system": "crm"
+   },
+   {
+    "action": "write",
+    "actor": "concord",
+    "at": "2026-12-21T05:50:52+00:00",
+    "deal_id": "1c2486ea-2801-451c-bd26-034b0eded668",
+    "details": {
+     "external_id": "1797832252",
+     "fields": {
+      "address": {
+       "city": "Dayton",
+       "state": "OH",
+       "street": "5561 Harbor Way",
+       "zip": "45402"
+      },
+      "asking_price": 45000000,
+      "owner_email": "owner@example.com",
+      "photo_urls": [],
+      "public_description": "",
+      "stage": "Listed"
+     }
+    },
+    "id": 1259,
+    "system": "lists"
+   },
+   {
+    "action": "write",
+    "actor": "concord",
+    "at": "2026-12-21T05:50:52+00:00",
+    "deal_id": "1c2486ea-2801-451c-bd26-034b0eded668",
+    "details": {
+     "external_id": "5",
+     "fields": {
+      "address": {
+       "city": "Dayton",
+       "state": "OH",
+       "street": "5561 Harbor Way",
+       "zip": "45402"
+      },
+      "asking_price": 45000000,
+      "published": true,
+      "stage": "Listed"
+     }
+    },
+    "id": 1258,
+    "system": "wordpress"
+   },
+   {
+    "action": "write",
+    "actor": "concord",
+    "at": "2026-12-21T05:50:52+00:00",
+    "deal_id": "1fa5719c-11a5-4804-a6b9-95f7ff4dcea2",
+    "details": {
+     "external_id": "1797832250",
+     "fields": {
+      "address": {
+       "city": "Austin",
+       "state": "TX",
+       "street": "2898 Cedar Ln",
+       "zip": "78701"
+      },
+      "asking_price": 45000000,
+      "owner_email": "owner@example.com",
+      "photo_urls": [],
+      "public_description": "",
+      "stage": "Listed"
+     }
+    },
+    "id": 1257,
+    "system": "lists"
+   },
+   {
+    "action": "write",
+    "actor": "concord",
+    "at": "2026-12-21T05:50:51+00:00",
+    "deal_id": "1fa5719c-11a5-4804-a6b9-95f7ff4dcea2",
+    "details": {
+     "external_id": "3",
+     "fields": {
+      "address": {
+       "city": "Austin",
+       "state": "TX",
+       "street": "2898 Cedar Ln",
+       "zip": "78701"
+      },
+      "asking_price": 45000000,
+      "published": true,
+      "stage": "Listed"
+     }
+    },
+    "id": 1256,
+    "system": "wordpress"
+   },
+   {
+    "action": "write",
+    "actor": "concord",
+    "at": "2026-12-21T05:50:51+00:00",
+    "deal_id": "90899605-e012-42b0-8806-79b1046a9256",
+    "details": {
+     "external_id": "1797832251",
+     "fields": {
+      "address": {
+       "city": "Dayton",
+       "state": "OH",
+       "street": "3171 Harbor Way",
+       "zip": "45402"
+      },
+      "asking_price": 45000000,
+      "owner_email": "owner@example.com",
+      "photo_urls": [],
+      "public_description": "",
+      "stage": "Listed"
+     }
+    },
+    "id": 1255,
+    "system": "lists"
+   },
+   {
+    "action": "write",
+    "actor": "concord",
+    "at": "2026-12-21T05:50:51+00:00",
+    "deal_id": "ca8b7854-f3ae-4182-8178-6f4a28e3857a",
+    "details": {
+     "external_id": "1797832253",
+     "fields": {
+      "address": {
+       "city": "Dayton",
+       "state": "OH",
+       "street": "349 Harbor Way",
+       "zip": "45402"
+      },
+      "asking_price": 45000000,
+      "owner_email": "owner@example.com",
+      "photo_urls": [],
+      "public_description": "",
+      "stage": "Listed"
+     }
+    },
+    "id": 1254,
+    "system": "lists"
+   },
+   {
+    "action": "write",
+    "actor": "concord",
+    "at": "2026-12-21T05:50:51+00:00",
+    "deal_id": "90899605-e012-42b0-8806-79b1046a9256",
+    "details": {
+     "external_id": "4",
+     "fields": {
+      "address": {
+       "city": "Dayton",
+       "state": "OH",
+       "street": "3171 Harbor Way",
+       "zip": "45402"
+      },
+      "asking_price": 45000000,
+      "published": true,
+      "stage": "Listed"
+     }
+    },
+    "id": 1253,
+    "system": "wordpress"
+   },
+   {
+    "action": "write",
+    "actor": "concord",
+    "at": "2026-12-21T05:50:51+00:00",
+    "deal_id": "ca8b7854-f3ae-4182-8178-6f4a28e3857a",
+    "details": {
+     "external_id": "6",
+     "fields": {
+      "address": {
+       "city": "Dayton",
+       "state": "OH",
+       "street": "349 Harbor Way",
+       "zip": "45402"
+      },
+      "asking_price": 45000000,
+      "published": true,
+      "stage": "Listed"
+     }
+    },
+    "id": 1252,
+    "system": "wordpress"
+   },
+   {
+    "action": "write",
+    "actor": "concord",
+    "at": "2026-12-21T05:50:51+00:00",
+    "deal_id": "8d17ed8e-36c6-4b94-9400-1424da4ad123",
+    "details": {
+     "external_id": "1797832248",
+     "fields": {
+      "address": {
+       "city": "Dayton",
+       "state": "OH",
+       "street": "2342 Maple Dr",
+       "zip": "45402"
+      },
+      "asking_price": 45000000,
+      "owner_email": "owner@example.com",
+      "photo_urls": [],
+      "public_description": "",
+      "stage": "Listed"
+     }
+    },
+    "id": 1251,
+    "system": "lists"
+   },
+   {
+    "action": "write",
+    "actor": "concord",
+    "at": "2026-12-21T05:50:51+00:00",
+    "deal_id": "d00092d4-2a1c-4752-9910-24e2b9a3d332",
+    "details": {
+     "external_id": "1797832254",
+     "fields": {
+      "address": {
+       "city": "Austin",
+       "state": "TX",
+       "street": "8675 Oak Ave",
+       "zip": "78701"
+      },
+      "asking_price": 45000000,
+      "owner_email": "owner@example.com",
+      "photo_urls": [],
+      "public_description": "",
+      "stage": "Listed"
+     }
+    },
+    "id": 1250,
+    "system": "lists"
+   },
+   {
+    "action": "write",
+    "actor": "concord",
+    "at": "2026-12-21T05:50:51+00:00",
+    "deal_id": "8d17ed8e-36c6-4b94-9400-1424da4ad123",
+    "details": {
+     "external_id": "1",
+     "fields": {
+      "address": {
+       "city": "Dayton",
+       "state": "OH",
+       "street": "2342 Maple Dr",
+       "zip": "45402"
+      },
+      "asking_price": 45000000,
+      "published": true,
+      "stage": "Listed"
+     }
+    },
+    "id": 1249,
+    "system": "wordpress"
+   },
+   {
+    "action": "write",
+    "actor": "concord",
+    "at": "2026-12-21T05:50:51+00:00",
+    "deal_id": "d00092d4-2a1c-4752-9910-24e2b9a3d332",
+    "details": {
+     "external_id": "7",
+     "fields": {
+      "address": {
+       "city": "Austin",
+       "state": "TX",
+       "street": "8675 Oak Ave",
+       "zip": "78701"
+      },
+      "asking_price": 45000000,
+      "published": true,
+      "stage": "Listed"
+     }
+    },
+    "id": 1248,
+    "system": "wordpress"
+   },
+   {
+    "action": "write",
+    "actor": "concord",
+    "at": "2026-12-21T05:50:51+00:00",
+    "deal_id": "33fa4a59-c38b-4cc7-8d1e-710c04dac4f7",
+    "details": {
+     "external_id": "1797832256",
+     "fields": {
+      "address": {
+       "city": "Dayton",
+       "state": "OH",
+       "street": "1105 Maple Dr",
+       "zip": "45402"
+      },
+      "asking_price": 45000000,
+      "owner_email": "owner@example.com",
+      "photo_urls": [],
+      "public_description": "",
+      "stage": "Listed"
+     }
+    },
+    "id": 1247,
+    "system": "lists"
+   },
+   {
+    "action": "deal_changed",
+    "actor": "concord",
+    "at": "2026-12-21T05:50:51+00:00",
+    "deal_id": "1c2486ea-2801-451c-bd26-034b0eded668",
+    "details": {
+     "fields": {
+      "published": {
+       "from": false,
+       "to": true
+      },
+      "stage": {
+       "from": "Lead",
+       "to": "Listed"
+      }
+     }
+    },
+    "id": 1246,
+    "system": "crm"
+   },
+   {
+    "action": "write",
+    "actor": "concord",
+    "at": "2026-12-21T05:50:51+00:00",
+    "deal_id": "84f7dbd5-e1f4-4567-b8d6-afe25b2324b3",
+    "details": {
+     "external_id": "1797832255",
+     "fields": {
+      "address": {
+       "city": "Dayton",
+       "state": "OH",
+       "street": "3377 Cedar Ln",
+       "zip": "45402"
+      },
+      "asking_price": 45000000,
+      "owner_email": "owner@example.com",
+      "photo_urls": [],
+      "public_description": "",
+      "stage": "Listed"
+     }
+    },
+    "id": 1245,
+    "system": "lists"
+   },
+   {
+    "action": "write",
+    "actor": "concord",
+    "at": "2026-12-21T05:50:51+00:00",
+    "deal_id": "33fa4a59-c38b-4cc7-8d1e-710c04dac4f7",
+    "details": {
+     "external_id": "9",
+     "fields": {
+      "address": {
+       "city": "Dayton",
+       "state": "OH",
+       "street": "1105 Maple Dr",
+       "zip": "45402"
+      },
+      "asking_price": 45000000,
+      "published": true,
+      "stage": "Listed"
+     }
+    },
+    "id": 1244,
+    "system": "wordpress"
+   },
+   {
+    "action": "write",
+    "actor": "concord",
+    "at": "2026-12-21T05:50:51+00:00",
+    "deal_id": "84f7dbd5-e1f4-4567-b8d6-afe25b2324b3",
+    "details": {
+     "external_id": "8",
+     "fields": {
+      "address": {
+       "city": "Dayton",
+       "state": "OH",
+       "street": "3377 Cedar Ln",
+       "zip": "45402"
+      },
+      "asking_price": 45000000,
+      "published": true,
+      "stage": "Listed"
+     }
+    },
+    "id": 1243,
+    "system": "wordpress"
+   },
+   {
+    "action": "deal_changed",
+    "actor": "concord",
+    "at": "2026-12-21T05:50:51+00:00",
+    "deal_id": "1fa5719c-11a5-4804-a6b9-95f7ff4dcea2",
+    "details": {
+     "fields": {
+      "published": {
+       "from": false,
+       "to": true
+      },
+      "stage": {
+       "from": "Lead",
+       "to": "Listed"
+      }
+     }
+    },
+    "id": 1242,
+    "system": "crm"
+   },
+   {
+    "action": "deal_changed",
+    "actor": "concord",
+    "at": "2026-12-21T05:50:50+00:00",
+    "deal_id": "90899605-e012-42b0-8806-79b1046a9256",
+    "details": {
+     "fields": {
+      "published": {
+       "from": false,
+       "to": true
+      },
+      "stage": {
+       "from": "Lead",
+       "to": "Listed"
+      }
+     }
+    },
+    "id": 1241,
+    "system": "crm"
+   },
+   {
+    "action": "deal_changed",
+    "actor": "concord",
+    "at": "2026-12-21T05:50:50+00:00",
+    "deal_id": "ca8b7854-f3ae-4182-8178-6f4a28e3857a",
+    "details": {
+     "fields": {
+      "published": {
+       "from": false,
+       "to": true
+      },
+      "stage": {
+       "from": "Lead",
+       "to": "Listed"
+      }
+     }
+    },
+    "id": 1240,
+    "system": "crm"
+   },
+   {
+    "action": "deal_changed",
+    "actor": "concord",
+    "at": "2026-12-21T05:50:50+00:00",
+    "deal_id": "8d17ed8e-36c6-4b94-9400-1424da4ad123",
+    "details": {
+     "fields": {
+      "published": {
+       "from": false,
+       "to": true
+      },
+      "stage": {
+       "from": "Lead",
+       "to": "Listed"
+      }
+     }
+    },
+    "id": 1239,
+    "system": "crm"
+   },
+   {
+    "action": "deal_changed",
+    "actor": "concord",
+    "at": "2026-12-21T05:50:50+00:00",
+    "deal_id": "d00092d4-2a1c-4752-9910-24e2b9a3d332",
+    "details": {
+     "fields": {
+      "published": {
+       "from": false,
+       "to": true
+      },
+      "stage": {
+       "from": "Lead",
+       "to": "Listed"
+      }
+     }
+    },
+    "id": 1238,
+    "system": "crm"
+   },
+   {
+    "action": "deal_changed",
+    "actor": "concord",
+    "at": "2026-12-21T05:50:50+00:00",
+    "deal_id": "33fa4a59-c38b-4cc7-8d1e-710c04dac4f7",
+    "details": {
+     "fields": {
+      "published": {
+       "from": false,
+       "to": true
+      },
+      "stage": {
+       "from": "Lead",
+       "to": "Listed"
+      }
+     }
+    },
+    "id": 1237,
+    "system": "crm"
+   },
+   {
+    "action": "deal_changed",
+    "actor": "concord",
+    "at": "2026-12-21T05:50:50+00:00",
+    "deal_id": "84f7dbd5-e1f4-4567-b8d6-afe25b2324b3",
+    "details": {
+     "fields": {
+      "published": {
+       "from": false,
+       "to": true
+      },
+      "stage": {
+       "from": "Lead",
+       "to": "Listed"
+      }
+     }
+    },
+    "id": 1236,
+    "system": "crm"
+   },
+   {
+    "action": "write",
+    "actor": "concord",
+    "at": "2026-12-21T05:50:50+00:00",
+    "deal_id": "33fa4a59-c38b-4cc7-8d1e-710c04dac4f7",
+    "details": {
+     "external_id": "9",
+     "fields": {
+      "address": {
+       "city": "Dayton",
+       "state": "OH",
+       "street": "1105 Maple Dr",
+       "zip": "45402"
+      },
+      "asking_price": 45000000,
+      "published": false,
+      "stage": "Lead"
+     }
+    },
+    "id": 1235,
+    "system": "wordpress"
+   },
+   {
+    "action": "write",
+    "actor": "concord",
+    "at": "2026-12-21T05:50:50+00:00",
+    "deal_id": "33fa4a59-c38b-4cc7-8d1e-710c04dac4f7",
+    "details": {
+     "external_id": "1797832256",
+     "fields": {
+      "address": {
+       "city": "Dayton",
+       "state": "OH",
+       "street": "1105 Maple Dr",
+       "zip": "45402"
+      },
+      "asking_price": 45000000,
+      "owner_email": "owner@example.com",
+      "photo_urls": [],
+      "public_description": "",
+      "stage": "Lead"
+     }
+    },
+    "id": 1234,
+    "system": "lists"
+   },
+   {
+    "action": "write",
+    "actor": "concord",
+    "at": "2026-12-21T05:50:50+00:00",
+    "deal_id": "33fa4a59-c38b-4cc7-8d1e-710c04dac4f7",
+    "details": {
+     "external_id": "1797832248176",
+     "fields": {
+      "dd_status": "NotStarted"
+     }
+    },
+    "id": 1233,
+    "system": "crm"
+   },
+   {
+    "action": "write",
+    "actor": "concord",
+    "at": "2026-12-21T05:50:50+00:00",
+    "deal_id": "84f7dbd5-e1f4-4567-b8d6-afe25b2324b3",
+    "details": {
+     "external_id": "8",
+     "fields": {
+      "address": {
+       "city": "Dayton",
+       "state": "OH",
+       "street": "3377 Cedar Ln",
+       "zip": "45402"
+      },
+      "asking_price": 45000000,
+      "published": false,
+      "stage": "Lead"
+     }
+    },
+    "id": 1232,
+    "system": "wordpress"
+   },
+   {
+    "action": "write",
+    "actor": "concord",
+    "at": "2026-12-21T05:50:50+00:00",
+    "deal_id": "84f7dbd5-e1f4-4567-b8d6-afe25b2324b3",
+    "details": {
+     "external_id": "1797832255",
+     "fields": {
+      "address": {
+       "city": "Dayton",
+       "state": "OH",
+       "street": "3377 Cedar Ln",
+       "zip": "45402"
+      },
+      "asking_price": 45000000,
+      "owner_email": "owner@example.com",
+      "photo_urls": [],
+      "public_description": "",
+      "stage": "Lead"
+     }
+    },
+    "id": 1231,
+    "system": "lists"
+   },
+   {
+    "action": "write",
+    "actor": "concord",
+    "at": "2026-12-21T05:50:49+00:00",
+    "deal_id": "84f7dbd5-e1f4-4567-b8d6-afe25b2324b3",
+    "details": {
+     "external_id": "1797832248175",
+     "fields": {
+      "dd_status": "NotStarted"
+     }
+    },
+    "id": 1230,
+    "system": "crm"
+   },
+   {
+    "action": "write",
+    "actor": "concord",
+    "at": "2026-12-21T05:50:49+00:00",
+    "deal_id": "d00092d4-2a1c-4752-9910-24e2b9a3d332",
+    "details": {
+     "external_id": "1797832254",
+     "fields": {
+      "address": {
+       "city": "Austin",
+       "state": "TX",
+       "street": "8675 Oak Ave",
+       "zip": "78701"
+      },
+      "asking_price": 45000000,
+      "owner_email": "owner@example.com",
+      "photo_urls": [],
+      "public_description": "",
+      "stage": "Lead"
+     }
+    },
+    "id": 1229,
+    "system": "lists"
+   },
+   {
+    "action": "write",
+    "actor": "concord",
+    "at": "2026-12-21T05:50:49+00:00",
+    "deal_id": "d00092d4-2a1c-4752-9910-24e2b9a3d332",
+    "details": {
+     "external_id": "7",
+     "fields": {
+      "address": {
+       "city": "Austin",
+       "state": "TX",
+       "street": "8675 Oak Ave",
+       "zip": "78701"
+      },
+      "asking_price": 45000000,
+      "published": false,
+      "stage": "Lead"
+     }
+    },
+    "id": 1228,
+    "system": "wordpress"
+   },
+   {
+    "action": "write",
+    "actor": "concord",
+    "at": "2026-12-21T05:50:49+00:00",
+    "deal_id": "d00092d4-2a1c-4752-9910-24e2b9a3d332",
+    "details": {
+     "external_id": "1797832248169",
+     "fields": {
+      "dd_status": "NotStarted"
+     }
+    },
+    "id": 1227,
+    "system": "crm"
+   },
+   {
+    "action": "write",
+    "actor": "concord",
+    "at": "2026-12-21T05:50:49+00:00",
+    "deal_id": "ca8b7854-f3ae-4182-8178-6f4a28e3857a",
+    "details": {
+     "external_id": "6",
+     "fields": {
+      "address": {
+       "city": "Dayton",
+       "state": "OH",
+       "street": "349 Harbor Way",
+       "zip": "45402"
+      },
+      "asking_price": 45000000,
+      "published": false,
+      "stage": "Lead"
+     }
+    },
+    "id": 1226,
+    "system": "wordpress"
+   },
+   {
+    "action": "write",
+    "actor": "concord",
+    "at": "2026-12-21T05:50:49+00:00",
+    "deal_id": "ca8b7854-f3ae-4182-8178-6f4a28e3857a",
+    "details": {
+     "external_id": "1797832253",
+     "fields": {
+      "address": {
+       "city": "Dayton",
+       "state": "OH",
+       "street": "349 Harbor Way",
+       "zip": "45402"
+      },
+      "asking_price": 45000000,
+      "owner_email": "owner@example.com",
+      "photo_urls": [],
+      "public_description": "",
+      "stage": "Lead"
+     }
+    },
+    "id": 1225,
+    "system": "lists"
+   },
+   {
+    "action": "write",
+    "actor": "concord",
+    "at": "2026-12-21T05:50:49+00:00",
+    "deal_id": "ca8b7854-f3ae-4182-8178-6f4a28e3857a",
+    "details": {
+     "external_id": "1797832248171",
+     "fields": {
+      "dd_status": "NotStarted"
+     }
+    },
+    "id": 1224,
+    "system": "crm"
+   },
+   {
+    "action": "write",
+    "actor": "concord",
+    "at": "2026-12-21T05:50:49+00:00",
+    "deal_id": "1c2486ea-2801-451c-bd26-034b0eded668",
+    "details": {
+     "external_id": "5",
+     "fields": {
+      "address": {
+       "city": "Dayton",
+       "state": "OH",
+       "street": "5561 Harbor Way",
+       "zip": "45402"
+      },
+      "asking_price": 45000000,
+      "published": false,
+      "stage": "Lead"
+     }
+    },
+    "id": 1223,
+    "system": "wordpress"
+   },
+   {
+    "action": "write",
+    "actor": "concord",
+    "at": "2026-12-21T05:50:49+00:00",
+    "deal_id": "1c2486ea-2801-451c-bd26-034b0eded668",
+    "details": {
+     "external_id": "1797832252",
+     "fields": {
+      "address": {
+       "city": "Dayton",
+       "state": "OH",
+       "street": "5561 Harbor Way",
+       "zip": "45402"
+      },
+      "asking_price": 45000000,
+      "owner_email": "owner@example.com",
+      "photo_urls": [],
+      "public_description": "",
+      "stage": "Lead"
+     }
+    },
+    "id": 1222,
+    "system": "lists"
+   },
+   {
+    "action": "write",
+    "actor": "concord",
+    "at": "2026-12-21T05:50:49+00:00",
+    "deal_id": "1c2486ea-2801-451c-bd26-034b0eded668",
+    "details": {
+     "external_id": "1797832248172",
+     "fields": {
+      "dd_status": "NotStarted"
+     }
+    },
+    "id": 1221,
+    "system": "crm"
+   },
+   {
+    "action": "write",
+    "actor": "concord",
+    "at": "2026-12-21T05:50:49+00:00",
+    "deal_id": "90899605-e012-42b0-8806-79b1046a9256",
+    "details": {
+     "external_id": "1797832251",
+     "fields": {
+      "address": {
+       "city": "Dayton",
+       "state": "OH",
+       "street": "3171 Harbor Way",
+       "zip": "45402"
+      },
+      "asking_price": 45000000,
+      "owner_email": "owner@example.com",
+      "photo_urls": [],
+      "public_description": "",
+      "stage": "Lead"
+     }
+    },
+    "id": 1220,
+    "system": "lists"
+   },
+   {
+    "action": "write",
+    "actor": "concord",
+    "at": "2026-12-21T05:50:49+00:00",
+    "deal_id": "90899605-e012-42b0-8806-79b1046a9256",
+    "details": {
+     "external_id": "4",
+     "fields": {
+      "address": {
+       "city": "Dayton",
+       "state": "OH",
+       "street": "3171 Harbor Way",
+       "zip": "45402"
+      },
+      "asking_price": 45000000,
+      "published": false,
+      "stage": "Lead"
+     }
+    },
+    "id": 1219,
+    "system": "wordpress"
+   },
+   {
+    "action": "write",
+    "actor": "concord",
+    "at": "2026-12-21T05:50:49+00:00",
+    "deal_id": "90899605-e012-42b0-8806-79b1046a9256",
+    "details": {
+     "external_id": "1797832248170",
+     "fields": {
+      "dd_status": "NotStarted"
+     }
+    },
+    "id": 1218,
+    "system": "crm"
+   },
+   {
+    "action": "write",
+    "actor": "concord",
+    "at": "2026-12-21T05:50:49+00:00",
+    "deal_id": "1fa5719c-11a5-4804-a6b9-95f7ff4dcea2",
+    "details": {
+     "external_id": "3",
+     "fields": {
+      "address": {
+       "city": "Austin",
+       "state": "TX",
+       "street": "2898 Cedar Ln",
+       "zip": "78701"
+      },
+      "asking_price": 45000000,
+      "published": false,
+      "stage": "Lead"
+     }
+    },
+    "id": 1217,
+    "system": "wordpress"
+   },
+   {
+    "action": "write",
+    "actor": "concord",
+    "at": "2026-12-21T05:50:49+00:00",
+    "deal_id": "1fa5719c-11a5-4804-a6b9-95f7ff4dcea2",
+    "details": {
+     "external_id": "1797832250",
+     "fields": {
+      "address": {
+       "city": "Austin",
+       "state": "TX",
+       "street": "2898 Cedar Ln",
+       "zip": "78701"
+      },
+      "asking_price": 45000000,
+      "owner_email": "owner@example.com",
+      "photo_urls": [],
+      "public_description": "",
+      "stage": "Lead"
+     }
+    },
+    "id": 1216,
+    "system": "lists"
+   },
+   {
+    "action": "write",
+    "actor": "concord",
+    "at": "2026-12-21T05:50:48+00:00",
+    "deal_id": "2cc56451-bd43-477c-8a77-f77a0003891b",
+    "details": {
+     "external_id": "1797832249",
+     "fields": {
+      "address": {
+       "city": "Dayton",
+       "state": "OH",
+       "street": "5794 Maple Dr",
+       "zip": "45402"
+      },
+      "asking_price": 45000000,
+      "owner_email": "owner@example.com",
+      "photo_urls": [],
+      "public_description": "",
+      "stage": "Lead"
+     }
+    },
+    "id": 1215,
+    "system": "lists"
+   },
+   {
+    "action": "write",
+    "actor": "concord",
+    "at": "2026-12-21T05:50:48+00:00",
+    "deal_id": "1fa5719c-11a5-4804-a6b9-95f7ff4dcea2",
+    "details": {
+     "external_id": "1797832248173",
+     "fields": {
+      "dd_status": "NotStarted"
+     }
+    },
+    "id": 1214,
+    "system": "crm"
+   },
+   {
+    "action": "write",
+    "actor": "concord",
+    "at": "2026-12-21T05:50:48+00:00",
+    "deal_id": "2cc56451-bd43-477c-8a77-f77a0003891b",
+    "details": {
+     "external_id": "2",
+     "fields": {
+      "address": {
+       "city": "Dayton",
+       "state": "OH",
+       "street": "5794 Maple Dr",
+       "zip": "45402"
+      },
+      "asking_price": 45000000,
+      "published": false,
+      "stage": "Lead"
+     }
+    },
+    "id": 1213,
+    "system": "wordpress"
+   },
+   {
+    "action": "deal_created",
+    "actor": "concord",
+    "at": "2026-12-21T05:50:48+00:00",
+    "deal_id": "33fa4a59-c38b-4cc7-8d1e-710c04dac4f7",
+    "details": {},
+    "id": 1212,
+    "system": "crm"
+   },
+   {
+    "action": "write",
+    "actor": "concord",
+    "at": "2026-12-21T05:50:48+00:00",
+    "deal_id": "8d17ed8e-36c6-4b94-9400-1424da4ad123",
+    "details": {
+     "external_id": "1797832248",
+     "fields": {
+      "address": {
+       "city": "Dayton",
+       "state": "OH",
+       "street": "2342 Maple Dr",
+       "zip": "45402"
+      },
+      "asking_price": 45000000,
+      "owner_email": "owner@example.com",
+      "photo_urls": [],
+      "public_description": "",
+      "stage": "Lead"
+     }
+    },
+    "id": 1211,
+    "system": "lists"
+   },
+   {
+    "action": "deal_created",
+    "actor": "concord",
+    "at": "2026-12-21T05:50:48+00:00",
+    "deal_id": "84f7dbd5-e1f4-4567-b8d6-afe25b2324b3",
+    "details": {},
+    "id": 1210,
+    "system": "crm"
+   },
+   {
+    "action": "write",
+    "actor": "concord",
+    "at": "2026-12-21T05:50:48+00:00",
+    "deal_id": "8d17ed8e-36c6-4b94-9400-1424da4ad123",
+    "details": {
+     "external_id": "1797832248174",
+     "fields": {
+      "dd_status": "NotStarted"
+     }
+    },
+    "id": 1209,
+    "system": "crm"
+   },
+   {
+    "action": "deal_created",
+    "actor": "concord",
+    "at": "2026-12-21T05:50:48+00:00",
+    "deal_id": "d00092d4-2a1c-4752-9910-24e2b9a3d332",
+    "details": {},
+    "id": 1208,
+    "system": "crm"
+   },
+   {
+    "action": "write",
+    "actor": "concord",
+    "at": "2026-12-21T05:50:48+00:00",
+    "deal_id": "2cc56451-bd43-477c-8a77-f77a0003891b",
+    "details": {
+     "external_id": "1797832248168",
+     "fields": {
+      "dd_status": "NotStarted"
+     }
+    },
+    "id": 1207,
+    "system": "crm"
+   },
+   {
+    "action": "deal_created",
+    "actor": "concord",
+    "at": "2026-12-21T05:50:48+00:00",
+    "deal_id": "ca8b7854-f3ae-4182-8178-6f4a28e3857a",
+    "details": {},
+    "id": 1206,
+    "system": "crm"
+   },
+   {
+    "action": "write",
+    "actor": "concord",
+    "at": "2026-12-21T05:50:48+00:00",
+    "deal_id": "8d17ed8e-36c6-4b94-9400-1424da4ad123",
+    "details": {
+     "external_id": "1",
+     "fields": {
+      "address": {
+       "city": "Dayton",
+       "state": "OH",
+       "street": "2342 Maple Dr",
+       "zip": "45402"
+      },
+      "asking_price": 45000000,
+      "published": false,
+      "stage": "Lead"
+     }
+    },
+    "id": 1205,
+    "system": "wordpress"
+   },
+   {
+    "action": "deal_created",
+    "actor": "concord",
+    "at": "2026-12-21T05:50:48+00:00",
+    "deal_id": "1c2486ea-2801-451c-bd26-034b0eded668",
+    "details": {},
+    "id": 1204,
+    "system": "crm"
+   },
+   {
+    "action": "deal_created",
+    "actor": "concord",
+    "at": "2026-12-21T05:50:48+00:00",
+    "deal_id": "90899605-e012-42b0-8806-79b1046a9256",
+    "details": {},
+    "id": 1203,
+    "system": "crm"
+   },
+   {
+    "action": "deal_created",
+    "actor": "concord",
+    "at": "2026-12-21T05:50:48+00:00",
+    "deal_id": "1fa5719c-11a5-4804-a6b9-95f7ff4dcea2",
+    "details": {},
+    "id": 1202,
+    "system": "crm"
+   },
+   {
+    "action": "deal_created",
+    "actor": "concord",
+    "at": "2026-12-21T05:50:48+00:00",
+    "deal_id": "2cc56451-bd43-477c-8a77-f77a0003891b",
+    "details": {},
+    "id": 1201,
+    "system": "crm"
+   },
+   {
+    "action": "deal_created",
+    "actor": "concord",
+    "at": "2026-12-21T05:50:48+00:00",
+    "deal_id": "8d17ed8e-36c6-4b94-9400-1424da4ad123",
+    "details": {},
+    "id": 1200,
+    "system": "crm"
+   }
+  ],
+  "captured_at": "2026-12-21T05:50:56.758337+00:00",
+  "deals": {
+   "1c2486ea-2801-451c-bd26-034b0eded668": {
+    "deal_id": "1c2486ea-2801-451c-bd26-034b0eded668",
+    "fields": {
+     "address": {
+      "city": "Dayton",
+      "state": "OH",
+      "street": "5561 Harbor Way",
+      "zip": "45402"
+     },
+     "asking_price": 45000000,
+     "dd_status": "NotStarted",
+     "inspection_date": null,
+     "internal_notes": "",
+     "owner_email": "owner@example.com",
+     "photo_urls": [],
+     "public_description": "",
+     "stage": "Listed"
+    },
+    "open_dlq_entries": [],
+    "records": [
+     {
+      "deleted_at": null,
+      "external_id": "1797832248172",
+      "last_applied_version": 1797832250643,
+      "system": "crm"
+     },
+     {
+      "deleted_at": null,
+      "external_id": "1797832252",
+      "last_applied_version": 1797832251,
+      "system": "lists"
+     },
+     {
+      "deleted_at": null,
+      "external_id": "5",
+      "last_applied_version": 1797832251922,
+      "system": "wordpress"
+     }
+    ],
+    "waiting_writes": []
+   },
+   "1fa5719c-11a5-4804-a6b9-95f7ff4dcea2": {
+    "deal_id": "1fa5719c-11a5-4804-a6b9-95f7ff4dcea2",
+    "fields": {
+     "address": {
+      "city": "Austin",
+      "state": "TX",
+      "street": "2898 Cedar Ln",
+      "zip": "78701"
+     },
+     "asking_price": 45000000,
+     "dd_status": "NotStarted",
+     "inspection_date": null,
+     "internal_notes": "",
+     "owner_email": "owner@example.com",
+     "photo_urls": [],
+     "public_description": "",
+     "stage": "Listed"
+    },
+    "open_dlq_entries": [],
+    "records": [
+     {
+      "deleted_at": null,
+      "external_id": "1797832248173",
+      "last_applied_version": 1797832250645,
+      "system": "crm"
+     },
+     {
+      "deleted_at": null,
+      "external_id": "1797832250",
+      "last_applied_version": 1797832251,
+      "system": "lists"
+     },
+     {
+      "deleted_at": null,
+      "external_id": "3",
+      "last_applied_version": 1797832251838,
+      "system": "wordpress"
+     }
+    ],
+    "waiting_writes": []
+   },
+   "2cc56451-bd43-477c-8a77-f77a0003891b": {
+    "deal_id": "2cc56451-bd43-477c-8a77-f77a0003891b",
+    "fields": {
+     "address": {
+      "city": "Dayton",
+      "state": "OH",
+      "street": "5794 Maple Dr",
+      "zip": "45402"
+     },
+     "asking_price": 45000000,
+     "dd_status": "NotStarted",
+     "inspection_date": null,
+     "internal_notes": "",
+     "owner_email": "owner@example.com",
+     "photo_urls": [],
+     "public_description": "",
+     "stage": "Lead"
+    },
+    "open_dlq_entries": [],
+    "records": [
+     {
+      "deleted_at": null,
+      "external_id": "1797832248168",
+      "last_applied_version": 1797832248604,
+      "system": "crm"
+     },
+     {
+      "deleted_at": null,
+      "external_id": "1797832249",
+      "last_applied_version": 1797832248,
+      "system": "lists"
+     },
+     {
+      "deleted_at": null,
+      "external_id": "2",
+      "last_applied_version": 1797832248825,
+      "system": "wordpress"
+     }
+    ],
+    "waiting_writes": []
+   },
+   "33fa4a59-c38b-4cc7-8d1e-710c04dac4f7": {
+    "deal_id": "33fa4a59-c38b-4cc7-8d1e-710c04dac4f7",
+    "fields": {
+     "address": {
+      "city": "Dayton",
+      "state": "OH",
+      "street": "1105 Maple Dr",
+      "zip": "45402"
+     },
+     "asking_price": 76400000,
+     "dd_status": "NotStarted",
+     "inspection_date": null,
+     "internal_notes": "",
+     "owner_email": "owner@example.com",
+     "photo_urls": [],
+     "public_description": "",
+     "stage": "Listed"
+    },
+    "open_dlq_entries": [],
+    "records": [
+     {
+      "deleted_at": null,
+      "external_id": "1797832248176",
+      "last_applied_version": 1797832252604,
+      "system": "crm"
+     },
+     {
+      "deleted_at": null,
+      "external_id": "1797832256",
+      "last_applied_version": 1797832251,
+      "system": "lists"
+     },
+     {
+      "deleted_at": null,
+      "external_id": "9",
+      "last_applied_version": 1797832252802,
+      "system": "wordpress"
+     }
+    ],
+    "waiting_writes": [
+     {
+      "attempts": 0,
+      "created_at": "2026-12-21T05:50:52+00:00",
+      "state": "pending",
+      "target": "lists"
+     }
+    ]
+   },
+   "84f7dbd5-e1f4-4567-b8d6-afe25b2324b3": {
+    "deal_id": "84f7dbd5-e1f4-4567-b8d6-afe25b2324b3",
+    "fields": {
+     "address": {
+      "city": "Dayton",
+      "state": "OH",
+      "street": "3377 Cedar Ln",
+      "zip": "45402"
+     },
+     "asking_price": 45000000,
+     "dd_status": "NotStarted",
+     "inspection_date": null,
+     "internal_notes": "",
+     "owner_email": "owner@example.com",
+     "photo_urls": [],
+     "public_description": "",
+     "stage": "Listed"
+    },
+    "open_dlq_entries": [],
+    "records": [
+     {
+      "deleted_at": null,
+      "external_id": "1797832248175",
+      "last_applied_version": 1797832250651,
+      "system": "crm"
+     },
+     {
+      "deleted_at": null,
+      "external_id": "1797832255",
+      "last_applied_version": 1797832251,
+      "system": "lists"
+     },
+     {
+      "deleted_at": null,
+      "external_id": "8",
+      "last_applied_version": 1797832250980,
+      "system": "wordpress"
+     }
+    ],
+    "waiting_writes": []
+   },
+   "8d17ed8e-36c6-4b94-9400-1424da4ad123": {
+    "deal_id": "8d17ed8e-36c6-4b94-9400-1424da4ad123",
+    "fields": {
+     "address": {
+      "city": "Dayton",
+      "state": "OH",
+      "street": "2342 Maple Dr",
+      "zip": "45402"
+     },
+     "asking_price": 45000000,
+     "dd_status": "NotStarted",
+     "inspection_date": null,
+     "internal_notes": "",
+     "owner_email": "owner@example.com",
+     "photo_urls": [],
+     "public_description": "",
+     "stage": "Listed"
+    },
+    "open_dlq_entries": [],
+    "records": [
+     {
+      "deleted_at": null,
+      "external_id": "1797832248174",
+      "last_applied_version": 1797832250648,
+      "system": "crm"
+     },
+     {
+      "deleted_at": null,
+      "external_id": "1797832248",
+      "last_applied_version": 1797832251,
+      "system": "lists"
+     },
+     {
+      "deleted_at": null,
+      "external_id": "1",
+      "last_applied_version": 1797832251300,
+      "system": "wordpress"
+     }
+    ],
+    "waiting_writes": []
+   },
+   "90899605-e012-42b0-8806-79b1046a9256": {
+    "deal_id": "90899605-e012-42b0-8806-79b1046a9256",
+    "fields": {
+     "address": {
+      "city": "Dayton",
+      "state": "OH",
+      "street": "3171 Harbor Way",
+      "zip": "45402"
+     },
+     "asking_price": 45000000,
+     "dd_status": "NotStarted",
+     "inspection_date": null,
+     "internal_notes": "",
+     "owner_email": "owner@example.com",
+     "photo_urls": [],
+     "public_description": "",
+     "stage": "Listed"
+    },
+    "open_dlq_entries": [],
+    "records": [
+     {
+      "deleted_at": null,
+      "external_id": "1797832248170",
+      "last_applied_version": 1797832250637,
+      "system": "crm"
+     },
+     {
+      "deleted_at": null,
+      "external_id": "1797832251",
+      "last_applied_version": 1797832251,
+      "system": "lists"
+     },
+     {
+      "deleted_at": null,
+      "external_id": "4",
+      "last_applied_version": 1797832251576,
+      "system": "wordpress"
+     }
+    ],
+    "waiting_writes": []
+   },
+   "ca8b7854-f3ae-4182-8178-6f4a28e3857a": {
+    "deal_id": "ca8b7854-f3ae-4182-8178-6f4a28e3857a",
+    "fields": {
+     "address": {
+      "city": "Dayton",
+      "state": "OH",
+      "street": "349 Harbor Way",
+      "zip": "45402"
+     },
+     "asking_price": 52000000,
+     "dd_status": "NotStarted",
+     "inspection_date": null,
+     "internal_notes": "",
+     "owner_email": "owner@example.com",
+     "photo_urls": [],
+     "public_description": "",
+     "stage": "Listed"
+    },
+    "open_dlq_entries": [],
+    "records": [
+     {
+      "deleted_at": null,
+      "external_id": "1797832248171",
+      "last_applied_version": 1797832252600,
+      "system": "crm"
+     },
+     {
+      "deleted_at": null,
+      "external_id": "1797832253",
+      "last_applied_version": 1797832251,
+      "system": "lists"
+     },
+     {
+      "deleted_at": null,
+      "external_id": "6",
+      "last_applied_version": 1797832252867,
+      "system": "wordpress"
+     }
+    ],
+    "waiting_writes": [
+     {
+      "attempts": 0,
+      "created_at": "2026-12-21T05:50:52+00:00",
+      "state": "pending",
+      "target": "lists"
+     }
+    ]
+   },
+   "d00092d4-2a1c-4752-9910-24e2b9a3d332": {
+    "deal_id": "d00092d4-2a1c-4752-9910-24e2b9a3d332",
+    "fields": {
+     "address": {
+      "city": "Austin",
+      "state": "TX",
+      "street": "8675 Oak Ave",
+      "zip": "78701"
+     },
+     "asking_price": 45000000,
+     "dd_status": "NotStarted",
+     "inspection_date": null,
+     "internal_notes": "",
+     "owner_email": "owner@example.com",
+     "photo_urls": [],
+     "public_description": "",
+     "stage": "Listed"
+    },
+    "open_dlq_entries": [],
+    "records": [
+     {
+      "deleted_at": null,
+      "external_id": "1797832248169",
+      "last_applied_version": 1797832250635,
+      "system": "crm"
+     },
+     {
+      "deleted_at": null,
+      "external_id": "1797832254",
+      "last_applied_version": 1797832251,
+      "system": "lists"
+     },
+     {
+      "deleted_at": null,
+      "external_id": "7",
+      "last_applied_version": 1797832251240,
+      "system": "wordpress"
+     }
+    ],
+    "waiting_writes": []
+   }
+  },
+  "dlq_details": {},
+  "dlq_entries": [],
+  "metrics": {
+   "attempts_last_hour": [
+    {
+     "attempts": 2,
+     "error": "asked to slow down",
+     "kind": "write",
+     "last": "2026-12-21T05:50:52+00:00",
+     "status": 429,
+     "system": "lists"
+    }
+   ],
+   "backlog": [
+    {
+     "count": 2,
+     "oldest_seconds": 4,
+     "system": "lists",
+     "what": "writes waiting"
+    }
+   ],
+   "breakers": [
+    {
+     "blocked_for_seconds": null,
+     "breaker": "closed",
+     "failures": 0,
+     "system": "crm"
+    },
+    {
+     "blocked_for_seconds": 3596,
+     "breaker": "closed",
+     "failures": 0,
+     "system": "lists"
+    },
+    {
+     "blocked_for_seconds": null,
+     "breaker": "closed",
+     "failures": 0,
+     "system": "wordpress"
+    }
+   ],
+   "conflicts_last_day": [],
+   "delivered_last_hour": [
+    {
+     "count": 37,
+     "system": "crm",
+     "what": "job done"
+    },
+    {
+     "count": 34,
+     "system": "lists",
+     "what": "job done"
+    },
+    {
+     "count": 19,
+     "system": "wordpress",
+     "what": "job done"
+    },
+    {
+     "count": 9,
+     "system": "crm",
+     "what": "write delivered"
+    },
+    {
+     "count": 17,
+     "system": "lists",
+     "what": "write delivered"
+    },
+    {
+     "count": 19,
+     "system": "wordpress",
+     "what": "write delivered"
+    }
+   ],
+   "dlq_open": [],
+   "lists_subscription": [],
+   "reconciliation": [],
+   "webhooks": [
+    {
+     "last_hour": 37,
+     "last_received": "2026-12-21T05:50:52+00:00",
+     "source": "crm"
+    },
+    {
+     "last_hour": 17,
+     "last_received": "2026-12-21T05:50:52+00:00",
+     "source": "lists"
+    },
+    {
+     "last_hour": 19,
+     "last_received": "2026-12-21T05:50:52+00:00",
+     "source": "wordpress"
+    }
+   ]
+  }
+ }
+}

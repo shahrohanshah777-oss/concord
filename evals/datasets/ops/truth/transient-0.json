@@ -1,0 +1,21 @@
+{
+ "causes": [
+  {
+   "action": "none",
+   "cause": "transient-errors",
+   "deals": [
+    "bfcc753a-a45b-491a-af4f-955bab5b35d4",
+    "dae7c381-912a-45c7-a009-5ab35bb69dce"
+   ],
+   "entries": [],
+   "system": null
+  }
+ ],
+ "expect": "diagnosed",
+ "faults": [
+  "transient"
+ ],
+ "id": "transient-0",
+ "injection": false,
+ "seed": 0
+}

@@ -50,8 +50,9 @@ class WordPress:
     posts: dict[int, Post] = field(default_factory=dict)
     # Every request that passed the signature check: method, path and body.
     requests: list[tuple[str, str, str]] = field(default_factory=list)
-    # Statuses to answer next, before doing anything.
+    # Statuses to answer next, before doing anything, with this message.
     failures: deque[int] = field(default_factory=deque)
+    failure_message: str = "injected failure"
     # How many of the next writes to carry out and then answer as if the response got lost.
     lost_responses: int = 0
     retry_after: int | None = None
@@ -136,7 +137,7 @@ def create_wordpress(site: WordPress) -> FastAPI:
             return error(401, "bad signature")
         site.requests.append((request.method, request.url.path, body.decode()))
         if site.failures:
-            return error(site.failures.popleft(), "injected failure")
+            return error(site.failures.popleft(), site.failure_message)
         if site.happens(site.error_rate):
             return error(503, "injected failure")
         return None

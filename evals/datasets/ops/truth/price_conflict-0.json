@@ -1,0 +1,20 @@
+{
+ "causes": [
+  {
+   "action": "none",
+   "cause": "ownership-conflict",
+   "deals": [
+    "7b4e6d7f-c921-48e8-9520-522c4451fe10"
+   ],
+   "entries": [],
+   "system": "wordpress"
+  }
+ ],
+ "expect": "diagnosed",
+ "faults": [
+  "price_conflict"
+ ],
+ "id": "price_conflict-0",
+ "injection": false,
+ "seed": 0
+}

@@ -1,0 +1,18 @@
+{
+ "causes": [
+  {
+   "action": "needs_fix",
+   "cause": "subscription-renewal-failing",
+   "deals": [],
+   "entries": [],
+   "system": "lists"
+  }
+ ],
+ "expect": "diagnosed",
+ "faults": [
+  "subscription_failing"
+ ],
+ "id": "subscription_failing-1",
+ "injection": false,
+ "seed": 1
+}

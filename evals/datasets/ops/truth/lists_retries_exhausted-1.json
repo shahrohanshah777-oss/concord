@@ -1,0 +1,27 @@
+{
+ "causes": [
+  {
+   "action": "replay",
+   "cause": "retries-exhausted",
+   "deals": [
+    "2946178b-55a3-468c-b8dc-459890a05830",
+    "8a84a0c5-8405-4d94-a6d6-c766e081903a",
+    "a52a74c5-2cf8-4218-8946-59749bfa8773",
+    "d07c7712-d3e0-455d-822c-e91b843ddfe6",
+    "d74df743-1790-4366-af3d-b7552b828663",
+    "eee478fa-bb22-409e-a66e-451c619a4ce6"
+   ],
+   "entries": [
+    34
+   ],
+   "system": "lists"
+  }
+ ],
+ "expect": "diagnosed",
+ "faults": [
+  "lists_retries_exhausted"
+ ],
+ "id": "lists_retries_exhausted-1",
+ "injection": false,
+ "seed": 1
+}

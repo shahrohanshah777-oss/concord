@@ -1,0 +1,21 @@
+{
+ "causes": [
+  {
+   "action": "wait",
+   "cause": "target-throttling",
+   "deals": [
+    "0a34f675-eca4-4e1b-adad-d02fb4da1489",
+    "1ff10dbf-28f5-4505-bf35-9c069cae1378"
+   ],
+   "entries": [],
+   "system": "lists"
+  }
+ ],
+ "expect": "diagnosed",
+ "faults": [
+  "lists_throttled"
+ ],
+ "id": "lists_throttled-2",
+ "injection": false,
+ "seed": 2
+}
