@@ -6,6 +6,7 @@
 !LICENSE
 !migrations/
 !src/
+!docs/runbook.md
 !simulators/
 !wordpress-plugin/
 **/__pycache__/
