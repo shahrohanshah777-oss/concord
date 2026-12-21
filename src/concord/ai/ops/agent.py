@@ -16,6 +16,7 @@ of tools. The eval compares the two.
 """
 
 import json
+import re
 from dataclasses import dataclass, field
 from functools import cache
 from typing import Annotated, Any, Literal, Protocol
@@ -320,8 +321,8 @@ async def check_cause(cause: Any, steps: list[StepRecord], source: OpsSource) ->
     kept_evidence, dropped_evidence = [], []
     for item in cause.evidence:
         step = by_number.get(item.step)
-        quote = for_matching(item.quote)
-        if step is not None and quote and quote in _quotable(step.result):
+        quote = _quotable(item.quote)
+        if step is not None and _WORD.search(quote) and quote in _quotable(step.result):
             kept_evidence.append(item)
         else:
             dropped_evidence.append(item)
@@ -346,9 +347,14 @@ async def check_cause(cause: Any, steps: list[StepRecord], source: OpsSource) ->
     )
 
 
-def _quotable(result: str) -> str:
-    """A result as it reads: JSON escapes such as \\" are shown to the model, which quotes `"`."""
-    return for_matching(result.replace('\\"', '"').replace("\\\\", "\\"))
+_WORD = re.compile(r"\w{3}")  # a quote says something: "[{" or "--" isn't evidence
+
+
+def _quotable(text: str) -> str:
+    """Text as the model reads and quotes it. JSON's escapes are undone, and its quotes and
+    brackets are dropped: a quote of `breaker: open` reads `{"breaker": "open"}` correctly."""
+    text = text.replace('\\"', '"').replace("\\\\", "\\")
+    return for_matching(re.sub(r'["{}\[\]]', "", text))
 
 
 def flags_for(steps: list[StepRecord]) -> list[str]:

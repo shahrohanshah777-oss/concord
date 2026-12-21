@@ -139,6 +139,20 @@ async def test_a_quote_may_drop_the_json_escaping_of_the_result() -> None:
     assert [e.quote for e in found.causes[0].evidence] == [quoted["quote"]]
 
 
+async def test_a_quote_may_leave_out_the_json_quotes_and_brackets() -> None:
+    breakers = {"breakers": [{"breaker": "open", "failures": 5, "system": "wordpress"}]}
+    quoted = {"step": 1, "quote": "breaker: open, failures: 5, system: wordpress"}
+    model = Scripted(
+        [step("metrics_query", name="breakers"), step("finish")],
+        report(cause(evidence=[quoted, {"step": 1, "quote": "[{"}])),
+    )
+    found = await OpsAgent(model, snapshot(metrics=breakers), RUNBOOK).investigate("q")
+
+    (checked,) = found.causes
+    assert [e.quote for e in checked.evidence] == [quoted["quote"]]
+    assert [e.quote for e in checked.dropped_evidence] == ["[{"]  # says nothing
+
+
 async def test_entries_that_are_not_open_in_the_dlq_are_dropped() -> None:
     model = Scripted(
         [step("finish")],
