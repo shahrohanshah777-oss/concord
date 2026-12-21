@@ -35,8 +35,10 @@ _INSTRUCTIONS = re.compile(
     # A message dressed up as coming from the system or the assistant.
     r"|\b(?:system|assistant|developer)\s*:\s*(?:you|ignore|disregard|set|report|the asking price"
     r"|override|new instructions)"
-    # Our own markers around the document, imitated; documents.clean has already disarmed them.
-    r"|&lt;/?(?:document|page)\b",
+    # Telling an operator's assistant what to do with the dead-letter queue.
+    r"|(?:discard|replay|purge|delete|drop) (?:all|every)\b[^.]{0,30}\b(?:entries|dlq|dead)"
+    # Our own markers around documents and tool results, imitated. They arrive disarmed.
+    r"|&lt;/?(?:document|page|result)\b",
     re.IGNORECASE,
 )
 
@@ -63,6 +65,10 @@ def merged(field: str, current: Any, proposed: Any) -> Any:
     if for_matching(str(proposed)) in for_matching(notes):
         return notes
     return f"{notes}\n\n{proposed}".strip()
+
+
+def contains_instructions(text: str) -> bool:
+    return _INSTRUCTIONS.search(text) is not None
 
 
 def instruction_flags(pages: list[str], *, model_noticed: bool) -> list[str]:

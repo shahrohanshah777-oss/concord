@@ -103,6 +103,10 @@ class AiSettings(DatabaseSettings):
     embedding_model: str = "BAAI/bge-small-en-v1.5"
     embedding_cache_dir: str | None = None
 
+    ops_runbook_path: str = "docs/runbook.md"  # relative to the working directory
+    ops_max_steps: int = 6
+    ops_token_budget: int = 40_000  # per question
+
     intake_watch_dir: str | None = None
     intake_poll_seconds: float = 2
     intake_lease_seconds: float = 900

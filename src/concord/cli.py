@@ -16,6 +16,8 @@ from sqlalchemy.ext.asyncio import AsyncEngine, create_async_engine
 from concord import dlq
 from concord.adapters.base import CallError
 from concord.adapters.gateway import TIMEOUT_SECONDS
+from concord.ai.client import LlmClient, LlmUnavailableError
+from concord.ai.connect import budgets, connect_providers
 from concord.ai.intake.documents import UnreadableError
 from concord.ai.intake.store import (
     ProposalError,
@@ -26,10 +28,14 @@ from concord.ai.intake.store import (
     reject,
 )
 from concord.ai.intake.worker import run_intake
+from concord.ai.ops.agent import Investigation, OpsAgent, as_text
+from concord.ai.ops.runbook import Runbook
+from concord.ai.ops.source import LiveSource
 from concord.db.schema import ProposalRoute
 from concord.logs import configure_logging
 from concord.reconcile.reconciler import AlreadyRunningError
 from concord.reconcile.report import as_markdown, load_report
+from concord.retry import RetryPolicy
 from concord.settings import AiSettings, DatabaseSettings, WorkerSettings
 from concord.worker.runner import Runner, run_worker
 
@@ -146,6 +152,89 @@ def proposals_reject(
     """Close a proposal without writing anything."""
     _with_database(lambda engine: reject(engine, proposal_id, by, reason))
     typer.echo(f"Proposal {proposal_id} is rejected.")
+
+
+@app.command()
+def ask(
+    question: Annotated[str, typer.Argument(help="Such as: why is the DLQ growing?")],
+    by: By,
+) -> None:
+    """Ask the ops agent. It only reads; replaying or discarding needs your confirmation."""
+    settings = AiSettings()
+    if not settings.llm_enabled:
+        typer.echo(UNAVAILABLE + " (LLM_ENABLED is false)")
+        raise typer.Exit(1)
+    structlog.configure(logger_factory=lambda *_: structlog.PrintLogger(sys.stderr))
+    try:
+        found = _with_database(partial(_investigate, settings, question))
+    except LlmUnavailableError as error:
+        typer.echo(f"{UNAVAILABLE} ({error})")
+        raise typer.Exit(1) from error
+    typer.echo(as_text(found))
+    for cause in found.proposals():
+        _confirm_and_act(cause.action, cause.entries, cause.cause, by, flagged=bool(found.flags))
+
+
+UNAVAILABLE = (
+    "The ops agent is unavailable: no language model can answer now. "
+    "`concord dlq list`, `concord dlq show` and docs/runbook.md work without it"
+)
+
+
+async def _investigate(settings: AiSettings, question: str, engine: AsyncEngine) -> Investigation:
+    retry = RetryPolicy(
+        settings.retry_base_seconds, settings.retry_longest_seconds, settings.retry_max_attempts
+    )
+    async with httpx.AsyncClient(timeout=settings.ollama_timeout_seconds) as http:
+        client = LlmClient(
+            engine,
+            connect_providers(settings, engine, http),
+            retry,
+            budgets=budgets(settings),
+            max_input_tokens=settings.llm_max_input_tokens,
+            patience_seconds=settings.llm_patience_seconds,
+        )
+        agent = OpsAgent(
+            client,
+            LiveSource(engine),
+            Runbook.load(Path(settings.ops_runbook_path)),
+            max_steps=settings.ops_max_steps,
+            token_budget=settings.ops_token_budget,
+        )
+        return await agent.investigate(question)
+
+
+def _confirm_and_act(
+    action: str, entries: list[int], cause: str, by: str, *, flagged: bool
+) -> None:
+    """The only way from an agent's proposal to a change: a person says yes, entry by entry."""
+    numbers = ", ".join(map(str, entries))
+    question = f"{action.capitalize()} DLQ entries {numbers} ({cause})?"
+    if flagged:
+        typer.echo("Some of what the agent read addresses the reader. Check before you agree.")
+        typed = typer.prompt(f"{question} Type {action} to agree", default="", show_default=False)
+        agreed = typed.strip().lower() == action
+    else:
+        agreed = typer.confirm(question, default=False)
+    if not agreed:
+        typer.echo("Nothing was changed.")
+        return
+    reason = f"proposed by the ops agent ({cause}), confirmed by {by}"
+    for entry in entries:
+        if action == "replay":
+            job_id = _with_database(partial(_replay, entry, by))
+            typer.echo(f"Entry {entry} is queued again as job {job_id}.")
+        else:
+            _with_database(partial(_discard, entry, by, reason))
+            typer.echo(f"Entry {entry} is discarded.")
+
+
+async def _replay(entry: int, by: str, engine: AsyncEngine) -> int:
+    return await dlq.replay(engine, entry, by)
+
+
+async def _discard(entry: int, by: str, reason: str, engine: AsyncEngine) -> None:
+    await dlq.discard(engine, entry, by, reason)
 
 
 @subscriptions_app.command("renew")

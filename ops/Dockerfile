@@ -11,6 +11,7 @@ RUN uv sync --frozen --no-dev --no-install-project
 
 COPY README.md LICENSE ./
 COPY src/ src/
+COPY docs/runbook.md docs/runbook.md
 COPY migrations/ migrations/
 RUN uv sync --frozen --no-dev
 
