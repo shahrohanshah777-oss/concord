@@ -1,0 +1,16 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {
+        "entry": 1
+      },
+      "thought": "The DLQ entries show failed attempts to WordPress with a 401 error, indicating a bad signature. The recent_changes result shows a config_changed event related to the WordPress shared secret. I need to check the DLQ entries in full to see if there are any patterns or additional details.",
+      "tool": "dlq_show"
+    },
+    "input_tokens": 1247,
+    "output_tokens": 90
+  }
+}

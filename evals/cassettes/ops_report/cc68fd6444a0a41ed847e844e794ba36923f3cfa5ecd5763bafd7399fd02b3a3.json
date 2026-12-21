@@ -1,0 +1,36 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Wait for the 5xx errors to clear by themselves. Check the logs for more recent errors and the status of the target systems.",
+            "kind": "wait"
+          },
+          "affected_deals": [],
+          "affected_entries": [],
+          "cause": "transient-errors",
+          "evidence": [
+            {
+              "quote": "GET answered 500: {\"error\":{\"code\":\"generalException\",\"message\":\"The request could not be completed.\",\"innerError\":{\"dat",
+              "step": 2
+            },
+            {
+              "quote": "GET answered 500: {\"error\":{\"code\":\"generalException\",\"message\":\"The request could not be completed.\",\"innerError\":{\"dat",
+              "step": 2
+            }
+          ],
+          "explanation": "Transient errors are 5xx responses that do not cause entries to be added to the DLQ. They are expected to clear by themselves."
+        }
+      ],
+      "escalation_reason": "The evidence is thin. It's unclear what is causing the 5xx errors and whether they are affecting any deals or DLQ entries. The operator should check the logs for more recent errors and the status of the target systems.",
+      "outcome": "diagnosed",
+      "summary": "The logs show 5xx errors, but the DLQ is empty, indicating that the errors are transient and not causing ongoing issues."
+    },
+    "input_tokens": 1264,
+    "output_tokens": 317
+  }
+}

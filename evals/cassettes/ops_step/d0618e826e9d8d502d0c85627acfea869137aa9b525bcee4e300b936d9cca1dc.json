@@ -1,0 +1,16 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {
+        "entry": null
+      },
+      "thought": "The DLQ is empty and there are no recent changes to Concord's settings. The metrics show 500 errors in the last hour. I need to check the DLQ entries in full to find the root cause.",
+      "tool": "dlq_show"
+    },
+    "input_tokens": 1037,
+    "output_tokens": 75
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {
+        "entry": 15
+      },
+      "thought": "The recent changes show a config_changed event related to the CRM API token. This suggests a configuration issue rather than a failure in the CRM itself. The runbook search for 'crm_api_token' did not yield a relevant section. Next, I will check the DLQ entries for the CRM system to see if there are any errors related to the API token.",
+      "tool": "dlq_show"
+    },
+    "input_tokens": 1451,
+    "output_tokens": 104
+  }
+}

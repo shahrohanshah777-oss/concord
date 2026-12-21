@@ -1,0 +1,16 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {
+        "entry": 16
+      },
+      "thought": "Check the DLQ entry for the second failed attempt to see if it has a different error or context that might indicate the cause.",
+      "tool": "dlq_show"
+    },
+    "input_tokens": 1938,
+    "output_tokens": 58
+  }
+}

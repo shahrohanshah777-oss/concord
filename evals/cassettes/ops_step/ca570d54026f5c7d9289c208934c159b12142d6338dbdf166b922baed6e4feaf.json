@@ -1,0 +1,16 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {
+        "query": "config_changed wordpress_shared_secret"
+      },
+      "thought": "The DLQ entries show failed attempts to WordPress with a 401 error, indicating a bad signature. The recent_changes result shows a config_changed event related to the WordPress shared secret. I need to check if the shared secret has changed and if so, what the impact is.",
+      "tool": "runbook_search"
+    },
+    "input_tokens": 1280,
+    "output_tokens": 92
+  }
+}

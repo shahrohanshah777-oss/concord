@@ -1,0 +1,52 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Verify the WordPress shared secret configuration and ensure it matches the expected value.",
+            "kind": "needs_fix"
+          },
+          "affected_deals": [],
+          "affected_entries": [
+            5,
+            6,
+            7
+          ],
+          "cause": "target-auth-failing",
+          "evidence": [
+            {
+              "quote": "PUT answered 401: {\"code\":\"concord_error\",\"message\":\"bad signature\"}",
+              "step": 1
+            },
+            {
+              "quote": "PUT answered 401: {\"code\":\"concord_error\",\"message\":\"bad signature\"}",
+              "step": 2
+            },
+            {
+              "quote": "PUT answered 401: {\"code\":\"concord_error\",\"message\":\"bad signature\"}",
+              "step": 3
+            },
+            {
+              "quote": "PUT answered 401: {\"code\":\"concord_error\",\"message\":\"bad signature\"}",
+              "step": 4
+            },
+            {
+              "quote": "blocked_for_seconds: null, breaker: \"closed\", failures: 0, system: \"wordpress\"",
+              "step": 9
+            }
+          ],
+          "explanation": "The writes to the WordPress system are failing with a 401 Unauthorized error, indicating that authentication is failing."
+        }
+      ],
+      "escalation_reason": "The evidence is clear, but the cause is not fully understood. The operator should check the WordPress shared secret configuration and ensure it matches the expected value.",
+      "outcome": "diagnosed",
+      "summary": "The operator reported that changes stopped reaching WordPress this morning. The tool results indicate that all writes to the WordPress system are failing with a 401 Unauthorized error, which is consistent with the 'target-auth-failing' cause."
+    },
+    "input_tokens": 3526,
+    "output_tokens": 400
+  }
+}

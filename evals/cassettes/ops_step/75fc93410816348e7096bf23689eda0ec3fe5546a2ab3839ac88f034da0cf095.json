@@ -1,0 +1,14 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {},
+      "thought": "Checked the DLQ and found no open entries, and the lists subscription failed with a 400 error. Next, I will look at the recent changes to see if there were any relevant events.",
+      "tool": "recent_changes"
+    },
+    "input_tokens": 932,
+    "output_tokens": 62
+  }
+}

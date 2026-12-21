@@ -1,0 +1,16 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {
+        "name": "dlq_open"
+      },
+      "thought": "I will start by checking the DLQ entries to see if there are any 5xx error entries that might be relevant to the 5xx errors seen in the logs. I will look at the DLQ entries with the dlq_list tool.",
+      "tool": "dlq_list"
+    },
+    "input_tokens": 746,
+    "output_tokens": 83
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Review the CRM records for any recent changes or issues that might have led to the invalid ZIP codes.",
+            "kind": "needs_fix"
+          },
+          "affected_deals": [
+            "34ebd923-a0d0-458b-935d-991595ca629b",
+            "24b1d305-c044-47c7-b0dc-2eee32d6c87e"
+          ],
+          "affected_entries": [
+            22,
+            23
+          ],
+          "cause": "source-record-invalid",
+          "evidence": [
+            {
+              "quote": "PUT answered 422: {\"code\":\"concord_error\",\"message\":\"Invalid parameter(s): zip must be a 5-digit ZIP code.\"}",
+              "step": 1
+            },
+            {
+              "quote": "PUT answered 422: {\"code\":\"concord_error\",\"message\":\"Invalid parameter(s): zip must be a 5-digit ZIP code.\"}",
+              "step": 2
+            }
+          ],
+          "explanation": "The 422 error indicates that the ZIP code provided is invalid, specifically requiring a 5-digit ZIP code."
+        }
+      ],
+      "escalation_reason": "The evidence is clear, but the exact cause of the invalid ZIP codes is unclear. The operator should check the CRM records for any recent changes or issues that might have led to these invalid ZIP codes.",
+      "outcome": "diagnosed",
+      "summary": "The issue seems to be caused by invalid parameters in the ZIP code for the deals, resulting in a 422 error."
+    },
+    "input_tokens": 1805,
+    "output_tokens": 372
+  }
+}

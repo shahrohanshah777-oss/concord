@@ -1,0 +1,40 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Investigate the CRM system logs for more details on why the `asking_price` field is being set to 0.",
+            "kind": "needs_fix"
+          },
+          "affected_deals": [
+            "422f61fc-1047-402c-80d2-55ba797b97bb"
+          ],
+          "affected_entries": [
+            28
+          ],
+          "cause": "source-record-invalid",
+          "evidence": [
+            {
+              "quote": "asking_price: Input should be greater than 0",
+              "step": 1
+            },
+            {
+              "quote": "error: asking_price: Input should be greater than 0",
+              "step": 5
+            }
+          ],
+          "explanation": "The CRM system is likely rejecting the write due to a validation error, setting the `asking_price` field to 0."
+        }
+      ],
+      "escalation_reason": "The evidence is clear, but the cause is not fully understood. The operator should check the CRM system logs for more details on why the `asking_price` field is being set to 0.",
+      "outcome": "diagnosed",
+      "summary": "The issue is likely due to a validation error in the CRM system, preventing the deal from syncing. The error message indicates that the `asking_price` field should be greater than 0."
+    },
+    "input_tokens": 2028,
+    "output_tokens": 311
+  }
+}

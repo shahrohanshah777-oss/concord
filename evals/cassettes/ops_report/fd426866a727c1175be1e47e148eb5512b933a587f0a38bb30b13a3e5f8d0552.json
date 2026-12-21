@@ -1,0 +1,44 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Replay the DLQ entries to ensure they are written with the correct shared secret for WordPress.",
+            "kind": "replay"
+          },
+          "affected_deals": [],
+          "affected_entries": [
+            5,
+            6,
+            7
+          ],
+          "cause": "target-auth-failing",
+          "evidence": [
+            {
+              "quote": "PUT answered 401: {\"code\":\"concord_error\",\"message\":\"bad signature\"}",
+              "step": 1
+            },
+            {
+              "quote": "PUT answered 401: {\"code\":\"concord_error\",\"message\":\"bad signature\"}",
+              "step": 1
+            },
+            {
+              "quote": "PUT answered 401: {\"code\":\"concord_error\",\"message\":\"bad signature\"}",
+              "step": 1
+            }
+          ],
+          "explanation": "The 401 error indicates that the shared secret for WordPress was not correctly configured, leading to the inability to write to the WordPress system."
+        }
+      ],
+      "escalation_reason": "The evidence is clear, but the runbook does not provide a clear solution. The shared secret might have changed, but the runbook does not specify how to fix this.",
+      "outcome": "diagnosed",
+      "summary": "The changes to WordPress stopped reaching due to a 401 error, indicating a bad signature issue. The DLQ contains entries with the same error, suggesting a configuration change affecting the shared secret for WordPress."
+    },
+    "input_tokens": 2235,
+    "output_tokens": 336
+  }
+}

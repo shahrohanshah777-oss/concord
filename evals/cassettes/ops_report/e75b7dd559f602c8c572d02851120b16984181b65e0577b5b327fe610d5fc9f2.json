@@ -1,0 +1,42 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Investigate the logs for more details on the 500 error and determine the root cause.",
+            "kind": "none"
+          },
+          "affected_deals": [],
+          "affected_entries": [
+            34
+          ],
+          "cause": "transient-errors",
+          "evidence": [
+            {
+              "quote": "GET answered 500: {\"error\":{\"code\":\"generalException\",\"message\":\"The request could not be completed.\",\"innerError\":{\"date\":\"2026-12-21T05:50:18\",\"request-id\":\"e4b2fe2c-a2af-4011-8ba0-15a7e2d3c25b\"}}",
+              "step": 1
+            },
+            {
+              "quote": "GET answered 500: {\"error\":{\"code\":\"generalException\",\"message\":\"The request could not be completed.\",\"innerError\":{\"date\":\"2026-12-21T05:50:16\",\"request-id\":\"9a42ff77-4fb9-450a-b4fe-d13489d8addf\"}}",
+              "step": 2
+            },
+            {
+              "quote": "GET answered 500: {\"error\":{\"code\":\"generalException\",\"message\":\"The request could not be completed.\",\"innerError\":{\"date\":\"2026-12-21T05:50:16\",\"request-id\":\"bc342b6e-c538-4eb7-a802-c02ab6e0a4f0\"}}",
+              "step": 2
+            }
+          ],
+          "explanation": "The DLQ entries are caused by a 500 error, indicating a general exception that prevents the request from being completed. This is a transient error, and the operator should investigate further to understand the root cause."
+        }
+      ],
+      "escalation_reason": "The evidence is clear, but the cause is not immediately obvious. The operator should check the logs for more details or consult with a more experienced team member.",
+      "outcome": "diagnosed",
+      "summary": "The DLQ entries are caused by a series of failed writes to Microsoft Lists, with the most recent entry showing a 500 error."
+    },
+    "input_tokens": 2824,
+    "output_tokens": 527
+  }
+}

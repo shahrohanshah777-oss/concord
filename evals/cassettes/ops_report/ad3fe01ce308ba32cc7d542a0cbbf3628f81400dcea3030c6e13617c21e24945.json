@@ -1,0 +1,36 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Replay the failed subscription renewal to ensure the subscription is renewed and the webhooks are restored.",
+            "kind": "replay"
+          },
+          "affected_deals": [],
+          "affected_entries": [],
+          "cause": "subscription-renewal-failing",
+          "evidence": [
+            {
+              "quote": "Error: None isn't a deal id; deal ids are UUIDs",
+              "step": 1
+            },
+            {
+              "quote": "**Seen as:** `lists_subscription_failed` in the audit log, and no webhooks from Microsoft Lists for a long time while people keep editing items.",
+              "step": 6
+            }
+          ],
+          "explanation": "The subscription renewal is failing, indicated by the `lists_subscription_failed` in the audit log and the lack of webhooks from Microsoft Lists."
+        }
+      ],
+      "escalation_reason": "The evidence is clear: the subscription renewal is failing, but the reason is unclear. The operator should check the subscription renewal logs and ensure the Lists token is still valid and the subscription endpoint is reachable.",
+      "outcome": "diagnosed",
+      "summary": "The operator's issue with rising sync lag is likely due to a subscription renewal failure, as indicated by the `lists_subscription_failed` in the audit log and the lack of webhooks from Microsoft Lists."
+    },
+    "input_tokens": 1299,
+    "output_tokens": 301
+  }
+}

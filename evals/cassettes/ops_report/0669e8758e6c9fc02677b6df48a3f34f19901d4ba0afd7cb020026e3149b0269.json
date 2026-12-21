@@ -1,0 +1,32 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Replay the DLQ entry to attempt the write again after fixing the cause in Microsoft Lists.",
+            "kind": "replay"
+          },
+          "affected_deals": [],
+          "affected_entries": [],
+          "cause": "target-rejects-writes",
+          "evidence": [
+            {
+              "quote": "POST answered 400: {\"error\":{\"code\":\"ValidationError\",\"message\":\"Subscription validation request failed: the endpoint answered 404.\",\"innerError\":{\"date\":\"2026-12-21T05:52:21\",\"request-id\":\"c7a85060-27c9-4303-9a25-ea701b12278a\"}}}",
+              "step": 2
+            }
+          ],
+          "explanation": "The subscription to Microsoft Lists is failing with a 400 error, indicating a validation issue. The DLQ is empty, and no other issues are apparent."
+        }
+      ],
+      "escalation_reason": "The evidence is clear, but the cause is not fully understood. The operator should check the validation message and the planned write in `concord dlq show` to understand the issue better.",
+      "outcome": "diagnosed",
+      "summary": "The subscription to Microsoft Lists is failing with a 400 error, indicating a validation issue. The DLQ is empty, and no other issues are apparent."
+    },
+    "input_tokens": 1561,
+    "output_tokens": 332
+  }
+}

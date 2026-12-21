@@ -1,0 +1,46 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "No action is needed as the price edits have already been restored.",
+            "kind": "none"
+          },
+          "affected_deals": [
+            "2319344e-50cf-435a-894c-91dd8b9a6665"
+          ],
+          "affected_entries": [
+            1955,
+            1956,
+            1957
+          ],
+          "cause": "ownership-conflict",
+          "evidence": [
+            {
+              "quote": "fields\": {\"asking_price\": {\"kept\": 45000000, \"rejected\": 40500000}}",
+              "step": 1955
+            },
+            {
+              "quote": "fields\": {\"asking_price\": {\"kept\": 45000000, \"rejected\": 65400000}}",
+              "step": 1956
+            },
+            {
+              "quote": "fields\": {\"asking_price\": {\"kept\": 45000000, \"rejected\": 40500000}}",
+              "step": 1957
+            }
+          ],
+          "explanation": "The deal experienced two conflicting writes, with the asking price being changed back to the original value of 45000000. This could have caused the price edits to disappear."
+        }
+      ],
+      "escalation_reason": "The evidence is thin. The operator should check if there are any recent changes to the CRM, Lists, or WordPress settings that might have caused the price edits to be overwritten.",
+      "outcome": "diagnosed",
+      "summary": "The operator reported that price edits on deal 2319344e-50cf-435a-894c-91dd8b9a6665 disappeared. The results show no DLQ entries, no open DLQ, and no recent writes to the CRM, Lists, or WordPress systems. There are no signs of transient errors, ownership conflicts, or subscription renewal failures. The audit log shows two conflicting writes to the deal, with the asking price being changed back to 45000000."
+    },
+    "input_tokens": 2899,
+    "output_tokens": 507
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {
+        "entry": 34
+      },
+      "thought": "I have identified a DLQ entry with a status code 500 error. The next step is to look at the DLQ entry in full to understand the context and find related entries.",
+      "tool": "dlq_show"
+    },
+    "input_tokens": 955,
+    "output_tokens": 71
+  }
+}

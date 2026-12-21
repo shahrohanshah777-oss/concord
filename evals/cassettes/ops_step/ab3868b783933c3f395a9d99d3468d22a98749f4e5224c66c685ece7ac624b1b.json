@@ -1,0 +1,17 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {
+        "name": "dlq_open",
+        "query": "system:CRM"
+      },
+      "thought": "I will start by checking the DLQ (Dead Letter Queue) entries to see if there are any related to the CRM system that might be causing issues.",
+      "tool": "dlq_list"
+    },
+    "input_tokens": 741,
+    "output_tokens": 73
+  }
+}

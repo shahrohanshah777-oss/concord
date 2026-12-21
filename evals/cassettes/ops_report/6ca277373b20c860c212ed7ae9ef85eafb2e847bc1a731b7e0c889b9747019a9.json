@@ -1,0 +1,38 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Investigate the CRM system for any changes or issues that might have caused the invalid `asking_price` value.",
+            "kind": "needs_fix"
+          },
+          "affected_deals": [],
+          "affected_entries": [
+            28
+          ],
+          "cause": "source-record-invalid",
+          "evidence": [
+            {
+              "quote": "asking_price: Input should be greater than 0",
+              "step": 1
+            },
+            {
+              "quote": "error: asking_price: Input should be greater than 0",
+              "step": 2
+            }
+          ],
+          "explanation": "The CRM system is failing to write due to an invalid `asking_price` value, as indicated by the error message in the DLQ entry."
+        }
+      ],
+      "escalation_reason": "The cause is unclear, but the CRM system is the only system mentioned in the results. The operator should check the CRM system for any issues or changes that might have caused this error.",
+      "outcome": "diagnosed",
+      "summary": "The issue appears to be caused by a record in the CRM system having an invalid `asking_price` value, which is preventing the deals from syncing."
+    },
+    "input_tokens": 2241,
+    "output_tokens": 269
+  }
+}

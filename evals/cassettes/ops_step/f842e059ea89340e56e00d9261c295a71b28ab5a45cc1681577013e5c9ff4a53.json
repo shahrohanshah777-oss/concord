@@ -1,0 +1,14 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {},
+      "thought": "The DLQ entry shows a failed write to Microsoft Lists with a 500 error. I need to look at the most recent changes and check the DLQ entries to find the cause.",
+      "tool": "recent_changes"
+    },
+    "input_tokens": 1784,
+    "output_tokens": 60
+  }
+}

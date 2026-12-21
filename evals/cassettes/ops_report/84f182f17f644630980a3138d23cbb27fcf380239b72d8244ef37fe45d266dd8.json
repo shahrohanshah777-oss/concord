@@ -1,0 +1,46 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Verify the addresses and ZIP codes of the affected deals and correct any invalid entries.",
+            "kind": "needs_fix"
+          },
+          "affected_deals": [
+            "34ebd923-a0d0-458b-935d-991595ca629b",
+            "24b1d305-c044-47c7-b0dc-2eee32d6c87e"
+          ],
+          "affected_entries": [
+            22,
+            23
+          ],
+          "cause": "target-rejects-writes",
+          "evidence": [
+            {
+              "quote": "PUT answered 422: {\"code\":\"concord_error\",\"message\":\"Invalid parameter(s): zip must be a 5-digit ZIP code.\"}",
+              "step": 1
+            },
+            {
+              "quote": "PUT answered 422: {\"code\":\"concord_error\",\"message\":\"Invalid parameter(s): zip must be a 5-digit ZIP code.\"}",
+              "step": 2
+            },
+            {
+              "quote": "PUT answered 422: {\"code\":\"concord_error\",\"message\":\"Invalid parameter(s): zip must be a 5-digit ZIP code.\"}",
+              "step": 3
+            }
+          ],
+          "explanation": "The error messages indicate that the ZIP codes in the addresses are invalid. This is causing the 422 errors."
+        }
+      ],
+      "escalation_reason": "The evidence is clear, but the exact cause is not fully understood. The operator should check the addresses and ZIP codes of the affected deals.",
+      "outcome": "diagnosed",
+      "summary": "The issue is caused by invalid ZIP codes in the address fields of the deals, resulting in 422 errors from the WordPress system."
+    },
+    "input_tokens": 2952,
+    "output_tokens": 411
+  }
+}

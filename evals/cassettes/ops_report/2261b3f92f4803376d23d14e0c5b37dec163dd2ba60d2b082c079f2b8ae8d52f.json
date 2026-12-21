@@ -1,0 +1,32 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "The deal does not exist in the system, and there is nothing to fix.",
+            "kind": "none"
+          },
+          "affected_deals": [],
+          "affected_entries": [],
+          "cause": "target-unreachable",
+          "evidence": [
+            {
+              "quote": "There is no deal 2fbd8ecc-3a3f-452f-9f17-6559f580fa91.",
+              "step": 3
+            }
+          ],
+          "explanation": "The deal does not exist in the system, and there are no DLQ entries or settings changes to explain why the deal is not reaching the website."
+        }
+      ],
+      "escalation_reason": "The evidence is thin. The deal does not exist, and there are no DLQ entries or settings changes to explain why the deal is not reaching the website.",
+      "outcome": "diagnosed",
+      "summary": "The DLQ is empty, and no changes to Concord's settings are recorded. The deal 2fbd8ecc-3a3f-452f-9f17-6559f580fa91 does not exist in the system."
+    },
+    "input_tokens": 1168,
+    "output_tokens": 281
+  }
+}

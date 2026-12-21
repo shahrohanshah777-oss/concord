@@ -1,0 +1,14 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {},
+      "thought": "Checked the DLQ and found a single write attempt that failed with a connection refused error. Next, I will look at recent changes to see if there were any system updates or configuration changes that might have caused this.",
+      "tool": "recent_changes"
+    },
+    "input_tokens": 884,
+    "output_tokens": 64
+  }
+}

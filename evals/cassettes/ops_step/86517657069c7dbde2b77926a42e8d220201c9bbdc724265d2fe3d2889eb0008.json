@@ -1,0 +1,16 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {
+        "entry": 31
+      },
+      "thought": "I have identified a DLQ entry with a specific error. I will now look at the full details of this entry to understand the context.",
+      "tool": "dlq_show"
+    },
+    "input_tokens": 872,
+    "output_tokens": 60
+  }
+}

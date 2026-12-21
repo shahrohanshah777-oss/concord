@@ -1,0 +1,16 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {
+        "name": "dlq_open"
+      },
+      "thought": "I need to check the DLQ entries to see if there are any issues related to deal 2fbd8ecc-3a3f-452f-9f17-6559f580fa91. I will start with the dlq_list tool to find any open DLQ entries.",
+      "tool": "dlq_list"
+    },
+    "input_tokens": 769,
+    "output_tokens": 102
+  }
+}

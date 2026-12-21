@@ -1,0 +1,16 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {
+        "name": "dlq_open"
+      },
+      "thought": "I will start by checking the DLQ entries to see if there are any open entries that might be causing the sync lag. I will look at the oldest one first.",
+      "tool": "dlq_list"
+    },
+    "input_tokens": 738,
+    "output_tokens": 67
+  }
+}

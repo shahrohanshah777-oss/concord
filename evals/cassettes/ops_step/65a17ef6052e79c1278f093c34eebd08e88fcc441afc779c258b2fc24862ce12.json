@@ -1,0 +1,14 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {},
+      "thought": "At step 3, I need to check the DLQ entries to find the root cause of the 500 errors. I will start by looking at the DLQ entries for the system 'lists' that showed errors in the last hour.",
+      "tool": "dlq_list"
+    },
+    "input_tokens": 981,
+    "output_tokens": 72
+  }
+}

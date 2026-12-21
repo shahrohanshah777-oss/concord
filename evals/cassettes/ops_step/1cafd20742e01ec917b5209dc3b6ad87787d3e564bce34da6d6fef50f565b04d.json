@@ -1,0 +1,17 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {
+        "name": "dlq_open",
+        "query": "system='CRM' AND status='500' AND text LIKE '%2319344e-50cf-435a-894c-91dd8b9a6665%'"
+      },
+      "thought": "I will start by checking the DLQ entries to see if there are any related to deal 2319344e-50cf-435a-894c-91dd8b9a6665. This will help identify if there are any issues that could be causing the price edits to disappear.",
+      "tool": "dlq_list"
+    },
+    "input_tokens": 776,
+    "output_tokens": 162
+  }
+}

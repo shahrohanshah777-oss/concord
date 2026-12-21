@@ -1,0 +1,14 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {},
+      "thought": "I need to check the DLQ entries to see if there are any issues that could be related to the lists subscription failure.",
+      "tool": "dlq_list"
+    },
+    "input_tokens": 1082,
+    "output_tokens": 47
+  }
+}

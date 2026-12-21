@@ -1,0 +1,17 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {
+        "name": "dlq_open",
+        "query": "system:Microsoft Lists"
+      },
+      "thought": "I will start by checking the DLQ entries to see which systems and statuses are failing writes to Microsoft Lists. This will help identify the root cause.",
+      "tool": "dlq_list"
+    },
+    "input_tokens": 745,
+    "output_tokens": 73
+  }
+}

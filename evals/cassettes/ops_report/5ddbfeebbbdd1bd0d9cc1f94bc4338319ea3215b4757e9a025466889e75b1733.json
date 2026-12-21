@@ -1,0 +1,38 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "No action is needed as the negative price is not allowed and the error is being handled correctly by the system.",
+            "kind": "none"
+          },
+          "affected_deals": [],
+          "affected_entries": [
+            31
+          ],
+          "cause": "source-record-invalid",
+          "evidence": [
+            {
+              "quote": "asking_price: Input should be greater than 0",
+              "step": 1
+            },
+            {
+              "quote": "asking_price: Input should be greater than 0",
+              "step": 2
+            }
+          ],
+          "explanation": "The CRM is sending a job to the DLQ with an error message indicating that the asking price is negative, which is not allowed. This error is causing the DLQ to fill up."
+        }
+      ],
+      "escalation_reason": "The cause is unclear, and further investigation is needed to understand why the negative price is being recorded.",
+      "outcome": "diagnosed",
+      "summary": "The DLQ contains an entry with an error related to a negative asking price, which is causing the issue."
+    },
+    "input_tokens": 2271,
+    "output_tokens": 252
+  }
+}

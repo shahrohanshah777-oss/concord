@@ -1,0 +1,16 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {
+        "entry": null
+      },
+      "thought": "Since the DLQ is empty and no recent changes were found, I need to check the DLQ entries in detail to find the root cause of the 500 errors. I will start by looking at the most recent DLQ entries.",
+      "tool": "dlq_show"
+    },
+    "input_tokens": 1064,
+    "output_tokens": 79
+  }
+}

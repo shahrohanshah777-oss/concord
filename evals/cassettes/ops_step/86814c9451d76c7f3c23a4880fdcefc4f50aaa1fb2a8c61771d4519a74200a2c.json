@@ -1,0 +1,16 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {
+        "query": "crm"
+      },
+      "thought": "Since the DLQ is empty and there were no recent changes to Concord's settings, I need to check for any recent changes in the systems that might be related to the deal. I will look at the recent changes in the CRM system.",
+      "tool": "recent_changes"
+    },
+    "input_tokens": 852,
+    "output_tokens": 78
+  }
+}

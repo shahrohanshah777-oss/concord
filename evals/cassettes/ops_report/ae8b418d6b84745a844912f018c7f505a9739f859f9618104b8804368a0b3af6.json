@@ -1,0 +1,72 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "The CRM's search is down, and there are no signs of issues with the CRM's write operations. The DLQ is empty, suggesting no write failures. The issue is likely external to Concord and the CRM.",
+            "kind": "none"
+          },
+          "affected_deals": [],
+          "affected_entries": [],
+          "cause": "source-record-invalid",
+          "evidence": [
+            {
+              "quote": "The DLQ is empty.",
+              "step": 1
+            },
+            {
+              "quote": "dlq_open: no rows.",
+              "step": 2
+            },
+            {
+              "quote": "attempts_last_hour: no rows.",
+              "step": 3
+            },
+            {
+              "quote": "[{",
+              "step": 4
+            },
+            {
+              "quote": "backlog: no rows.",
+              "step": 5
+            },
+            {
+              "quote": "[{",
+              "step": 6
+            },
+            {
+              "quote": "[{",
+              "step": 7
+            },
+            {
+              "quote": "[{",
+              "step": 8
+            },
+            {
+              "quote": "[{",
+              "step": 9
+            },
+            {
+              "quote": "[{",
+              "step": 10
+            },
+            {
+              "quote": "No changes to Concord's settings are recorded.",
+              "step": 11
+            }
+          ],
+          "explanation": "The CRM's search is down, and there are no signs of issues with the CRM's write operations. The DLQ is empty, suggesting no write failures."
+        }
+      ],
+      "escalation_reason": "The evidence is clear: the CRM's search is down, and there are no signs of issues with the CRM's write operations. The DLQ is empty, suggesting no write failures.",
+      "outcome": "diagnosed",
+      "summary": "The CRM's search is down, and the DLQ is empty, indicating no issues with the CRM's write operations."
+    },
+    "input_tokens": 1565,
+    "output_tokens": 438
+  }
+}

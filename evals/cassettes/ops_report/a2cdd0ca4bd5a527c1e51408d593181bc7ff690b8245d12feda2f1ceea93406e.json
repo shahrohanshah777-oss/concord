@@ -1,0 +1,92 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Verify the deal ID and ensure the deal is correctly created in the CRM system.",
+            "kind": "none"
+          },
+          "affected_deals": [],
+          "affected_entries": [],
+          "cause": "target-auth-failing",
+          "evidence": [
+            {
+              "quote": "There is no deal 2fbd8ecc-3a3f-452f-9f17-6559f580fa91.",
+              "step": 12
+            }
+          ],
+          "explanation": "The deal does not exist in Concord's database, so it cannot have reached the website."
+        },
+        {
+          "action": {
+            "fix": "Verify if the deal has been created and sent to the CRM system, and ensure the CRM system is functioning correctly.",
+            "kind": "none"
+          },
+          "affected_deals": [],
+          "affected_entries": [],
+          "cause": "source-record-invalid",
+          "evidence": [
+            {
+              "quote": "The DLQ is empty.",
+              "step": 1
+            },
+            {
+              "quote": "dlq_open: no rows.",
+              "step": 2
+            },
+            {
+              "quote": "attempts_last_hour: no rows.",
+              "step": 3
+            },
+            {
+              "quote": "[{",
+              "step": 4
+            },
+            {
+              "quote": "backlog: no rows.",
+              "step": 5
+            },
+            {
+              "quote": "attempts_last_hour: no rows.",
+              "step": 6
+            },
+            {
+              "quote": "webhooks: no rows.",
+              "step": 7
+            },
+            {
+              "quote": "lists_subscription: no rows.",
+              "step": 8
+            },
+            {
+              "quote": "reconciliation: no rows.",
+              "step": 9
+            },
+            {
+              "quote": "conflicts_last_day: no rows.",
+              "step": 10
+            },
+            {
+              "quote": "No changes to Concord's settings are recorded.",
+              "step": 11
+            },
+            {
+              "quote": "No audit records match.",
+              "step": 13
+            }
+          ],
+          "explanation": "The DLQ is empty, and there are no relevant metrics indicating any issues with the target systems."
+        }
+      ],
+      "escalation_reason": "The operator should check if the deal ID is correct and if the deal has been created in the CRM system.",
+      "outcome": "diagnosed",
+      "summary": "The deal 2fbd8ecc-3a3f-452f-9f17-6559f580fa91 does not exist in Concord's database, and there are no relevant DLQ entries or metrics indicating why the deal has not reached the website."
+    },
+    "input_tokens": 1749,
+    "output_tokens": 639
+  }
+}

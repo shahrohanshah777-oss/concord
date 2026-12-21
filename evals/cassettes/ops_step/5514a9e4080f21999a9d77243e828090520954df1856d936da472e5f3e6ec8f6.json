@@ -1,0 +1,17 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {
+        "name": "attempts_last_hour",
+        "query": "error_code:5xx"
+      },
+      "thought": "Since the DLQ is empty, I need to look at the metrics to see if there are any failed attempts or backlog issues that could be causing the 5xx errors.",
+      "tool": "metrics_query"
+    },
+    "input_tokens": 767,
+    "output_tokens": 79
+  }
+}

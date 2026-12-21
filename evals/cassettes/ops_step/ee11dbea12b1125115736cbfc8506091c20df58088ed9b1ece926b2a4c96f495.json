@@ -1,0 +1,16 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {
+        "entry": null
+      },
+      "thought": "The DLQ is empty and there are no recent changes or failed lists subscription attempts. The last lists subscription failure occurred at the same time. I need to check the details of this failure to understand the cause.",
+      "tool": "dlq_show"
+    },
+    "input_tokens": 1055,
+    "output_tokens": 72
+  }
+}

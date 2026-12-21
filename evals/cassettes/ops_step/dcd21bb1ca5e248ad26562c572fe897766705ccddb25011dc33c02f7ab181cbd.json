@@ -1,0 +1,14 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {},
+      "thought": "I've found a DLQ entry related to a deal with an error about the asking_price field. I'll check the recent changes to see if there were any system updates that might have caused this.",
+      "tool": "recent_changes"
+    },
+    "input_tokens": 869,
+    "output_tokens": 61
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Replay the write operations to the CRM, Microsoft Lists, and WordPress to ensure the price edit is applied correctly.",
+            "kind": "replay"
+          },
+          "affected_deals": [
+            "2319344e-50cf-435a-894c-91dd8b9a6665"
+          ],
+          "affected_entries": [],
+          "cause": "transient-errors",
+          "evidence": [
+            {
+              "quote": "The DLQ is empty. The deal status shows the price edit is still present.",
+              "step": 5
+            }
+          ],
+          "explanation": "The DLQ is empty, indicating no write operations were blocked or failed. The deal status shows the price edit is still present, suggesting the issue might be related to the CRM, Microsoft Lists, or WordPress."
+        }
+      ],
+      "escalation_reason": "The evidence is thin. The DLQ is empty, and the deal status shows the price edit is still there. The operator should check if the CRM, Microsoft Lists, and WordPress are functioning correctly and if there are any recent changes to the settings.",
+      "outcome": "diagnosed",
+      "summary": "The DLQ is empty, and there are no recent changes to Concord's settings or deal status. The price edit on deal 2319344e-50cf-435a-894c-91dd8b9a6665 is still present in the system."
+    },
+    "input_tokens": 1432,
+    "output_tokens": 344
+  }
+}

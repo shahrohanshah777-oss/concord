@@ -1,0 +1,34 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Wait for the throttle to clear and the system to resume normal operations.",
+            "kind": "wait"
+          },
+          "affected_deals": [],
+          "affected_entries": [
+            1
+          ],
+          "cause": "target-throttling",
+          "evidence": [
+            {
+              "quote": "Retry-After: 10",
+              "step": 3
+            }
+          ],
+          "explanation": "The DLQ contains a single entry with a 429 status code, indicating that the target system (lists) is throttling writes. This throttling is causing the sync lag."
+        }
+      ],
+      "escalation_reason": "The evidence is clear, but the runbook does not specify a clear course of action for this specific throttling issue.",
+      "outcome": "diagnosed",
+      "summary": "The operator's issue with rising sync lag is likely due to a throttling issue with the target system (lists)."
+    },
+    "input_tokens": 1649,
+    "output_tokens": 218
+  }
+}

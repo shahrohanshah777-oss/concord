@@ -1,0 +1,32 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Check the logs for more details on why the subscription validation request failed with a 404 response.",
+            "kind": "needs_fix"
+          },
+          "affected_deals": [],
+          "affected_entries": [],
+          "cause": "subscription-renewal-failing",
+          "evidence": [
+            {
+              "quote": "POST answered 400: {\"error\":{\"code\":\"ValidationError\",\"message\":\"Subscription validation request failed: the endpoint answered 404.\",\"innerError\":{\"date\":\"2026-12-21T05:52:21\",\"request-id\":\"c7a85060-27c9-4303-9a25-ea701b12278a\"}}",
+              "step": 8
+            }
+          ],
+          "explanation": "The subscription to Microsoft Lists is failing with a 400 error, indicating that the validation request failed with a 404 response."
+        }
+      ],
+      "escalation_reason": "The evidence is clear: the subscription to Microsoft Lists is failing with a 400 error. The operator should check the logs for more details.",
+      "outcome": "diagnosed",
+      "summary": "The subscription to Microsoft Lists is failing, and the operator should check the logs for more details."
+    },
+    "input_tokens": 1801,
+    "output_tokens": 307
+  }
+}

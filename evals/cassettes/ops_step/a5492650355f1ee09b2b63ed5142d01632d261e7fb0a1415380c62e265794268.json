@@ -1,0 +1,16 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {
+        "name": "dlq_open"
+      },
+      "thought": "I will start by checking the DLQ entries to see if there are any errors related to the failed updates. This will give us an idea of what might be causing the listings not to update on the website.",
+      "tool": "dlq_list"
+    },
+    "input_tokens": 739,
+    "output_tokens": 75
+  }
+}

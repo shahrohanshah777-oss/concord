@@ -1,0 +1,17 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {
+        "name": "dlq_open",
+        "query": "system:Lists"
+      },
+      "thought": "I will start by checking the DLQ entries to see if there are any issues related to the Lists subscription. I will look at the DLQ_open query to find any open DLQ entries involving the Lists system.",
+      "tool": "dlq_list"
+    },
+    "input_tokens": 734,
+    "output_tokens": 85
+  }
+}

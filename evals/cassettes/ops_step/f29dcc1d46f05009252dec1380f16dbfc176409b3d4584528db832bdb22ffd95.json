@@ -1,0 +1,16 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {
+        "entry": 28
+      },
+      "thought": "The last result showed an error related to the asking_price field in the CRM system. I will check the DLQ entries in full to see if there are any other issues.",
+      "tool": "dlq_show"
+    },
+    "input_tokens": 1385,
+    "output_tokens": 67
+  }
+}

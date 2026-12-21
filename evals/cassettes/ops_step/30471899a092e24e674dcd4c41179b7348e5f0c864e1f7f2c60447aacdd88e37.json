@@ -1,0 +1,16 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {
+        "query": "crm_api_token"
+      },
+      "thought": "Checked the DLQ entries and found two CRM API authentication failures. The recent_changes result shows a config_changed event, but no changes to CRM API token. The next step is to look at the CRM API token setting in the runbook to understand if it was recently changed or if there are any other issues related to API authentication.",
+      "tool": "runbook_search"
+    },
+    "input_tokens": 1189,
+    "output_tokens": 99
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {
+        "name": "dlq_open"
+      },
+      "thought": "I will start by checking the DLQ entries to see if there are any open entries related to the syncing issues. This will help identify if there are any specific errors that occurred during the syncing process.",
+      "tool": "dlq_list"
+    },
+    "input_tokens": 742,
+    "output_tokens": 73
+  }
+}

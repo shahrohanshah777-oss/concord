@@ -1,0 +1,14 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {},
+      "thought": "I need to look at the most recent failed writes to Microsoft Lists to understand the context and cause. I will use the recent_changes tool to find the most recent changes.",
+      "tool": "recent_changes"
+    },
+    "input_tokens": 1701,
+    "output_tokens": 55
+  }
+}

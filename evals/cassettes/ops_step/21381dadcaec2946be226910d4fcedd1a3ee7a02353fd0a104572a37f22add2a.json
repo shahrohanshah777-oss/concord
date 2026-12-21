@@ -1,0 +1,17 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {
+        "name": "attempts_last_hour",
+        "query": "attempts_last_hour"
+      },
+      "thought": "Since the DLQ is empty, the next step is to check the metrics to see if there are any issues that might be causing the sync lag.",
+      "tool": "metrics_query"
+    },
+    "input_tokens": 759,
+    "output_tokens": 73
+  }
+}

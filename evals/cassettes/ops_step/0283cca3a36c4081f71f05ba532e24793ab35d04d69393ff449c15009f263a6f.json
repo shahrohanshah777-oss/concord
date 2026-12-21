@@ -1,0 +1,16 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {
+        "entry": 22
+      },
+      "thought": "The last result showed two entries in the DLQ with a 422 error related to an invalid ZIP code. I will now look at these entries in full to see if they have any additional details.",
+      "tool": "dlq_show"
+    },
+    "input_tokens": 1049,
+    "output_tokens": 74
+  }
+}

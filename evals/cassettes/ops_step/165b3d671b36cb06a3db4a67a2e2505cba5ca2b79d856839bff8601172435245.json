@@ -1,0 +1,16 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {
+        "name": "lists_subscription"
+      },
+      "thought": "Since the DLQ is empty, I need to check the metrics to see if there are any issues with the Lists subscription. I'll start with the lists_subscription metric.",
+      "tool": "metrics_query"
+    },
+    "input_tokens": 755,
+    "output_tokens": 65
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {
+        "query": "Lists subscription"
+      },
+      "thought": "The DLQ is empty and there are no recent changes to settings or deals. The backlog is only in the Lists system, which is a concern. I will check the recent changes to the Lists subscription to see if there are any issues.",
+      "tool": "runbook_search"
+    },
+    "input_tokens": 900,
+    "output_tokens": 80
+  }
+}

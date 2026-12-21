@@ -1,0 +1,16 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {
+        "action": "crm_down"
+      },
+      "thought": "At step 4, I have checked that the DLQ is empty and there have been no recent changes to Concord's settings. The next step is to look at the recent changes to the CRM system to see if it might be experiencing issues that could affect Concord.",
+      "tool": "audit_log_search"
+    },
+    "input_tokens": 817,
+    "output_tokens": 85
+  }
+}

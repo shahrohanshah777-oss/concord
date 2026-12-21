@@ -1,0 +1,16 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {
+        "name": "dlq_open"
+      },
+      "thought": "I will start by checking the DLQ entries that are open and have the same status, as these likely have similar causes. I will then look at one of these entries in full to understand the issue better.",
+      "tool": "dlq_list"
+    },
+    "input_tokens": 744,
+    "output_tokens": 75
+  }
+}

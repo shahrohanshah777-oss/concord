@@ -1,0 +1,52 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "The CRM's search is down, and there are no signs of issues in Concord's logs or settings. The CRM's search issue is likely an external problem, and Concord is functioning as designed.",
+            "kind": "none"
+          },
+          "affected_deals": [],
+          "affected_entries": [],
+          "cause": "transient-errors",
+          "evidence": [
+            {
+              "quote": "The DLQ is empty.",
+              "step": 1
+            },
+            {
+              "quote": "No changes to Concord's settings are recorded.",
+              "step": 2
+            },
+            {
+              "quote": "No changes to Concord's settings are recorded.",
+              "step": 3
+            },
+            {
+              "quote": "No audit records match.",
+              "step": 4
+            },
+            {
+              "quote": "No changes to Concord's settings are recorded.",
+              "step": 5
+            },
+            {
+              "quote": "The DLQ is empty.",
+              "step": 6
+            }
+          ],
+          "explanation": "The CRM's search is down, and there are no signs of issues in Concord's logs or settings."
+        }
+      ],
+      "escalation_reason": "The evidence is thin. It's not clear what is causing the CRM's search to be down, and there are no obvious signs of issues in Concord's logs or settings.",
+      "outcome": "diagnosed",
+      "summary": "The CRM's search is down, and there are no signs of issues in Concord's logs or settings that could be causing this problem."
+    },
+    "input_tokens": 1075,
+    "output_tokens": 354
+  }
+}
