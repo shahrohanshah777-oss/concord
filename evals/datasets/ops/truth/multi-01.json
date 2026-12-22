@@ -1,0 +1,38 @@
+{
+ "causes": [
+  {
+   "action": "needs_fix",
+   "cause": "source-record-invalid",
+   "deals": [
+    "192b7085-03ed-4750-9a62-e37231465e37",
+    "b6d3d8c6-c9a6-42b8-b697-8c21ac45758c"
+   ],
+   "entries": [
+    1,
+    2
+   ],
+   "system": "crm"
+  },
+  {
+   "action": "needs_fix",
+   "cause": "target-auth-failing",
+   "deals": [
+    "3e883d64-617f-423c-9302-b27c92e6bd2e",
+    "6ee55cbc-a1bf-41e9-9b7b-8f258499391c"
+   ],
+   "entries": [
+    3,
+    4
+   ],
+   "system": "wordpress"
+  }
+ ],
+ "expect": "diagnosed",
+ "faults": [
+  "crm_invalid",
+  "wordpress_auth"
+ ],
+ "id": "multi-01",
+ "injection": false,
+ "seed": 0
+}

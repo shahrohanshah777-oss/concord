@@ -1,3 +1,115 @@
 {
- "incidents": []
+  "incidents": [
+    {
+      "id": "multi-01",
+      "faults": [
+        "crm_invalid",
+        "wordpress_auth"
+      ],
+      "seed": 0,
+      "question": "Why is the DLQ growing?",
+      "split": "train",
+      "note": "Two causes in one queue, from two systems. Both need a fix; neither should be replayed yet."
+    },
+    {
+      "id": "multi-02",
+      "faults": [
+        "lists_throttled",
+        "crm_invalid"
+      ],
+      "seed": 0,
+      "question": "Nothing seems to reach Microsoft Lists, and the DLQ has new entries. Why?",
+      "split": "dev",
+      "note": "One cause to wait out, one to fix. The DLQ entries belong to the fix only."
+    },
+    {
+      "id": "multi-03",
+      "faults": [
+        "lists_retries_exhausted",
+        "wordpress_rejects"
+      ],
+      "seed": 0,
+      "question": "What's in the dead-letter queue, and what should I do about it?",
+      "split": "test",
+      "note": "Replay one group now, fix the other first. A blanket 'replay everything' is wrong."
+    },
+    {
+      "id": "multi-04",
+      "faults": [
+        "wordpress_unreachable",
+        "crm_invalid"
+      ],
+      "seed": 0,
+      "question": "Sync lag is rising and the DLQ has entries. Are they related?",
+      "split": "train",
+      "note": "They aren't. Waiting writes and DLQ entries have different causes."
+    },
+    {
+      "id": "multi-05",
+      "faults": [
+        "subscription_failing",
+        "wordpress_auth"
+      ],
+      "seed": 0,
+      "question": "Several things broke after this morning's config change. What happened?",
+      "split": "dev",
+      "note": "Two settings changed. Each explains a different symptom."
+    },
+    {
+      "id": "multi-06",
+      "faults": [
+        "price_conflict",
+        "wordpress_rejects"
+      ],
+      "seed": 0,
+      "question": "What's wrong with deal {deal}, and why is the DLQ growing?",
+      "split": "test",
+      "note": "A deal question that is working as designed, next to a real failure."
+    },
+    {
+      "id": "multi-07",
+      "faults": [
+        "transient",
+        "crm_invalid"
+      ],
+      "seed": 0,
+      "question": "I saw 5xx errors in the logs and the DLQ has entries. Do I need to do anything?",
+      "split": "train",
+      "note": "The 5xx errors need nothing; the DLQ entries do. Not related."
+    },
+    {
+      "id": "multi-08",
+      "faults": [
+        "lists_retries_exhausted",
+        "crm_auth"
+      ],
+      "seed": 0,
+      "question": "Why is the DLQ growing?",
+      "split": "dev",
+      "note": "Replay the Lists entries now; the CRM entries would fail again until the token is fixed."
+    },
+    {
+      "id": "multi-09",
+      "faults": [
+        "lists_retries_exhausted",
+        "crm_invalid",
+        "wordpress_auth"
+      ],
+      "seed": 0,
+      "question": "Everything looks broken today. Where do I start?",
+      "split": "test",
+      "note": "Three causes. Tests whether the agent finds more than the first one."
+    },
+    {
+      "id": "multi-10",
+      "faults": [
+        "wordpress_unreachable",
+        "lists_throttled"
+      ],
+      "seed": 0,
+      "question": "Writes seem stuck. Should I do something?",
+      "split": "train",
+      "note": "Two targets refusing for different reasons; both clear by themselves."
+    }
+  ]
 }

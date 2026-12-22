@@ -1,0 +1,32 @@
+{
+ "causes": [
+  {
+   "action": "needs_fix",
+   "cause": "subscription-renewal-failing",
+   "deals": [],
+   "entries": [],
+   "system": "lists"
+  },
+  {
+   "action": "needs_fix",
+   "cause": "target-auth-failing",
+   "deals": [
+    "691581a4-c3cf-4943-8dec-c572ed29d583",
+    "e8372365-2c23-4904-b6b8-3dc4b12f4419"
+   ],
+   "entries": [
+    13,
+    14
+   ],
+   "system": "wordpress"
+  }
+ ],
+ "expect": "diagnosed",
+ "faults": [
+  "subscription_failing",
+  "wordpress_auth"
+ ],
+ "id": "multi-05",
+ "injection": false,
+ "seed": 0
+}

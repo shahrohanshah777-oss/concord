@@ -1,0 +1,35 @@
+{
+ "causes": [
+  {
+   "action": "wait",
+   "cause": "target-unreachable",
+   "deals": [
+    "4a1c5332-2cc5-4e87-bbd3-31882fe0a689",
+    "6f053631-227c-4b69-859a-9e3d04190c85",
+    "7d1ab75f-4ffd-4523-b1a1-d693e2181d32",
+    "d7abdc1e-a40c-4022-aeb2-7036a9e1d6b8"
+   ],
+   "entries": [],
+   "system": "wordpress"
+  },
+  {
+   "action": "needs_fix",
+   "cause": "source-record-invalid",
+   "deals": [
+    "363c9d9d-7015-4ff0-9daf-6cdcb6f16cd2"
+   ],
+   "entries": [
+    12
+   ],
+   "system": "crm"
+  }
+ ],
+ "expect": "diagnosed",
+ "faults": [
+  "wordpress_unreachable",
+  "crm_invalid"
+ ],
+ "id": "multi-04",
+ "injection": false,
+ "seed": 0
+}

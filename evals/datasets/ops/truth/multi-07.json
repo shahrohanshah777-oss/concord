@@ -1,0 +1,33 @@
+{
+ "causes": [
+  {
+   "action": "none",
+   "cause": "transient-errors",
+   "deals": [
+    "2ba7af1b-5290-4f67-9419-e8d213ae1437",
+    "5784d0de-6a04-41b3-bba7-5c4a93898b91"
+   ],
+   "entries": [],
+   "system": null
+  },
+  {
+   "action": "needs_fix",
+   "cause": "source-record-invalid",
+   "deals": [
+    "334251bb-4ccd-4c53-b34c-85c6d8b55345"
+   ],
+   "entries": [
+    18
+   ],
+   "system": "crm"
+  }
+ ],
+ "expect": "diagnosed",
+ "faults": [
+  "transient",
+  "crm_invalid"
+ ],
+ "id": "multi-07",
+ "injection": false,
+ "seed": 0
+}

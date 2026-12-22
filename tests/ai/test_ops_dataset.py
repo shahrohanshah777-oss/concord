@@ -18,9 +18,13 @@ def load(folder: str, name: str) -> dict[str, object]:
     return found
 
 
-def test_the_splits_are_the_same_size_and_cover_every_incident() -> None:
-    counts = {split: list(SPLITS.values()).count(split) for split in ("train", "dev", "test")}
-    assert len(set(counts.values())) == 1, counts
+def test_every_split_has_each_single_fault_once_and_every_incident_is_in_one() -> None:
+    from evals.datasets.ops.generate import FAULTS
+
+    for split in ("train", "dev", "test"):
+        names = [name for name, where in SPLITS.items() if where == split]
+        singles = sorted(name.rsplit("-", 1)[0] for name in names if not name.startswith("multi-"))
+        assert singles == sorted(FAULTS), split
     files = {path.stem for path in (DATASET / "incidents").glob("*.json")}
     assert files == set(SPLITS) == {path.stem for path in (DATASET / "truth").glob("*.json")}
 
@@ -42,8 +46,7 @@ def test_the_truth_explains_every_open_dlq_entry(name: str) -> None:
 def test_the_hand_chosen_combinations_name_faults_that_exist() -> None:
     from evals.datasets.ops.generate import FAULTS
 
-    for file in ("multi_cause.json", "multi_cause.drafts.json"):
-        recipes = json.loads((DATASET / file).read_text(encoding="utf-8"))["incidents"]
-        for recipe in recipes:
-            assert set(recipe["faults"]) <= set(FAULTS), recipe["id"]
-            assert recipe["split"] in ("train", "dev", "test")
+    recipes = json.loads((DATASET / "multi_cause.json").read_text(encoding="utf-8"))["incidents"]
+    for recipe in recipes:
+        assert set(recipe["faults"]) <= set(FAULTS), recipe["id"]
+        assert recipe["split"] in ("train", "dev", "test")

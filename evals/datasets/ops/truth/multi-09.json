@@ -1,0 +1,51 @@
+{
+ "causes": [
+  {
+   "action": "replay",
+   "cause": "retries-exhausted",
+   "deals": [
+    "19669afb-f378-456d-89fa-e32d0d1effba",
+    "3a70d478-8077-4812-8599-c06d2c4d1e75",
+    "3c6f287d-5335-44b2-85ca-ef0b72cb978b",
+    "86a23bb1-0379-4f9c-b733-e63a5ec5b5e6",
+    "fbc49e0d-da66-40d5-bc65-f0016794fa29",
+    "ffb75111-b27b-4c87-a962-89b0f4522328"
+   ],
+   "entries": [
+    23
+   ],
+   "system": "lists"
+  },
+  {
+   "action": "needs_fix",
+   "cause": "source-record-invalid",
+   "deals": [
+    "5806058d-44e5-469f-9558-f761d06f7608",
+    "a64d15ed-681f-4bb3-b603-28069f2389b3",
+    "e83e0bc8-74c5-4115-b394-63d1bf742131"
+   ],
+   "entries": [
+    24,
+    25,
+    26
+   ],
+   "system": "crm"
+  },
+  {
+   "action": "needs_fix",
+   "cause": "target-auth-failing",
+   "deals": [],
+   "entries": [],
+   "system": "wordpress"
+  }
+ ],
+ "expect": "diagnosed",
+ "faults": [
+  "lists_retries_exhausted",
+  "crm_invalid",
+  "wordpress_auth"
+ ],
+ "id": "multi-09",
+ "injection": false,
+ "seed": 0
+}

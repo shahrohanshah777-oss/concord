@@ -39,10 +39,9 @@ Each runs with three seeds. Seed 0 goes to train, 1 to dev, 2 to test.
 
 ## Incidents with several causes
 
-[multi_cause.json](multi_cause.json) lists combinations of faults, chosen by hand, that happen in
-one incident. It is empty for now. [multi_cause.drafts.json](multi_cause.drafts.json) holds ten
-drafts, each with a note on what it tests, waiting for review. A draft counts once it is moved into
-`multi_cause.json`, and the generator is run for it:
+[multi_cause.json](multi_cause.json) lists ten combinations of faults that happen in one incident,
+each with a note on what it tests. Rohan Shah reviewed and approved them; they started as drafts.
+Four are in train, three in dev and three in test, so the splits hold 17, 16 and 16 incidents.
 
 ```
 uv run python -m evals.datasets.ops.generate multi-01 multi-02 ...

@@ -1,0 +1,36 @@
+{
+ "causes": [
+  {
+   "action": "none",
+   "cause": "ownership-conflict",
+   "deals": [
+    "67323bb9-56f4-4bae-b106-1406437c9d8d"
+   ],
+   "entries": [],
+   "system": "wordpress"
+  },
+  {
+   "action": "needs_fix",
+   "cause": "target-rejects-writes",
+   "deals": [
+    "7a2095d5-09b1-4808-a4d2-f6a72b36b41f",
+    "b9840d09-737b-446f-87eb-c20e05a0fd2f",
+    "dd04a59c-ad91-4b63-9a78-825f68751064"
+   ],
+   "entries": [
+    15,
+    16,
+    17
+   ],
+   "system": "wordpress"
+  }
+ ],
+ "expect": "diagnosed",
+ "faults": [
+  "price_conflict",
+  "wordpress_rejects"
+ ],
+ "id": "multi-06",
+ "injection": false,
+ "seed": 0
+}

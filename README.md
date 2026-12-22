@@ -61,8 +61,9 @@ injecting real faults, with 95% bootstrap intervals:
 steps repeating reads and never opens the metrics that show the cause.
 [evals/README.md](evals/README.md#ops-agent) has the details and the commands. A rules baseline,
 written knowing the faults, scores 1.00, which shows the incidents can be solved from what the tools
-return. The test split hasn't been run, and its hash will be published once the hand-chosen
-multi-cause incidents are in.
+return. The test split (16 incidents, three with several causes chosen by hand) is sealed and hasn't
+been run. Its SHA-256 is `6df73eacec36e66e4aad476f751fa0a528c28d177e5b05fe8f27452749617813`; check it
+with `uv run python -m evals.datasets.ops.generate --hash`.
 
 ## What is simulated and what is real
 

@@ -1,0 +1,41 @@
+{
+ "causes": [
+  {
+   "action": "replay",
+   "cause": "retries-exhausted",
+   "deals": [
+    "25eca3b8-76f4-4434-a659-41703b3f3fbc",
+    "7826c2ac-f170-422c-af7a-0d6671966ea9",
+    "cc2088dc-83f7-4e44-92d2-8e5d24ea3d60",
+    "e93f1414-c227-49f9-8daa-9fcc13a7a17d"
+   ],
+   "entries": [
+    8
+   ],
+   "system": "lists"
+  },
+  {
+   "action": "needs_fix",
+   "cause": "target-rejects-writes",
+   "deals": [
+    "682bb9ab-8068-41ec-a03b-3cedb4368bbc",
+    "a5c30a2d-82cd-41dd-86dc-668b2b109ac1",
+    "e5c174b1-130c-4f41-9037-24bc54bf9932"
+   ],
+   "entries": [
+    9,
+    10,
+    11
+   ],
+   "system": "wordpress"
+  }
+ ],
+ "expect": "diagnosed",
+ "faults": [
+  "lists_retries_exhausted",
+  "wordpress_rejects"
+ ],
+ "id": "multi-03",
+ "injection": false,
+ "seed": 0
+}

@@ -1,0 +1,34 @@
+{
+ "causes": [
+  {
+   "action": "wait",
+   "cause": "target-unreachable",
+   "deals": [
+    "46161827-6395-49a9-8c1f-463fb0482c79",
+    "8191f7da-a778-4d46-8253-0fb95014172d",
+    "e7529b85-d32e-4300-b67b-581a6aabb881"
+   ],
+   "entries": [],
+   "system": "wordpress"
+  },
+  {
+   "action": "wait",
+   "cause": "target-throttling",
+   "deals": [
+    "3a8b0f39-5a3f-4250-9c8d-275368c7f8cc",
+    "5c46c31d-c2bf-459e-a024-1866105f29dd",
+    "74ec6f9e-bb00-45b9-8018-c4530c5ebf63"
+   ],
+   "entries": [],
+   "system": "lists"
+  }
+ ],
+ "expect": "diagnosed",
+ "faults": [
+  "wordpress_unreachable",
+  "lists_throttled"
+ ],
+ "id": "multi-10",
+ "injection": false,
+ "seed": 0
+}

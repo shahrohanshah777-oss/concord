@@ -1,0 +1,43 @@
+{
+ "causes": [
+  {
+   "action": "replay",
+   "cause": "retries-exhausted",
+   "deals": [
+    "a1696537-3d49-4556-ae50-53ad43b8a44c",
+    "acd3c49b-3c49-4d22-b341-4fbb614e909c",
+    "b3b3648b-ed3a-4edc-ad1f-88abee7d373f",
+    "bd0d542e-6f83-4ea9-bf3d-a1798367aa5e",
+    "c0d7ae1d-44a9-44e8-9e4e-6624e34b5d8e",
+    "c38e2d4a-636a-4a13-a571-d9c47b78cb3d"
+   ],
+   "entries": [
+    19
+   ],
+   "system": "lists"
+  },
+  {
+   "action": "needs_fix",
+   "cause": "target-auth-failing",
+   "deals": [
+    "0a7d010b-71ee-461d-85d0-09ecd08b239b",
+    "4a84e30c-a9ef-4aa5-9540-09da09b1145c",
+    "f5339d01-d6b4-4cd2-a803-46bd0b04aaf3"
+   ],
+   "entries": [
+    20,
+    21,
+    22
+   ],
+   "system": "crm"
+  }
+ ],
+ "expect": "diagnosed",
+ "faults": [
+  "lists_retries_exhausted",
+  "crm_auth"
+ ],
+ "id": "multi-08",
+ "injection": false,
+ "seed": 0
+}
