@@ -85,7 +85,8 @@ class AiSettings(DatabaseSettings):
     groq_url: str = "https://api.groq.com/openai/v1"
     groq_model: str = "openai/gpt-oss-120b"
     groq_reasoning_effort: str | None = "low"  # reasoning tokens count against the budget
-    # Below the free tier's limits, as Groq's rate-limits page showed them in December 2026.
+    # Below the free tier's limits. Its response headers for gpt-oss-120b gave them on 2026-12-22:
+    # 100 requests a day and 8,000 tokens a minute.
     groq_tokens_per_minute: int = 8_000
     groq_daily_requests: int = 90
     groq_daily_tokens: int = 180_000
