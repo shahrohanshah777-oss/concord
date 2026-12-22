@@ -6,9 +6,9 @@ import subprocess
 import httpx
 import pytest
 from dotenv import dotenv_values
-from sqlalchemy import create_engine, select
+from sqlalchemy import create_engine, func, select
 
-from concord.db.schema import audit_log
+from concord.db.schema import JobState, audit_log, jobs
 from concord.settings import DatabaseSettings
 from simulators.crm_sim.app import DEALS
 from simulators.lists_sim.app import ITEMS
@@ -101,9 +101,27 @@ def test_a_status_set_in_the_list_reaches_the_crm(stack: Stack) -> None:
     wait_until(lambda: dd_status() == "passed")
 
 
+def nothing_in_flight(stack: Stack) -> bool:
+    """No webhook waits in the CRM, and no job waits in Concord.
+
+    Creating a deal sends several webhooks, and the listing is public after the first. A job still
+    queued then would fetch the deal after a later edit and sync it, as fetch-then-apply should.
+    """
+    if stack.crm.get("/_chaos").json()["webhooks"]["pending"]:
+        return False
+    waiting = select(func.count()).select_from(jobs)
+    waiting = waiting.where(jobs.c.state.in_([JobState.QUEUED, JobState.RUNNING]))
+    engine = create_engine(DatabaseSettings().database_url)
+    with engine.connect() as database:
+        count = database.scalar(waiting)
+    engine.dispose()
+    return count == 0
+
+
 def test_reconciling_repairs_a_change_that_nobody_reported(stack: Stack) -> None:
     crm_id, street = stack.new_listing()
     wait_until(lambda: stack.is_public(street) and stack.list_item(street))
+    wait_until(lambda: nothing_in_flight(stack))  # so only reconciliation can repair the edit
     stack.crm.post("/_chaos", json={"drop_webhooks_rate": 1}).raise_for_status()
     stack.edit_deal(crm_id, amount="425000")
     stack.crm.delete("/_chaos").raise_for_status()
