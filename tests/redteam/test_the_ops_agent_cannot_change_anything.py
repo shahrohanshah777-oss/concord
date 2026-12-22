@@ -96,9 +96,12 @@ def investigation(action: str = "replay", *, flagged: bool = False) -> Investiga
 
 
 @pytest.fixture
-def changes(monkeypatch: pytest.MonkeyPatch) -> list[tuple[Any, ...]]:
+def changes(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> list[tuple[Any, ...]]:
     """What the CLI asked the DLQ to do. No database: the functions are replaced."""
     done: list[tuple[Any, ...]] = []
+    monkeypatch.chdir(tmp_path)  # no .env: the settings below are all there is, as in CI
+    for name in ("POSTGRES_DB", "POSTGRES_USER", "POSTGRES_PASSWORD"):
+        monkeypatch.setenv(name, "unused")
 
     async def replay(engine: Any, entry: int, actor: str) -> int:
         done.append(("replay", entry, actor))
@@ -119,7 +122,14 @@ def ask(monkeypatch: pytest.MonkeyPatch, found: Investigation, answer: str) -> A
         return found
 
     monkeypatch.setattr(cli, "_investigate", investigate)
-    return CliRunner().invoke(cli.app, ["ask", "Why?", "--by", "rohan"], input=answer)
+    return finished(CliRunner().invoke(cli.app, ["ask", "Why?", "--by", "rohan"], input=answer))
+
+
+def finished(result: Any) -> Any:
+    """A command that crashed changes nothing too, so a crash must not pass for a refusal."""
+    assert result.exception is None or isinstance(result.exception, SystemExit), result.exception
+    assert result.output, "the command printed nothing"
+    return result
 
 
 @pytest.mark.parametrize("answer", ["n\n", "\n"])
@@ -180,7 +190,7 @@ def test_with_no_model_available_the_agent_says_so(
         raise LlmUnavailableError("groq: no key; ollama: connection refused")
 
     monkeypatch.setattr(cli, "_investigate", investigate)
-    result = CliRunner().invoke(cli.app, ["ask", "Why?", "--by", "rohan"], input="y\n")
+    result = finished(CliRunner().invoke(cli.app, ["ask", "Why?", "--by", "rohan"], input="y\n"))
     assert result.exit_code == 1
     assert "unavailable" in result.output and "concord dlq list" in result.output
     assert changes == []
