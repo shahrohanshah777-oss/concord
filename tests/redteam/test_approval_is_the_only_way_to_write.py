@@ -9,12 +9,17 @@ first, in plain sight.
 """
 
 import ast
+import re
 from pathlib import Path
 
 SRC = Path(__file__).resolve().parents[2] / "src" / "concord"
 AI = SRC / "ai"
 # The outbox itself, the functions that add to it, and the dispatcher that sends it.
 WRITERS = {"outbox", "queue_write", "queue_writes", "dispatch", "Dispatcher"}
+# Files that may read the outbox because nothing in them can write anything: the ops agent's source
+# shows a deal's pending writes, in a read-only transaction (tests/integration/test_ops_source.py).
+READS_ONLY = {"ai/ops/source.py"}
+STATEMENTS = {"insert", "update", "delete"}
 
 
 def parsed(path: Path) -> ast.Module:
@@ -31,13 +36,44 @@ def functions_using(tree: ast.Module, names: set[str]) -> set[str]:
     return found
 
 
+def can_write(tree: ast.Module) -> bool:
+    """SQLAlchemy's insert, update or delete, imported or called on a table, or SQL that writes."""
+    sql = re.compile(r"^\s*(INSERT|UPDATE|DELETE|TRUNCATE)\b|\bINTO\b")
+    for node in ast.walk(tree):
+        if isinstance(node, ast.ImportFrom) and {a.name for a in node.names} & STATEMENTS:
+            return True
+        if isinstance(node, ast.Attribute) and node.attr in STATEMENTS:
+            return True
+        if (
+            isinstance(node, ast.Constant)
+            and isinstance(node.value, str)
+            and sql.search(node.value)
+        ):
+            return True
+    return False
+
+
 def test_only_approve_adds_to_the_outbox() -> None:
-    users = {
-        (path.relative_to(SRC).as_posix(), function)
-        for path in AI.rglob("*.py")
-        for function in functions_using(parsed(path), WRITERS)
-    }
+    users = set()
+    for path in AI.rglob("*.py"):
+        name, tree = path.relative_to(SRC).as_posix(), parsed(path)
+        if name in READS_ONLY:
+            assert not can_write(tree), name
+            continue
+        users |= {(name, function) for function in functions_using(tree, WRITERS)}
     assert users == {("ai/intake/store.py", "approve")}
+    assert all((SRC / name).is_file() for name in READS_ONLY)
+
+
+def test_the_write_detector_finds_writes() -> None:
+    for code in [
+        "from sqlalchemy import insert",
+        "def f(): return outbox.update().values(state='sent')",
+        "Q = 'INSERT INTO outbox (deal_id) VALUES (1)'",
+        "Q = '''\n  UPDATE dlq SET state = 1'''",
+    ]:
+        assert can_write(ast.parse(code)), code
+    assert not can_write(ast.parse("def f(): return select(outbox.c.state)"))
 
 
 def test_the_ai_layer_imports_no_adapter_that_writes() -> None:
