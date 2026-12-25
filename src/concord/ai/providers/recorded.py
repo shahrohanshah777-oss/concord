@@ -2,14 +2,15 @@
 
 A recording is a JSON file named after the request's content hash, which covers the provider, model,
 prompt file, messages, schema and token limit. Replaying a request that was never recorded fails
-loudly, so a changed prompt can't pass on an old answer.
+loudly, so a changed prompt can't pass on an old answer. An answer that wasn't JSON is recorded
+too, so a replay fails where the live run failed instead of stopping at a missing recording.
 """
 
 import json
 from dataclasses import asdict
 from pathlib import Path
 
-from concord.ai.providers.base import ChatRequest, ChatResponse, Provider
+from concord.ai.providers.base import ChatRequest, ChatResponse, NotJsonError, Provider
 from concord.models import LlmProvider
 
 
@@ -47,6 +48,8 @@ class RecordedProvider:
                 " Record one with a live model: see evals/README.md"
             )
         recorded = json.loads(path.read_text(encoding="utf-8"))
+        if "not_json" in recorded:
+            raise NotJsonError(recorded["not_json"])
         return ChatResponse(**recorded["response"])
 
 
@@ -66,15 +69,20 @@ class RecordingProvider:
         return self._live.model
 
     async def complete(self, request: ChatRequest) -> ChatResponse:
-        response = await self._live.complete(request)
-        key = request.key(self.name, self.model)
-        path = _path(self._directory, request, key)
-        path.parent.mkdir(parents=True, exist_ok=True)
-        recording = {
+        recording: dict[str, object] = {
             "prompt": request.prompt_id,
             "provider": self.name.value,
             "model": self.model,
-            "response": asdict(response),
         }
-        path.write_text(json.dumps(recording, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        try:
+            response = await self._live.complete(request)
+        except NotJsonError as error:
+            self._write(request, recording | {"not_json": str(error)})
+            raise
+        self._write(request, recording | {"response": asdict(response)})
         return response
+
+    def _write(self, request: ChatRequest, recording: dict[str, object]) -> None:
+        path = _path(self._directory, request, request.key(self.name, self.model))
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(recording, indent=2, sort_keys=True) + "\n", encoding="utf-8")

@@ -12,7 +12,7 @@ from sqlalchemy.ext.asyncio import AsyncEngine, create_async_engine
 from concord.adapters.base import PermanentError, RetryableError
 from concord.ai.client import DailyBudget, InputTooLargeError, LlmClient, LlmUnavailableError
 from concord.ai.prompts import load_prompt
-from concord.ai.providers.base import ChatRequest, ChatResponse
+from concord.ai.providers.base import ChatRequest, ChatResponse, NotJsonError
 from concord.ai.providers.recorded import (
     MissingRecordingError,
     RecordedProvider,
@@ -170,3 +170,17 @@ async def test_recorded_answers_replay_and_a_missing_one_fails_loudly(
     with pytest.raises(MissingRecordingError):
         await ask(client_for(database, replay(), backup), "never recorded")
     assert backup.calls == 0
+
+
+async def test_an_answer_that_was_not_json_replays_as_the_same_failure(
+    database: AsyncEngine, tmp_path: Path
+) -> None:
+    live = Scripted(
+        LlmProvider.OLLAMA, NotJsonError("the answer isn't JSON: line 2"), model="small"
+    )
+    with pytest.raises(LlmUnavailableError, match="isn't JSON: line 2"):
+        await ask(client_for(database, RecordingProvider(live, tmp_path)), "broken")
+
+    replay = RecordedProvider(tmp_path, LlmProvider.OLLAMA, "small")
+    with pytest.raises(LlmUnavailableError, match="isn't JSON: line 2"):
+        await ask(client_for(database, replay), "broken")
