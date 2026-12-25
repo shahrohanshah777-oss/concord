@@ -127,7 +127,8 @@ async def test_the_agent_starts_from_the_survey_then_follows_up_and_is_checked()
             {"step": 1, "quote": "bad signature"},
             {"step": changes, "quote": "wordpress_shared_secret"},
             {"step": 1, "quote": "the secret was rotated"},  # not in any result
-            {"step": 99, "quote": "bad signature"},  # no such step
+            {"step": 99, "quote": "bad signature"},  # a real quote, cited at no such step
+            {"step": 99, "quote": "the breaker opened"},  # no such step, and in no result
         ])),
     )  # fmt: skip
     found = await OpsAgent(model, snapshot(), RUNBOOK).investigate("Why is the DLQ growing?")
@@ -136,8 +137,15 @@ async def test_the_agent_starts_from_the_survey_then_follows_up_and_is_checked()
     assert [s.tool for s in found.steps] == [*survey, "deal_status"]
     assert found.outcome == "diagnosed"
     (checked,) = found.causes
-    assert [e.quote for e in checked.evidence] == ["bad signature", "wordpress_shared_secret"]
-    assert len(checked.dropped_evidence) == 2
+    kept = [(e.step, e.quote) for e in checked.evidence]
+    assert kept == [
+        (1, "bad signature"),
+        (changes, "wordpress_shared_secret"),
+        (1, "bad signature"),
+    ]
+    assert checked.repointed == 1
+    dropped = [e.quote for e in checked.dropped_evidence]
+    assert dropped == ["the secret was rotated", "the breaker opened"]
     assert (found.model_calls, found.tokens) == (3, 360)
     assert found.proposals() == []  # needs_fix changes nothing by itself
 

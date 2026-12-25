@@ -133,6 +133,7 @@ class CheckedCause:
     dropped_entries: list[int] = field(default_factory=list)
     dropped_evidence: list[Evidence] = field(default_factory=list)
     dropped_action: str | None = None  # a replay or discard the runbook doesn't name for the cause
+    repointed: int = 0  # quotes found word for word in another step than the one cited
 
 
 @dataclass
@@ -347,14 +348,25 @@ async def check_cause(
 ) -> CheckedCause:
     by_number = {step.number: step for step in steps}
     kept_evidence, dropped_evidence = [], []
+    repointed = 0
     for item in cause.evidence:
-        step = by_number.get(item.step)
         quote = _quotable(item.quote)
-        evidence = _WORD.search(quote) and not _SAYS_NOTHING.fullmatch(quote)
-        if step is not None and evidence and quote in _quotable(step.result):
-            kept_evidence.append(item)
-        else:
+        if not _WORD.search(quote) or _SAYS_NOTHING.fullmatch(quote):
             dropped_evidence.append(item)
+            continue
+        cited = by_number.get(item.step)
+        if cited is not None and quote in _quotable(cited.result):
+            kept_evidence.append(item)
+            continue
+        # Small models often cite an id from inside a result as the step number. A quote that
+        # is in another result word for word is real evidence with a wrong pointer: fix the
+        # pointer. A quote that is in no result is made up, and dropped.
+        holder = next((s for s in steps if quote in _quotable(s.result)), None)
+        if holder is None:
+            dropped_evidence.append(item)
+        else:
+            kept_evidence.append(Evidence(step=holder.number, quote=item.quote))
+            repointed += 1
     entries, dropped = [], []
     for entry in dict.fromkeys(cause.affected_entries):
         found = await source.dlq_entry(entry)
@@ -379,6 +391,7 @@ async def check_cause(
         dropped_entries=dropped,
         dropped_evidence=dropped_evidence,
         dropped_action=dropped_action,
+        repointed=repointed,
     )
 
 
