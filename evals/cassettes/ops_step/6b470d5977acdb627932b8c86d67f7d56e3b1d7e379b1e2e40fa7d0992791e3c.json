@@ -1,0 +1,6 @@
+{
+  "model": "qwen2.5:3b",
+  "not_json": "the answer isn't JSON: Unterminated string starting at: line 2 column 14 (char 15)",
+  "prompt": "ops_step@v2",
+  "provider": "ollama"
+}

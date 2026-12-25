@@ -1,0 +1,36 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Verify if the deal was ever created and if it was ever sent to the website.",
+            "kind": "needs_fix"
+          },
+          "affected_deals": [],
+          "affected_entries": [],
+          "cause": "retries-exhausted",
+          "evidence": [
+            {
+              "quote": "There is no deal 2fbd8ecc-3a3f-452f-9f17-6559f580fa91.",
+              "step": 12
+            },
+            {
+              "quote": "No audit records match.",
+              "step": 13
+            }
+          ],
+          "explanation": "The deal does not exist in Concord's database, and there are no relevant entries in the DLQ, metrics, or audit logs to explain why it hasn't reached the website."
+        }
+      ],
+      "escalation_reason": "The results show nothing that indicates why the deal is not in the database. The operator should check if the deal was ever created and if it was ever sent to the website.",
+      "outcome": "diagnosed",
+      "summary": "The deal 2fbd8ecc-3a3f-452f-9f17-6559f580fa91 does not exist in Concord's database, and there are no relevant entries in the DLQ, metrics, or audit logs to explain why it hasn't reached the website."
+    },
+    "input_tokens": 1903,
+    "output_tokens": 328
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {
+        "text": "lists_subscription_failed"
+      },
+      "thought": "The DLQ is empty, no failed attempts in the last hour, and the Microsoft Lists subscription failed with a 400 error. The recent changes show a config_changed event related to the lists_webhook_url. The audit log shows a lists_subscription_failed action with the same error message. The runbook search provides sections on subscription-renewal-failing and reconciliation-finds-drift. The next step is to check the affected entries and what to do based on the runbook.",
+      "tool": "audit_log_search"
+    },
+    "input_tokens": 2105,
+    "output_tokens": 131
+  }
+}

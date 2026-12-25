@@ -1,0 +1,40 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Discard the DLQ entries related to the invalid asking price to prevent further writes from being added to the DLQ.",
+            "kind": "needs_fix"
+          },
+          "affected_deals": [
+            "3e5d9ea0-046c-4edb-bad5-3179cf61a0d2"
+          ],
+          "affected_entries": [
+            30
+          ],
+          "cause": "source-record-invalid",
+          "evidence": [
+            {
+              "quote": "asking_price: Input should be greater than 0",
+              "step": 1
+            },
+            {
+              "quote": "asking_price: Input should be greater than 0",
+              "step": 2
+            }
+          ],
+          "explanation": "The CRM system is rejecting writes due to an invalid asking price. The error message indicates that the asking price should be greater than 0."
+        }
+      ],
+      "escalation_reason": "The evidence shows that the CRM system is rejecting writes with an error message, but no other issues are apparent. The CRM system is the only system mentioned in the results, and the error is specific to the CRM system. No other DLQ entries or deals are affected.",
+      "outcome": "diagnosed",
+      "summary": "The DLQ is growing due to a validation error in the CRM system, specifically an invalid asking price. The CRM system is rejecting writes with an error message indicating that the asking price should be greater than 0."
+    },
+    "input_tokens": 3614,
+    "output_tokens": 338
+  }
+}

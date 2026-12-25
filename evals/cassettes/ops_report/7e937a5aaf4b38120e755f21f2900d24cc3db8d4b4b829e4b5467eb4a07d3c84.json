@@ -1,0 +1,40 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Fix the invalid asking price in the CRM for the deal with ID da3a9535-716d-4059-8d8c-487c7758bb2b.",
+            "kind": "needs_fix"
+          },
+          "affected_deals": [
+            "da3a9535-716d-4059-8d8c-487c7758bb2b"
+          ],
+          "affected_entries": [
+            31
+          ],
+          "cause": "source-record-invalid",
+          "evidence": [
+            {
+              "quote": "asking_price: Input should be greater than 0",
+              "step": 1
+            },
+            {
+              "quote": "error: asking_price: Input should be greater than 0",
+              "step": 2
+            }
+          ],
+          "explanation": "The CRM entry in the DLQ has an error message indicating that the record is invalid, specifically mentioning an invalid asking price."
+        }
+      ],
+      "escalation_reason": "The cause is not clear, and the results show a specific error message.",
+      "outcome": "diagnosed",
+      "summary": "The dead-letter queue contains one entry related to a CRM deal with an invalid asking price. The usual action is to fix the deal in the CRM."
+    },
+    "input_tokens": 3161,
+    "output_tokens": 304
+  }
+}

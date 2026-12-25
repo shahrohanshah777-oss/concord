@@ -1,0 +1,38 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Ensure the `asking_price` value is not negative in the CRM and update the deal accordingly.",
+            "kind": "needs_fix"
+          },
+          "affected_deals": [],
+          "affected_entries": [
+            27
+          ],
+          "cause": "source-record-invalid",
+          "evidence": [
+            {
+              "quote": "asking_price: Input should be greater than 0",
+              "step": 1
+            },
+            {
+              "quote": "asking_price: Input should be greater than 0",
+              "step": 2
+            }
+          ],
+          "explanation": "The CRM job failed due to an invalid `asking_price` value. The value is negative, which is not allowed."
+        }
+      ],
+      "escalation_reason": "The evidence shows a specific error, but no clear cause is found. The operator should check the CRM settings and the specific deal to ensure the `asking_price` is not negative.",
+      "outcome": "diagnosed",
+      "summary": "The DLQ is growing due to a job from the CRM failing with an error indicating that the `asking_price` field should be greater than 0. The affected entry is 27, and the evidence is the error message in the DLQ entry and the fetched state showing a negative `asking_price`."
+    },
+    "input_tokens": 2402,
+    "output_tokens": 292
+  }
+}

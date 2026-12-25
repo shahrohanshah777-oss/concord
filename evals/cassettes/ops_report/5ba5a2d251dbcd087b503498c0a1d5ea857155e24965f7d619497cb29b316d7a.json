@@ -1,0 +1,56 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Check the connection to the WordPress system and ensure it is not experiencing connectivity issues.",
+            "kind": "needs_fix"
+          },
+          "affected_deals": [],
+          "affected_entries": [],
+          "cause": "target-unreachable",
+          "evidence": [
+            {
+              "quote": "attempts: 9, error: \"ConnectError: connection refused\", kind: \"write\", status: null, system: \"wordpress\"",
+              "step": 3
+            },
+            {
+              "quote": "reconciliation: no rows.",
+              "step": 9
+            },
+            {
+              "quote": "conflicts_last_day: no rows.",
+              "step": 10
+            },
+            {
+              "quote": "recent_changes: no changes to Concord's settings are recorded.",
+              "step": 11
+            },
+            {
+              "quote": "audit_log_search: no audit records match.",
+              "step": 12
+            },
+            {
+              "quote": "audit_log_search: no audit records match.",
+              "step": 13
+            },
+            {
+              "quote": "dlq_show: There is no DLQ entry 1.",
+              "step": 14
+            }
+          ],
+          "explanation": "The circuit breaker for the WordPress system is open, indicating that the system is experiencing issues with writes. This could be due to connectivity problems or other issues preventing writes from being delivered."
+        }
+      ],
+      "escalation_reason": "The evidence is thin. The DLQ is empty and no recent changes or conflicts were found in the audit logs. The circuit breaker for the WordPress system is open, but no recent changes or conflicts were found in the audit logs. The operator should check the connection to the WordPress system and ensure it is not experiencing connectivity issues.",
+      "outcome": "diagnosed",
+      "summary": "The DLQ is empty and no metrics indicate any issues. The circuit breaker for the WordPress system is open, but no recent changes or conflicts were found in the audit logs. The operator should check the connection to the WordPress system and ensure it is not experiencing connectivity issues."
+    },
+    "input_tokens": 1900,
+    "output_tokens": 467
+  }
+}

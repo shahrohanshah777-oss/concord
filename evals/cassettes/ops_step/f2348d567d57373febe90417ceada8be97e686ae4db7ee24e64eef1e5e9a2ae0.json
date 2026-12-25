@@ -1,0 +1,16 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {
+        "entry": 20
+      },
+      "thought": "I have identified several DLQ entries related to authentication failures. I will now check the most recent one to understand the context and details.",
+      "tool": "dlq_show"
+    },
+    "input_tokens": 1450,
+    "output_tokens": 59
+  }
+}

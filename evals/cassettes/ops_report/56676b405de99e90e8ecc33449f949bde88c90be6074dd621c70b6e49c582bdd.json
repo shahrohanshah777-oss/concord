@@ -1,0 +1,48 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Investigate the CRM system logs to understand why the asking prices are invalid and fix the issue.",
+            "kind": "needs_fix"
+          },
+          "affected_deals": [
+            "f9d64477-3134-49e5-b346-aa7703125c79",
+            "d5431884-9d2c-4415-b04e-2f43b5fd25f5",
+            "1c39458f-1ee7-41d2-986b-25a266342775"
+          ],
+          "affected_entries": [
+            5,
+            6,
+            7
+          ],
+          "cause": "source-record-invalid",
+          "evidence": [
+            {
+              "quote": "asking_price: Input should be greater than 0",
+              "step": 1
+            },
+            {
+              "quote": "asking_price: Input should be greater than 0",
+              "step": 2
+            },
+            {
+              "quote": "asking_price: Input should be greater than 0",
+              "step": 3
+            }
+          ],
+          "explanation": "The CRM system is sending writes with invalid asking prices, resulting in DLQ entries."
+        }
+      ],
+      "escalation_reason": "The evidence is clear, but the exact cause is not fully understood. The operator should check the CRM system logs for more details on why the asking prices are invalid.",
+      "outcome": "diagnosed",
+      "summary": "The DLQ entries are caused by invalid asking prices in the CRM system, preventing writes to Microsoft Lists."
+    },
+    "input_tokens": 3452,
+    "output_tokens": 379
+  }
+}

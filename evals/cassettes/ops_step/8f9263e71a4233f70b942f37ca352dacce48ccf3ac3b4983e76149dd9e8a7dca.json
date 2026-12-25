@@ -1,0 +1,16 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {
+        "action": "dlq_replayed"
+      },
+      "thought": "The DLQ is empty and there are no recent changes to Concord's settings. The last hour metrics show no writes delivered to the lists system, indicating a potential issue with the write delivery process. The backlog shows writes waiting in the lists system, which suggests a delay or failure in the delivery process. The breaker for the lists system is closed, indicating no current issues with the system's capacity. The webhooks are functioning as expected, with no recent failures. The lists subscription is not showing any recent failures or renewals. The reconciliation and conflicts metrics are also showing no recent issues. The next step is to investigate the backlog and the failed attempts in the last hour to understand why writes are not being delivered to the lists system.",
+      "tool": "audit_log_search"
+    },
+    "input_tokens": 1509,
+    "output_tokens": 180
+  }
+}

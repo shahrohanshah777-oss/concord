@@ -1,0 +1,44 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Verify the shared secret for the WordPress integration and ensure it matches the expected value.",
+            "kind": "needs_fix"
+          },
+          "affected_deals": [],
+          "affected_entries": [
+            5,
+            6,
+            7
+          ],
+          "cause": "target-auth-failing",
+          "evidence": [
+            {
+              "quote": "PUT answered 401: {\"code\":\"concord_error\",\"message\":\"bad signature\"}",
+              "step": 1
+            },
+            {
+              "quote": "PUT answered 401: {\"code\":\"concord_error\",\"message\":\"bad signature\"}",
+              "step": 2
+            },
+            {
+              "quote": "PUT answered 401: {\"code\":\"concord_error\",\"message\":\"bad signature\"}",
+              "step": 3
+            }
+          ],
+          "explanation": "The 401 Unauthorized error indicates that the signatures are invalid, which is a common issue with authentication problems."
+        }
+      ],
+      "escalation_reason": "The evidence shows that the signatures are invalid, but it does not provide enough information to determine the exact cause. The operator should check the configuration of the shared secret for the WordPress integration.",
+      "outcome": "diagnosed",
+      "summary": "The changes to properties are not being sent to WordPress due to a 401 Unauthorized error, indicating that the signatures are invalid. This issue is consistent across three entries in the DLQ."
+    },
+    "input_tokens": 3680,
+    "output_tokens": 326
+  }
+}

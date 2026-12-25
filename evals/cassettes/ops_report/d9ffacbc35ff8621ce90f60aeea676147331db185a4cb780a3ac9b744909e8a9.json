@@ -1,0 +1,44 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Replay the failed jobs to Microsoft Lists to ensure they are sent again.",
+            "kind": "replay"
+          },
+          "affected_deals": [],
+          "affected_entries": [],
+          "cause": "retries-exhausted",
+          "evidence": [
+            {
+              "quote": "Retry-After: 30",
+              "step": 3
+            },
+            {
+              "quote": "count: 37, system: 'crm', what: 'job done'",
+              "step": 4
+            },
+            {
+              "quote": "count: 34, system: 'lists', what: 'job done'",
+              "step": 4
+            },
+            {
+              "quote": "count: 17, system: 'lists', what: 'write delivered'",
+              "step": 4
+            }
+          ],
+          "explanation": "The target is not receiving the jobs, which could be due to a network issue or incorrect configuration."
+        }
+      ],
+      "escalation_reason": "It is unclear why the target is not receiving the jobs. The operator should check the network connectivity to Microsoft Lists and verify if the target is configured correctly.",
+      "outcome": "diagnosed",
+      "summary": "The DLQ is empty and there are no backlog entries. The target is not throttling, and there are no webhooks from Microsoft Lists. The metrics show that the CRM and WordPress are delivering their jobs, but the target (Microsoft Lists) is not receiving them. This suggests a connectivity or configuration issue with the target."
+    },
+    "input_tokens": 1802,
+    "output_tokens": 350
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {
+        "deal_id": "b65b5321-5a4c-4da6-bbfb-984088736307"
+      },
+      "thought": "The last results showed a single DLQ entry with a 422 error related to the street address being longer than 120 characters. The DLQ is growing, and the attempts and errors are tracked in the attempts_last_hour metric. The backlog is empty, and there are no circuit breakers or webhooks issues. No recent changes were found in Concord's settings. The next step is to check the deal status to see if there are any deals affected by this error.",
+      "tool": "deal_status"
+    },
+    "input_tokens": 2183,
+    "output_tokens": 161
+  }
+}

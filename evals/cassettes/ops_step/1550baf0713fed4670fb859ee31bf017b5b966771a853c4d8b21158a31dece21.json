@@ -1,0 +1,14 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {},
+      "thought": "I have identified that the DLQ entries are related to a 401 error after a config change. I will now look at the recent changes to understand the context of the config change and check the affected deals in the WordPress system.",
+      "tool": "recent_changes"
+    },
+    "input_tokens": 1683,
+    "output_tokens": 69
+  }
+}

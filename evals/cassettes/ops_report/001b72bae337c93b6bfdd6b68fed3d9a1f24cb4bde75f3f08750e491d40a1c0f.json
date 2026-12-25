@@ -1,0 +1,44 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Ensure that the secrets or tokens used by Concord and the WordPress plugin are consistent and up-to-date.",
+            "kind": "needs_fix"
+          },
+          "affected_deals": [],
+          "affected_entries": [
+            5,
+            6,
+            7
+          ],
+          "cause": "target-auth-failing",
+          "evidence": [
+            {
+              "quote": "PUT answered 401: {\"code\":\"concord_error\",\"message\":\"bad signature\"}",
+              "step": 1
+            },
+            {
+              "quote": "PUT answered 401: {\"code\":\"concord_error\",\"message\":\"bad signature\"}",
+              "step": 2
+            },
+            {
+              "quote": "PUT answered 401: {\"code\":\"concord_error\",\"message\":\"bad signature\"}",
+              "step": 3
+            }
+          ],
+          "explanation": "The 401 errors indicate that the system is unable to authenticate, which is often due to a mismatch in secrets or tokens."
+        }
+      ],
+      "escalation_reason": "It is unclear why the secret or token changed. The operator should check the recent changes and ensure that the secrets are consistent between Concord and the WordPress plugin.",
+      "outcome": "diagnosed",
+      "summary": "The changes to properties are not being sent to WordPress due to a 401 error, indicating a bad signature issue. This is likely caused by a mismatch in secrets or tokens between Concord and the WordPress system."
+    },
+    "input_tokens": 4266,
+    "output_tokens": 335
+  }
+}

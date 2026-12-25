@@ -1,0 +1,51 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Investigate the ownership of the deal in the WordPress system and ensure that the price is not being overwritten by another system.",
+            "kind": "needs_fix"
+          },
+          "affected_deals": [
+            "7b4e6d7f-c921-48e8-9520-522c4451fe10"
+          ],
+          "affected_entries": [
+            1890,
+            1889,
+            1888,
+            1887
+          ],
+          "cause": "ownership-conflict",
+          "evidence": [
+            {
+              "quote": "action: write, actor: concord, at: 2026-12-21T05:52:02+00:00, deal_id: 7b4e6d7f-c921-48e8-9520-522c4451fe10, details: {\"external_id\": \"3\", \"fields\": {\"address\": {\"city\": \"Austin\", \"state\": \"TX\", \"street\": \"8153 Maple Dr\", \"zip\": \"78701\"}, \"asking_price\": 45000000, \"published\": true, \"stage\": \"Listed\"}}, system: wordpress",
+              "step": 1890
+            },
+            {
+              "quote": "action: conflict, actor: concord, at: 2026-12-21T05:52:01+00:00, deal_id: 7b4e6d7f-c921-48e8-9520-522c4451fe10, details: {\"fields\": {\"asking_price\": {\"kept\": 45000000, \"rejected\": 58400000}}}, system: wordpress",
+              "step": 1889
+            },
+            {
+              "quote": "action: write, actor: concord, at: 2026-12-21T05:52:01+00:00, deal_id: 7b4e6d7f-c921-48e8-9520-522c4451fe10, details: {\"external_id\": \"3\", \"fields\": {\"address\": {\"city\": \"Austin\", \"state\": \"TX\", \"street\": \"8153 Maple Dr\", \"zip\": \"78701\"}, \"asking_price\": 45000000, \"published\": true, \"stage\": \"Listed\"}}, system: wordpress",
+              "step": 1888
+            },
+            {
+              "quote": "action: conflict, actor: concord, at: 2026-12-21T05:52:01+00:00, deal_id: 7b4e6d7f-c921-48e8-9520-522c4451fe10, details: {\"fields\": {\"asking_price\": {\"kept\": 45000000, \"rejected\": 69400000}}}, system: wordpress",
+              "step": 1887
+            }
+          ],
+          "explanation": "The deal is experiencing ownership conflicts in the WordPress system, which is causing the price to change back."
+        }
+      ],
+      "escalation_reason": "The evidence shows ownership conflicts, but the reason for the conflicts is unclear. The operator should check the ownership of the deal in the WordPress system to understand why the price is being overwritten.",
+      "outcome": "diagnosed",
+      "summary": "The price of deal 7b4e6d7f-c921-48e8-9520-522c4451fe10 keeps changing back on the website due to ownership conflicts in the WordPress system. The audit log shows multiple conflicts with the asking price field, indicating that the value is being overwritten by another system."
+    },
+    "input_tokens": 3889,
+    "output_tokens": 946
+  }
+}

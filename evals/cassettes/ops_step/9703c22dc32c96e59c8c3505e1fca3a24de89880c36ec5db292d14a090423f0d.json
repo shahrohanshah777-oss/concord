@@ -1,0 +1,16 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {
+        "query": "error 400"
+      },
+      "thought": "The last results showed that the DLQ is empty, there are no failed attempts in the last hour, no backlog, no circuit breakers are open, and there were no webhooks received in the last hour. The lists subscription failed with a 400 error, and there were no conflicts or changes in the recent settings. The deal 'edits_made_in_lists' does not exist as a deal ID. No audit records match the search text 'edits made in Microsoft Lists'. The next step is to check the runbook for the error 400 received from the Microsoft Lists subscription.",
+      "tool": "runbook_search"
+    },
+    "input_tokens": 1754,
+    "output_tokens": 158
+  }
+}

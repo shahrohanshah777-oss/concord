@@ -1,0 +1,16 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {
+        "query": "Invalid parameter(s): street is longer than 120 characters"
+      },
+      "thought": "The last result showed a DLQ entry for a deal with an invalid street parameter. The next step is to check the runbook for this specific error message to understand the cause and what to do.",
+      "tool": "runbook_search"
+    },
+    "input_tokens": 2668,
+    "output_tokens": 83
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {
+        "entry": 13
+      },
+      "thought": "I have identified that the config change occurred at the same time as the failures. I will check the DLQ entries to see if they are related to the config change.",
+      "tool": "dlq_show"
+    },
+    "input_tokens": 1207,
+    "output_tokens": 66
+  }
+}

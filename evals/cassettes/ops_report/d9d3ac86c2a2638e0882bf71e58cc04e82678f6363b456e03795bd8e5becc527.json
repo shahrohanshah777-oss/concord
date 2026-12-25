@@ -1,0 +1,36 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "The operator should investigate the web servers or network connection for the property pages to determine the cause of the slow load times.",
+            "kind": "none"
+          },
+          "affected_deals": [],
+          "affected_entries": [],
+          "cause": "transient-errors",
+          "evidence": [
+            {
+              "quote": "count: 33, system: 'crm', what: 'job done', count: 30, system: 'lists', what: 'job done', count: 15, system: 'wordpress', what: 'job done', count: 9, system: 'crm', what: 'write delivered', count: 15, system: 'lists', what: 'write delivered', count: 15, system: 'wordpress', what: 'write delivered'",
+              "step": 4
+            },
+            {
+              "quote": "last_hour: 33, source: 'crm', last_hour: 15, source: 'lists', last_hour: 15, source: 'wordpress'",
+              "step": 7
+            }
+          ],
+          "explanation": "The DLQ is empty, indicating no write failures. The metrics show that all writes are being delivered successfully, and there are no backlog or broken connections."
+        }
+      ],
+      "escalation_reason": "It is unclear what is causing the property pages to load slowly. The operator should check if the issue is related to the web servers or the network connection.",
+      "outcome": "diagnosed",
+      "summary": "The DLQ is empty, and no metrics or audit logs indicate any issues. The property pages are likely not experiencing slow load times due to Concord's operations."
+    },
+    "input_tokens": 1797,
+    "output_tokens": 380
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Monitor the system for any recent changes or issues that might have affected the system. If transient errors are the cause, they should clear by themselves. If the backlog is the issue, consider increasing the processing time for writes.",
+            "kind": "none"
+          },
+          "affected_deals": [],
+          "affected_entries": [],
+          "cause": "transient-errors",
+          "evidence": [
+            {
+              "quote": "Retry-After: 30",
+              "step": 3
+            },
+            {
+              "quote": "count: 33, system: 'crm', what: 'job done'",
+              "step": 4
+            },
+            {
+              "quote": "count: 30, system: 'lists', what: 'job done'",
+              "step": 4
+            },
+            {
+              "quote": "count: 17, system: 'wordpress', what: 'job done'",
+              "step": 4
+            },
+            {
+              "quote": "count: 8, system: 'crm', what: 'write delivered'",
+              "step": 4
+            },
+            {
+              "quote": "count: 15, system: 'lists', what: 'write delivered'",
+              "step": 4
+            },
+            {
+              "quote": "count: 17, system: 'wordpress', what: 'write delivered'",
+              "step": 4
+            }
+          ],
+          "explanation": "The DLQ is empty, and there are no recent metrics indicating issues. The sync lag could be due to transient errors or a backlog of writes waiting to be processed."
+        }
+      ],
+      "escalation_reason": "It is unclear what is causing the sync lag. The operator should check the logs for any recent changes or issues that might have affected the system.",
+      "outcome": "diagnosed",
+      "summary": "The DLQ is empty, and no metrics or audit logs indicate any issues. The sync lag is likely due to transient errors or a backlog of writes waiting to be processed."
+    },
+    "input_tokens": 1868,
+    "output_tokens": 454
+  }
+}

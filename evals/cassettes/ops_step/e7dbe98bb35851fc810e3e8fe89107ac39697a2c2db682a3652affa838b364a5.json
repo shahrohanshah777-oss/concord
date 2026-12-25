@@ -1,0 +1,16 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {
+        "name": "lists_subscription"
+      },
+      "thought": "The last results showed that the DLQ is growing with status 500 errors in the 'lists' system. The DLQ backlog is empty, and there are no recent changes to Concord's settings. The next step is to investigate the 'lists' system's subscription to see if there are any recent failures or issues.",
+      "tool": "metrics_query"
+    },
+    "input_tokens": 2576,
+    "output_tokens": 97
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Replay the DLQ entries to ensure they are written with the correct secret or token.",
+            "kind": "replay"
+          },
+          "affected_deals": [],
+          "affected_entries": [
+            13,
+            14
+          ],
+          "cause": "target-auth-failing",
+          "evidence": [
+            {
+              "quote": "PUT answered 401: {\"code\":\"concord_error\",\"message\":\"bad signature\"}",
+              "step": 3
+            }
+          ],
+          "explanation": "The DLQ entries show a 401 error, indicating that the secret or token used by Concord and the target system (WordPress) do not match."
+        }
+      ],
+      "escalation_reason": "The evidence is clear, but the runbook for this specific issue is not found. The operator should check the `.env` file and the WordPress plugin settings for the secret or token used by Concord.",
+      "outcome": "diagnosed",
+      "summary": "Several entries in the DLQ are failing with a 401 error, indicating a configuration issue where the secret or token used by Concord and the target system (WordPress in this case) do not match."
+    },
+    "input_tokens": 2215,
+    "output_tokens": 271
+  }
+}

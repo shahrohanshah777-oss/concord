@@ -1,0 +1,32 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Check the Microsoft Lists subscription URL and ensure it is correctly configured in the CRM. Verify that the subscription process is functioning as expected.",
+            "kind": "needs_fix"
+          },
+          "affected_deals": [],
+          "affected_entries": [],
+          "cause": "subscription-renewal-failing",
+          "evidence": [
+            {
+              "quote": "POST answered 400: {\"error\":{\"code\":\"ValidationError\",\"message\":\"Subscription validation request failed: the endpoint answered 404.\",\"innerError\":{\"date\":\"2026-12-21T05:52:16\",\"request-id\":\"8d021ab5-8c86-4dc9-a52f-9293ead91427\"}}",
+              "step": 8
+            }
+          ],
+          "explanation": "The Microsoft Lists subscription renewal failed with a 400 error, indicating a validation issue. This could be due to a change in the subscription URL or another issue with the subscription process."
+        }
+      ],
+      "escalation_reason": "The reason for the failure is unclear. The operator should check the Microsoft Lists subscription renewal logs and the CRM's recent changes.",
+      "outcome": "diagnosed",
+      "summary": "The DLQ is empty and no attempts or deliveries were made in the last hour. The Microsoft Lists subscription renewal failed with a 400 error."
+    },
+    "input_tokens": 1960,
+    "output_tokens": 324
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {
+        "entry": null
+      },
+      "thought": "The last result showed that there are no DLQ entries, no failed attempts in the last hour, and no backlog. The lists subscription failed with a 400 error. The runbook search found a section related to error 400, suggesting that the CRM might be rejecting writes due to a validation error. The next step is to check the DLQ for any relevant entries and the audit log for any related activity.",
+      "tool": "dlq_show"
+    },
+    "input_tokens": 2046,
+    "output_tokens": 117
+  }
+}

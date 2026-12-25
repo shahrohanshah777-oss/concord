@@ -1,0 +1,44 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Ensure the CRM API token is correctly configured and accessible. Check the CRM system's authentication settings and ensure the API token is not expired or revoked.",
+            "kind": "needs_fix"
+          },
+          "affected_deals": [],
+          "affected_entries": [
+            19,
+            20,
+            21
+          ],
+          "cause": "target-auth-failing",
+          "evidence": [
+            {
+              "quote": "GET answered 401: {\"status\":\"error\",\"message\":\"Authentication credentials not found.\",\"correlationId\":\"7d7f741e-ddd8-43d4-a95b-2986e0e7131f\",\"category\":\"INVALID_AUTHENTICATION\"}",
+              "step": 1
+            },
+            {
+              "quote": "GET answered 401: {\"status\":\"error\",\"message\":\"Authentication credentials not found.\",\"correlationId\":\"ed1b24d5-3379-46bb-8b86-929e6e661ff5\",\"category\":\"INVALID_AUTHENTICATION\"}",
+              "step": 2
+            },
+            {
+              "quote": "GET answered 401: {\"status\":\"error\",\"message\":\"Authentication credentials not found.\",\"correlationId\":\"7d7f741e-ddd8-43d4-a95b-2986e0e7131f\",\"category\":\"INVALID_AUTHENTICATION\"}",
+              "step": 3
+            }
+          ],
+          "explanation": "The CRM system is failing to authenticate, resulting in 401 errors."
+        }
+      ],
+      "escalation_reason": "The evidence shows that the CRM system is failing to authenticate, which is causing the entries to be stuck in the DLQ. The tools do not show enough to diagnose the exact cause of the authentication failures.",
+      "outcome": "diagnosed",
+      "summary": "The DLQ is growing due to authentication failures from the CRM system, which is causing entries to be stuck in the DLQ. This is not a system failure but rather a temporary issue with authentication."
+    },
+    "input_tokens": 5750,
+    "output_tokens": 481
+  }
+}

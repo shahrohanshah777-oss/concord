@@ -1,0 +1,32 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "No action is needed as the system is functioning as expected.",
+            "kind": "none"
+          },
+          "affected_deals": [],
+          "affected_entries": [],
+          "cause": "transient-errors",
+          "evidence": [
+            {
+              "quote": "GET answered 500: {\"error\":{\"code\":\"generalException\",\"message\":\"The request could not be completed.\",\"innerError\":{\"dat",
+              "step": 3
+            }
+          ],
+          "explanation": "The DLQ is empty and there are no 5xx errors in the logs, indicating that the system is functioning as expected."
+        }
+      ],
+      "escalation_reason": "The logs show no 5xx errors, but the DLQ is empty. The tools do not show any stuck entries or failed writes. The usual actions for the known issues are not applicable here.",
+      "outcome": "diagnosed",
+      "summary": "The DLQ is empty, and there are no 5xx errors in the logs. No entries are stuck in the DLQ, and no webhooks from Microsoft Lists are failing. The circuit breakers for CRM, Lists, and WordPress are closed."
+    },
+    "input_tokens": 1904,
+    "output_tokens": 268
+  }
+}

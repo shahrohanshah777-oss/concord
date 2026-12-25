@@ -1,0 +1,36 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "The operator should check if there are any recent changes to the property pages that could be causing the slow loading. They should also verify if the issue is related to the content or structure of the property pages themselves.",
+            "kind": "none"
+          },
+          "affected_deals": [],
+          "affected_entries": [],
+          "cause": "transient-errors",
+          "evidence": [
+            {
+              "quote": "{",
+              "step": 4
+            },
+            {
+              "quote": "no rows.",
+              "step": 5
+            }
+          ],
+          "explanation": "The DLQ is empty, indicating no write failures. The metrics show that all writes are being delivered successfully, and there are no webhooks from Microsoft Lists in the last hour, suggesting no issues with the subscription renewal process."
+        }
+      ],
+      "escalation_reason": "The operator should check if there are any recent changes to the property pages that could be causing the slow loading. They should also verify if the issue is related to the content or structure of the property pages themselves.",
+      "outcome": "diagnosed",
+      "summary": "The DLQ is empty, and there are no issues with the CRM, Microsoft Lists, or WordPress. No webhooks from Microsoft Lists have been received in the last hour, indicating that the subscription renewal process is not failing."
+    },
+    "input_tokens": 1716,
+    "output_tokens": 299
+  }
+}

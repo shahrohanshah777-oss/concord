@@ -1,0 +1,44 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Ensure that the CRM system validates and corrects the asking prices for the deals before sending them to Microsoft Lists.",
+            "kind": "needs_fix"
+          },
+          "affected_deals": [],
+          "affected_entries": [
+            5,
+            6,
+            7
+          ],
+          "cause": "source-record-invalid",
+          "evidence": [
+            {
+              "quote": "asking_price: Input should be greater than 0",
+              "step": 1
+            },
+            {
+              "quote": "asking_price: Input should be greater than 0",
+              "step": 2
+            },
+            {
+              "quote": "asking_price: Input should be greater than 0",
+              "step": 3
+            }
+          ],
+          "explanation": "The CRM is rejecting writes due to invalid asking prices, as indicated by the error messages in the DLQ entries."
+        }
+      ],
+      "escalation_reason": "The evidence shows that the CRM is rejecting writes due to invalid asking prices, but no clear reason for the target (Microsoft Lists) is provided. This could be a target-specific issue or a configuration problem.",
+      "outcome": "diagnosed",
+      "summary": "The DLQ entries are caused by invalid asking prices in the CRM system, preventing the deals from reaching Microsoft Lists."
+    },
+    "input_tokens": 3606,
+    "output_tokens": 290
+  }
+}

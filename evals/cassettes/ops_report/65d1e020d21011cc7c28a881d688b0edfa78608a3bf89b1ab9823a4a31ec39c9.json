@@ -1,0 +1,42 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Investigate the Microsoft Lists system to identify and resolve the root cause of the 500 error. Ensure that the system is functioning correctly and that there are no configuration issues or external dependencies causing the problem.",
+            "kind": "needs_fix"
+          },
+          "affected_deals": [],
+          "affected_entries": [
+            34
+          ],
+          "cause": "target-auth-failing",
+          "evidence": [
+            {
+              "quote": "GET answered 500: {\"error\":{\"code\":\"generalException\",\"message\":\"The request could not be completed.\",\"innerError\":{\"date\":\"2026-12-21T05:50:18\",\"request-id\":\"e4b2fe2c-a2af-4011-8ba0-15a7e2d3c25b\"}}",
+              "step": 1
+            },
+            {
+              "quote": "GET answered 500: {\"error\":{\"code\":\"generalException\",\"message\":\"The request could not be completed.\",\"innerError\":{\"date\":\"2026-12-21T05:50:16\",\"request-id\":\"9a42ff77-4fb9-450a-b4fe-d13489d8addf\"}}",
+              "step": 2
+            },
+            {
+              "quote": "GET answered 500: {\"error\":{\"code\":\"generalException\",\"message\":\"The request could not be completed.\",\"innerError\":{\"date\":\"2026-12-21T05:50:18\",\"request-id\":\"e4b2fe2c-a2af-4011-8ba0-15a7e2d3c25b\"}}",
+              "step": 3
+            }
+          ],
+          "explanation": "The DLQ entries are caused by a 500 error from Microsoft Lists, indicating a general exception. The error message shows the request could not be completed."
+        }
+      ],
+      "escalation_reason": "The evidence shows a consistent issue with Microsoft Lists, but no other system is failing. The exact cause is not clear, and further investigation is needed to diagnose the issue.",
+      "outcome": "diagnosed",
+      "summary": "The DLQ entries are caused by a 500 error from Microsoft Lists, indicating a general exception. The error message shows the request could not be completed. This issue is consistent across multiple attempts, suggesting a problem with the target system (Microsoft Lists)."
+    },
+    "input_tokens": 3823,
+    "output_tokens": 570
+  }
+}

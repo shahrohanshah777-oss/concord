@@ -1,0 +1,54 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Investigate the logs and configuration of the lists system to identify and resolve the underlying issue causing the 500 errors.",
+            "kind": "needs_fix"
+          },
+          "affected_deals": [],
+          "affected_entries": [
+            33
+          ],
+          "cause": "target-auth-failing",
+          "evidence": [
+            {
+              "quote": "GET answered 500: {\"error\":{\"code\":\"generalException\",\"message\":\"The request could not be completed.\",\"innerError\":{\"date\":\"2026-12-21T05:49:47\",\"request-id\":\"fe8f2731-8051-45fd-88ce-83dab39394b0\"}}",
+              "step": 1
+            },
+            {
+              "quote": "GET answered 500: {\"error\":{\"code\":\"generalException\",\"message\":\"The request could not be completed.\",\"innerError\":{\"date\":\"2026-12-21T05:49:46\",\"request-id\":\"039e45ef-8bed-47de-b069-f32d50a65415\"}}",
+              "step": 2
+            },
+            {
+              "quote": "GET answered 500: {\"error\":{\"code\":\"generalException\",\"message\":\"The request could not be completed.\",\"innerError\":{\"date\":\"2026-12-21T05:49:46\",\"request-id\":\"90f8b366-893e-43e8-a691-cc7b5bb9d4ea\"}}",
+              "step": 2
+            },
+            {
+              "quote": "PATCH answered 500: {\"error\":{\"code\":\"generalException\",\"message\":\"The request could not be completed.\",\"innerError\":{\"date\":\"2026-12-21T05:49:46\",\"request-id\":\"4eacd9a4-ee91-4e57-9b65-3181d5fbd116\"}}",
+              "step": 2
+            },
+            {
+              "quote": "PATCH answered 500: {\"error\":{\"code\":\"generalException\",\"message\":\"The request could not be completed.\",\"innerError\":{\"date\":\"2026-12-21T05:49:46\",\"request-id\":\"12c017d7-905f-45e5-b737-cebe5746844d\"}}",
+              "step": 2
+            },
+            {
+              "quote": "GET answered 500: {\"error\":{\"code\":\"generalException\",\"message\":\"The request could not be completed.\",\"innerError\":{\"date\":\"2026-12-21T05:49:46\",\"request-id\":\"4bf16a4d-09d1-4de5-a444-1e52d9333abb\"}}",
+              "step": 2
+            }
+          ],
+          "explanation": "The DLQ is filled with entries from the lists system, all with a 500 internal server error. This indicates a problem with the lists system, but the exact cause is not clear from the provided data."
+        }
+      ],
+      "escalation_reason": "It is unclear why the lists system is consistently failing with 500 errors. The operator should check the logs and configuration of the lists system to identify the root cause.",
+      "outcome": "diagnosed",
+      "summary": "The DLQ is growing due to repeated 500 internal server errors from the lists system, with no apparent cause."
+    },
+    "input_tokens": 2869,
+    "output_tokens": 854
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Fix the signature issue and then run `concord subscriptions renew` to renew the subscription.",
+            "kind": "needs_fix"
+          },
+          "affected_deals": [],
+          "affected_entries": [
+            13,
+            14
+          ],
+          "cause": "target-auth-failing",
+          "evidence": [
+            {
+              "quote": "PUT answered 401: {\"code\":\"concord_error\",\"message\":\"bad signature\"}",
+              "step": 1
+            },
+            {
+              "quote": "PUT answered 401: {\"code\":\"concord_error\",\"message\":\"bad signature\"}",
+              "step": 2
+            },
+            {
+              "quote": "PUT answered 401: {\"code\":\"concord_error\",\"message\":\"bad signature\"}",
+              "step": 3
+            }
+          ],
+          "explanation": "The DLQ entries are failing with a 401 Unauthorized error, which is a signature issue. This is the primary cause."
+        }
+      ],
+      "escalation_reason": "The evidence shows a signature issue, but the runbook search results are not clear on what specifically to fix. The runbook search results mention `subscription-renewal-failing` but do not provide a clear cause for the 401 errors.",
+      "outcome": "diagnosed",
+      "summary": "Several entries in the DLQ are failing with a 401 Unauthorized error, indicating a signature issue. The usual action for this is to fix the signature and then run `concord subscriptions renew` to renew the subscription."
+    },
+    "input_tokens": 3621,
+    "output_tokens": 355
+  }
+}

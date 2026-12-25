@@ -1,0 +1,16 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {
+        "query": "CRM API token authentication failure"
+      },
+      "thought": "The DLQ is growing due to authentication failures in the CRM system. The recent changes show a config_changed event related to the CRM API token, which could be a cause. The runbook search for CRM API token authentication failure provides guidance on what to do in this situation.",
+      "tool": "runbook_search"
+    },
+    "input_tokens": 5457,
+    "output_tokens": 90
+  }
+}

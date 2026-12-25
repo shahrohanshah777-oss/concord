@@ -1,0 +1,16 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {
+        "action": "crm_search_down"
+      },
+      "thought": "The CRM's search being down is not indicated by the metrics or recent changes. The next step is to check the audit logs for any recent actions that might have affected the CRM's search functionality.",
+      "tool": "audit_log_search"
+    },
+    "input_tokens": 1426,
+    "output_tokens": 72
+  }
+}

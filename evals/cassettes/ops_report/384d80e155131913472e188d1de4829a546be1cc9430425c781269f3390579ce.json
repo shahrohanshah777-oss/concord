@@ -1,0 +1,49 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Ensure that the shared secret for the WordPress system is correctly configured and that the signature is valid.",
+            "kind": "needs_fix"
+          },
+          "affected_deals": [],
+          "affected_entries": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "cause": "target-auth-failing",
+          "evidence": [
+            {
+              "quote": "PUT answered 401: {\"code\":\"concord_error\",\"message\":\"bad signature\"}",
+              "step": 1
+            },
+            {
+              "quote": "PUT answered 401: {\"code\":\"concord_error\",\"message\":\"bad signature\"}",
+              "step": 2
+            },
+            {
+              "quote": "PUT answered 401: {\"code\":\"concord_error\",\"message\":\"bad signature\"}",
+              "step": 3
+            },
+            {
+              "quote": "PUT answered 401: {\"code\":\"concord_error\",\"message\":\"bad signature\"}",
+              "step": 4
+            }
+          ],
+          "explanation": "The 401 errors indicate that the WordPress system is rejecting writes due to a bad signature. This is consistent with the target-auth-failing cause."
+        }
+      ],
+      "escalation_reason": "The evidence shows a consistent pattern of 401 errors, but no other causes are evident. The tools do not provide enough information to diagnose other potential issues.",
+      "outcome": "diagnosed",
+      "summary": "The DLQ is growing due to 401 errors from the WordPress system, indicating a bad signature issue. This is consistent with the target-auth-failing cause."
+    },
+    "input_tokens": 3809,
+    "output_tokens": 369
+  }
+}

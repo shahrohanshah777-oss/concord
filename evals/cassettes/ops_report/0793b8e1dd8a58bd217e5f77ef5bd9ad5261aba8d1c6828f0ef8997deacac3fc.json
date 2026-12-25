@@ -1,0 +1,49 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Investigate and fix the authentication issues in the CRM system.",
+            "kind": "needs_fix"
+          },
+          "affected_deals": [],
+          "affected_entries": [
+            19,
+            20,
+            21,
+            22
+          ],
+          "cause": "source-record-invalid",
+          "evidence": [
+            {
+              "quote": "GET answered 500: {\"error\":{\"code\":\"generalException\",\"message\":\"The request could not be completed.\"}",
+              "step": 1
+            },
+            {
+              "quote": "GET answered 401: {\"status\":\"error\",\"message\":\"Authentication credentials not found.\"}",
+              "step": 2
+            },
+            {
+              "quote": "GET answered 401: {\"status\":\"error\",\"message\":\"Authentication credentials not found.\"}",
+              "step": 3
+            },
+            {
+              "quote": "GET answered 401: {\"status\":\"error\",\"message\":\"Authentication credentials not found.\"}",
+              "step": 4
+            }
+          ],
+          "explanation": "The CRM system is not responding correctly, leading to failed writes and entries being added to the DLQ."
+        }
+      ],
+      "escalation_reason": "It is unclear why the CRM system is not responding correctly. The operator should check the CRM system logs and settings to identify the cause of the authentication issues.",
+      "outcome": "diagnosed",
+      "summary": "The DLQ is growing due to authentication issues with the CRM system, resulting in 401 errors for multiple attempts. The CRM system is not responding correctly, leading to failed writes and entries being added to the DLQ."
+    },
+    "input_tokens": 4924,
+    "output_tokens": 372
+  }
+}

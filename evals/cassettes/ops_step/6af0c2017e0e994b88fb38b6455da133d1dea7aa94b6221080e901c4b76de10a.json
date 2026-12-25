@@ -1,0 +1,17 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {
+        "name": "dlq_open",
+        "query": "system:Microsoft Lists"
+      },
+      "thought": "I will start by checking the DLQ entries to see if they are related to the issue with Microsoft Lists. I will look at the DLQ_open query to find entries with the system 'Microsoft Lists' and the status code '500' or '400', which are error codes.",
+      "tool": "dlq_list"
+    },
+    "input_tokens": 745,
+    "output_tokens": 104
+  }
+}

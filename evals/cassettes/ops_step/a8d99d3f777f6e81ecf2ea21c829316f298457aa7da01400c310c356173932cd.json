@@ -1,0 +1,16 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {
+        "action": "crm_search_down"
+      },
+      "thought": "The CRM search being down is not indicated by the DLQ, metrics, or recent changes. The audit log search also did not find any relevant entries. The next step should be to check the CRM system directly to confirm if it is indeed down.",
+      "tool": "audit_log_search"
+    },
+    "input_tokens": 1458,
+    "output_tokens": 83
+  }
+}

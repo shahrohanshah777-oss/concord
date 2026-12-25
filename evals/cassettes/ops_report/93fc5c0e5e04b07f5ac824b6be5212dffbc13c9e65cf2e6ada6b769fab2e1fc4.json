@@ -1,0 +1,48 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Check the Microsoft Lists subscription status and ensure that the webhooks are working correctly.",
+            "kind": "none"
+          },
+          "affected_deals": [],
+          "affected_entries": [],
+          "cause": "subscription-renewal-failing",
+          "evidence": [
+            {
+              "quote": "[{",
+              "step": 8
+            },
+            {
+              "quote": "[{",
+              "step": 9
+            },
+            {
+              "quote": "[{",
+              "step": 14
+            },
+            {
+              "quote": "[{",
+              "step": 15
+            },
+            {
+              "quote": "The DLQ is empty.",
+              "step": 1
+            }
+          ],
+          "explanation": "The subscription renewal is failing with a 400 error, indicating a validation issue. This is not related to the CRM edits not showing up."
+        }
+      ],
+      "escalation_reason": "The subscription renewal failure is unclear. The operator should check the Microsoft Lists subscription status and ensure that the webhooks are working correctly.",
+      "outcome": "diagnosed",
+      "summary": "The DLQ is empty, and no metrics or audit logs indicate any issues. The Microsoft Lists subscription renewal is failing, but this is not related to the CRM edits not showing up."
+    },
+    "input_tokens": 2367,
+    "output_tokens": 275
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {
+        "query": "CRM API token authentication failure"
+      },
+      "thought": "The last result showed that the DLQ is growing with entries from the CRM system, specifically with status 401 (Authentication credentials not found) and 500 (General Exception). The recent changes show a config_changed event related to the CRM API token. The DLQ entries are related to a specific deal with an error indicating a general request failure. The backlog query shows no entries, indicating no writes waiting in the system. The recent changes and DLQ entries suggest that the CRM system might be experiencing authentication issues or a general request failure. The next step is to investigate the CRM API token and check if there are any recent changes or issues related to authentication that could be causing the problem.",
+      "tool": "runbook_search"
+    },
+    "input_tokens": 5175,
+    "output_tokens": 176
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {
+        "entry": null
+      },
+      "thought": "The last result showed that the DLQ is empty and there are no failed attempts in the last hour. The lists subscription failed with a 400 error, indicating a validation issue. The runbook search found relevant sections for error 400 issues. The next step is to check the DLQ for any failed attempts related to the 400 error.",
+      "tool": "dlq_show"
+    },
+    "input_tokens": 2074,
+    "output_tokens": 105
+  }
+}

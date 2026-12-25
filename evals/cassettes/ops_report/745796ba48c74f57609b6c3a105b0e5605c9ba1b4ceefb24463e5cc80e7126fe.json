@@ -1,0 +1,34 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Fix the address field in the CRM to ensure it does not exceed the 120-character limit. After fixing, replay the entry to ensure the change is applied.",
+            "kind": "needs_fix"
+          },
+          "affected_deals": [],
+          "affected_entries": [
+            21
+          ],
+          "cause": "source-record-invalid",
+          "evidence": [
+            {
+              "quote": "PUT answered 422: {\"code\":\"concord_error\",\"message\":\"Invalid parameter(s): street is longer than 120 characters.\"}",
+              "step": 1
+            }
+          ],
+          "explanation": "The error message indicates that the street address is longer than 120 characters, which is a known limitation in the system. This is a transient error that can be cleared by fixing the address field in the CRM."
+        }
+      ],
+      "escalation_reason": "The evidence shows a specific error message, but no other related issues are found. The question is about a specific error, and the tools can only show the error message, not other potential causes.",
+      "outcome": "diagnosed",
+      "summary": "The DLQ is growing due to a single entry with a 422 error from the WordPress system, indicating an invalid parameter in the street address field. This is a known issue where the address exceeds the 120-character limit."
+    },
+    "input_tokens": 3251,
+    "output_tokens": 311
+  }
+}

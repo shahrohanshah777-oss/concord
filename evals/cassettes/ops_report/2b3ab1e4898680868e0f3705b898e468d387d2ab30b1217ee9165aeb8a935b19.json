@@ -1,0 +1,46 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Replay the failed writes to the deals to WordPress, as the authentication credentials are likely correct and the issue is with the signature.",
+            "kind": "replay"
+          },
+          "affected_deals": [
+            "e8372365-2c23-4904-b6b8-3dc4b12f4419",
+            "691581a4-c3cf-4943-8dec-c572ed29d583"
+          ],
+          "affected_entries": [
+            13,
+            14
+          ],
+          "cause": "target-auth-failing",
+          "evidence": [
+            {
+              "quote": "PUT answered 401: {\"code\":\"concord_error\",\"message\":\"bad signature\"}",
+              "step": 1
+            },
+            {
+              "quote": "PUT answered 401: {\"code\":\"concord_error\",\"message\":\"bad signature\"}",
+              "step": 2
+            },
+            {
+              "quote": "PUT answered 401: {\"code\":\"concord_error\",\"message\":\"bad signature\"}",
+              "step": 3
+            }
+          ],
+          "explanation": "The 401 Unauthorized responses are due to a bad signature error, which is a common issue in authentication systems. This error suggests that the authentication credentials or signature used to access the WordPress system are incorrect or have expired."
+        }
+      ],
+      "escalation_reason": "The evidence is clear, but the cause is not fully understood. The operator should check the configuration changes made around the time of the issue and ensure that the shared secret and webhook URL are correctly set.",
+      "outcome": "diagnosed",
+      "summary": "The issue is likely due to a bad signature error, which is causing 401 Unauthorized responses from the WordPress system for writes to deals. This is affecting two deals and is the only clear cause we can diagnose from the provided data."
+    },
+    "input_tokens": 3198,
+    "output_tokens": 439
+  }
+}

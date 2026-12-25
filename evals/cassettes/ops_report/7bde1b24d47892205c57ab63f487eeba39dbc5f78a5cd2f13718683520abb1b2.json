@@ -1,0 +1,34 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Ensure that the street field in the CRM does not exceed 120 characters.",
+            "kind": "needs_fix"
+          },
+          "affected_deals": [],
+          "affected_entries": [
+            21
+          ],
+          "cause": "transient-errors",
+          "evidence": [
+            {
+              "quote": "PUT answered 422: {\"code\":\"concord_error\",\"message\":\"Invalid parameter(s): street is longer than 120 characters.\"}",
+              "step": 1
+            }
+          ],
+          "explanation": "The write attempt to the WordPress target failed due to a validation error on the street field, which is longer than 120 characters. This is a transient error that can be addressed by ensuring that the street field does not exceed the character limit."
+        }
+      ],
+      "escalation_reason": "The evidence shows a single failed write attempt, but no other issues are evident. The operator should check if there are any recent changes to the CRM or WordPress configurations that might have caused this issue.",
+      "outcome": "diagnosed",
+      "summary": "The DLQ is growing due to a single write attempt from the CRM system to the WordPress target, which failed with a 422 status code and an error message indicating that the street field is longer than 120 characters."
+    },
+    "input_tokens": 2476,
+    "output_tokens": 297
+  }
+}

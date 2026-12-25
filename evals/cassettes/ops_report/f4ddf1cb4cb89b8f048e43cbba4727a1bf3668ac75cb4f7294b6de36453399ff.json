@@ -1,0 +1,32 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Verify the configuration of the Microsoft Lists subscription URL and ensure it is correctly set to http://concord/webhook/lists.",
+            "kind": "needs_fix"
+          },
+          "affected_deals": [],
+          "affected_entries": [],
+          "cause": "subscription-renewal-failing",
+          "evidence": [
+            {
+              "quote": "POST answered 400: {\"error\":{\"code\":\"ValidationError\",\"message\":\"Subscription validation request failed: the endpoint answered 404.\",\"innerError\":{\"date\":\"2026-12-21T05:52:21\",\"request-id\":\"c7a85060-27c9-4303-9a25-ea701b12278a\"}}",
+              "step": 8
+            }
+          ],
+          "explanation": "The subscription to Microsoft Lists is failing with a 400 error, indicating a validation issue."
+        }
+      ],
+      "escalation_reason": "The evidence shows a 400 error from Microsoft Lists, but no other issues are apparent. The subscription is failing, and the operator should check the configuration and ensure the webhook URL is correctly set.",
+      "outcome": "diagnosed",
+      "summary": "The subscription to Microsoft Lists is failing with a 400 error, indicating a validation issue."
+    },
+    "input_tokens": 1955,
+    "output_tokens": 313
+  }
+}

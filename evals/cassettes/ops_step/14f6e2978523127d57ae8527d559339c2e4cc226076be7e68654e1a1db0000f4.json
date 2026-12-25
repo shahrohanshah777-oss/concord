@@ -1,0 +1,16 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {
+        "query": "crm api token 401"
+      },
+      "thought": "The DLQ is growing with 401 errors from the CRM system. The runbook search shows two relevant sections: one for target-auth-failing and one for source-record-invalid. The CRM API token 401 issue is the most likely cause based on the error message and the runbook.",
+      "tool": "runbook_search"
+    },
+    "input_tokens": 2869,
+    "output_tokens": 99
+  }
+}

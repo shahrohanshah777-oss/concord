@@ -1,0 +1,32 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Investigate the reason for the 404 response and ensure the subscription endpoint is accessible. If the issue is temporary, wait for the endpoint to become available again. If the issue is permanent, contact Microsoft Lists support to resolve the subscription renewal failure.",
+            "kind": "needs_fix"
+          },
+          "affected_deals": [],
+          "affected_entries": [],
+          "cause": "subscription-renewal-failing",
+          "evidence": [
+            {
+              "quote": "POST answered 400: {\"error\":{\"code\":\"ValidationError\",\"message\":\"Subscription validation request failed: the endpoint answered 404.\",\"innerError\":{\"date\":\"2026-12-21T05:52:21\",\"request-id\":\"c7a85060-27c9-4303-9a25-ea701b12278a\"}}",
+              "step": 7
+            }
+          ],
+          "explanation": "The subscription renewal for Microsoft Lists failed with a 400 error, indicating a validation request failed due to a 404 response."
+        }
+      ],
+      "escalation_reason": "The reason for the failure is unclear, and it is not clear what the operator should check. The failure could be due to a temporary issue or a permanent issue with the subscription endpoint.",
+      "outcome": "diagnosed",
+      "summary": "The DLQ is empty, and there are no open metrics. The subscription renewal for Microsoft Lists failed with a 400 error, indicating a validation request failed due to a 404 response."
+    },
+    "input_tokens": 2398,
+    "output_tokens": 367
+  }
+}

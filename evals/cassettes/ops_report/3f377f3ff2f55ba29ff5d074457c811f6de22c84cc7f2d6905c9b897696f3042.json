@@ -1,0 +1,38 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Discard the DLQ entries related to the failed CRM job to prevent duplicates and allow the system to continue processing.",
+            "kind": "discard"
+          },
+          "affected_deals": [],
+          "affected_entries": [
+            30
+          ],
+          "cause": "source-record-invalid",
+          "evidence": [
+            {
+              "quote": "asking_price: Input should be greater than 0",
+              "step": 1
+            },
+            {
+              "quote": "asking_price: Input should be greater than 0",
+              "step": 2
+            }
+          ],
+          "explanation": "The CRM job failed with an error related to the `asking_price` field being less than or equal to zero."
+        }
+      ],
+      "escalation_reason": "No clear evidence of a problem related to the question. The question is about the DLQ growing, but the results show a specific error in the CRM.",
+      "outcome": "diagnosed",
+      "summary": "The DLQ is growing due to a job from the CRM failing with an error related to the `asking_price` field being less than or equal to zero. The usual action for this issue is to discard the DLQ entries."
+    },
+    "input_tokens": 2425,
+    "output_tokens": 271
+  }
+}

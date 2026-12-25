@@ -1,0 +1,43 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Ensure that the ZIP codes in the CRM and WordPress systems are correctly formatted as 5-digit codes.",
+            "kind": "needs_fix"
+          },
+          "affected_deals": [],
+          "affected_entries": [
+            22,
+            23
+          ],
+          "cause": "target-auth-failing",
+          "evidence": [
+            {
+              "quote": "PUT answered 422: {\"code\":\"concord_error\",\"message\":\"Invalid parameter(s): zip must be a 5-digit ZIP code.\"}",
+              "step": 1
+            },
+            {
+              "quote": "PUT answered 422: {\"code\":\"concord_error\",\"message\":\"Invalid parameter(s): zip must be a 5-digit ZIP code.\"}",
+              "step": 2
+            },
+            {
+              "quote": "PUT answered 422: {\"code\":\"concord_error\",\"message\":\"Invalid parameter(s): zip must be a 5-digit ZIP code.\"}",
+              "step": 3
+            }
+          ],
+          "explanation": "The DLQ entries from the WordPress system are failing with a 422 error message indicating that the ZIP code must be a 5-digit code. This suggests a validation issue with the ZIP code field."
+        }
+      ],
+      "escalation_reason": "The evidence shows that the issue is specific to the WordPress system and the ZIP code validation, but the exact cause is not clear. The tools do not show enough information to diagnose the problem further.",
+      "outcome": "diagnosed",
+      "summary": "The listings on the website are not updating because the DLQ entries from the WordPress system are causing issues with the ZIP code validation. The entries contain a 422 error message indicating that the ZIP code must be a 5-digit code."
+    },
+    "input_tokens": 3590,
+    "output_tokens": 394
+  }
+}

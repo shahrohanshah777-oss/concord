@@ -1,0 +1,40 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Ensure the CRM system is functioning correctly and check if there are any recent changes that might have caused this issue.",
+            "kind": "needs_fix"
+          },
+          "affected_deals": [
+            "422f61fc-1047-402c-80d2-55ba797b97bb"
+          ],
+          "affected_entries": [
+            28
+          ],
+          "cause": "target-auth-failing",
+          "evidence": [
+            {
+              "quote": "asking_price: Input should be greater than 0",
+              "step": 1
+            },
+            {
+              "quote": "asking_price: Input should be greater than 0",
+              "step": 2
+            }
+          ],
+          "explanation": "The CRM system is rejecting the write due to a validation error where the `asking_price` is less than or equal to 0."
+        }
+      ],
+      "escalation_reason": "The evidence shows a validation error, but no other issues are apparent. The operator should check if the CRM system is functioning correctly and if there are any recent changes that might have caused this issue.",
+      "outcome": "diagnosed",
+      "summary": "The issue is likely due to a validation error in the CRM system, preventing the deal from being synced. The DLQ entry shows an error related to the `asking_price` being less than or equal to 0."
+    },
+    "input_tokens": 2856,
+    "output_tokens": 318
+  }
+}

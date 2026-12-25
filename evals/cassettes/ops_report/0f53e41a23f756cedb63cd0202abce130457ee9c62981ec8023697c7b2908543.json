@@ -1,0 +1,36 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Investigate and resolve the network connectivity issue to the WordPress target.",
+            "kind": "needs_fix"
+          },
+          "affected_deals": [],
+          "affected_entries": [],
+          "cause": "target-unreachable",
+          "evidence": [
+            {
+              "quote": "ConnectError: connection refused",
+              "step": 3
+            },
+            {
+              "quote": "count: 20, system: 'wordpress', what: 'writes waiting'",
+              "step": 4
+            }
+          ],
+          "explanation": "The connection error to the WordPress target is causing writes to wait in the outbox."
+        }
+      ],
+      "escalation_reason": "The connection error to the WordPress target is unclear. The operator should check the network connectivity and any recent changes to the WordPress settings.",
+      "outcome": "diagnosed",
+      "summary": "The website isn't getting updates because the WordPress target is experiencing a connection error, which is causing writes to wait in the outbox."
+    },
+    "input_tokens": 1797,
+    "output_tokens": 230
+  }
+}

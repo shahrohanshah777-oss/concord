@@ -1,0 +1,16 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {
+        "name": "dlq_open"
+      },
+      "thought": "I will start by checking the DLQ entries to see if they are consistent in terms of system and status, which might indicate a common cause. I will then look at the metrics to see if there are any patterns or anomalies that could explain the growing DLQ.",
+      "tool": "dlq_list"
+    },
+    "input_tokens": 735,
+    "output_tokens": 86
+  }
+}

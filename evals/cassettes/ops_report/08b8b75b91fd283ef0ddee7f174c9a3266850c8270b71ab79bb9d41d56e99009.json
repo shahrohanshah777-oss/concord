@@ -1,0 +1,88 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "The operator should check the logs for any recent changes or errors that might have caused the 429 error.",
+            "kind": "none"
+          },
+          "affected_deals": [],
+          "affected_entries": [],
+          "cause": "target-throttling",
+          "evidence": [
+            {
+              "quote": "400 or 422 from a target, with a validation message. Other writes to the same target succeed.",
+              "step": 3
+            },
+            {
+              "quote": "37 writes to CRM, 34 writes to Lists, 19 writes to WordPress, 9 writes delivered to CRM, 17 writes delivered to Lists, 19 writes delivered to WordPress.",
+              "step": 4
+            },
+            {
+              "quote": "2 writes waiting in the outbox for Lists.",
+              "step": 5
+            },
+            {
+              "quote": "crm: blocked_for_seconds: null, breaker: closed, failures: 0; lists: blocked_for_seconds: 3596, breaker: closed, failures: 0; wordpress: blocked_for_seconds: null, breaker: closed, failures: 0.",
+              "step": 6
+            },
+            {
+              "quote": "crm: last_hour: 37, last_received: 2026-12-21T05:50:52+00:00; lists: last_hour: 17, last_received: 2026-12-21T05:50:52+00:00; wordpress: last_hour: 19, last_received: 2026-12-21T05:50:52+00:00.",
+              "step": 7
+            },
+            {
+              "quote": "lists_subscription: no rows.",
+              "step": 8
+            },
+            {
+              "quote": "reconciliation: no rows.",
+              "step": 9
+            },
+            {
+              "quote": "conflicts_last_day: no rows.",
+              "step": 10
+            },
+            {
+              "quote": "No changes to Concord's settings are recorded.",
+              "step": 11
+            },
+            {
+              "quote": "No audit records match.",
+              "step": 12
+            },
+            {
+              "quote": "Error: 'all' isn't a deal id; deal ids are UUIDs.",
+              "step": 13
+            },
+            {
+              "quote": "Error: 'a specific deal ID' isn't a deal id; deal ids are UUIDs.",
+              "step": 14
+            },
+            {
+              "quote": "There is no DLQ entry 1.",
+              "step": 15
+            },
+            {
+              "quote": "No audit records match.",
+              "step": 16
+            },
+            {
+              "quote": "Error: dlq_show needs entry.",
+              "step": 17
+            }
+          ],
+          "explanation": "The connection to Microsoft Lists is experiencing a 429 error (too many requests). The breaker is closed, but the issue persists. The operator should check the logs for any recent changes or errors that might have caused the 429 error."
+        }
+      ],
+      "escalation_reason": "The connection to Microsoft Lists is experiencing a 429 error (too many requests). The breaker is closed, but the issue persists. The operator should check the logs for any recent changes or errors that might have caused the 429 error.",
+      "outcome": "diagnosed",
+      "summary": "The DLQ is empty, and there are no issues with the target or source systems. The connection to Microsoft Lists is experiencing a 429 error (too many requests) and the breaker is closed, indicating that the issue is likely temporary and not related to the operator's changes."
+    },
+    "input_tokens": 2019,
+    "output_tokens": 868
+  }
+}

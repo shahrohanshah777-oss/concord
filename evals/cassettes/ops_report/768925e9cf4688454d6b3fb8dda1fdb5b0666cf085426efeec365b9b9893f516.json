@@ -1,0 +1,40 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Verify the `asking_price` value in the CRM record and ensure it is valid (greater than 0).",
+            "kind": "needs_fix"
+          },
+          "affected_deals": [
+            "da3a9535-716d-4059-8d8c-487c7758bb2b"
+          ],
+          "affected_entries": [
+            31
+          ],
+          "cause": "source-record-invalid",
+          "evidence": [
+            {
+              "quote": "asking_price: Input should be greater than 0",
+              "step": 1
+            },
+            {
+              "quote": "asking_price: Input should be greater than 0",
+              "step": 2
+            }
+          ],
+          "explanation": "The CRM record has an invalid `asking_price` value, which is causing the DLQ entry."
+        }
+      ],
+      "escalation_reason": "The cause is not clear from the provided results. The results show an error message but do not provide enough context to diagnose the exact cause. The operator should check the CRM record for the `asking_price` field and ensure it is valid.",
+      "outcome": "diagnosed",
+      "summary": "The dead-letter queue contains one entry with an error message indicating that the `asking_price` field should be greater than 0. This issue is related to a CRM record with an invalid `asking_price` value."
+    },
+    "input_tokens": 2425,
+    "output_tokens": 318
+  }
+}

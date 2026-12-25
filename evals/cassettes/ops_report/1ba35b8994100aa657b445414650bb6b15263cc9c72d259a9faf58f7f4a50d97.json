@@ -1,0 +1,64 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Monitor the circuit breaker status and the recent webhooks from Microsoft Lists to ensure they are functioning correctly. If the circuit breaker remains open, consider investigating the connection issues with the WordPress system.",
+            "kind": "wait"
+          },
+          "affected_deals": [],
+          "affected_entries": [],
+          "cause": "target-throttling",
+          "evidence": [
+            {
+              "quote": "attempts: 10, error: 'ConnectError: connection refused', kind: 'write', status: null, system: 'wordpress'",
+              "step": 3
+            },
+            {
+              "quote": "blocked_for_seconds: 2, breaker: 'open', failures: 5, system: 'wordpress'",
+              "step": 6
+            },
+            {
+              "quote": "Error: 'unknown' isn't a deal id; deal ids are UUIDs",
+              "step": 12
+            },
+            {
+              "quote": "Error: 'specific_deal_id' isn't a deal id; deal ids are UUIDs",
+              "step": 13
+            },
+            {
+              "quote": "No audit records match.",
+              "step": 14
+            },
+            {
+              "quote": "lists_subscription: no rows.",
+              "step": 15
+            },
+            {
+              "quote": "reconciliation: no rows.",
+              "step": 16
+            },
+            {
+              "quote": "conflicts_last_day: no rows.",
+              "step": 17
+            },
+            {
+              "quote": "recent_changes: no changes to Concord's settings are recorded.",
+              "step": 18
+            }
+          ],
+          "explanation": "The DLQ is empty, indicating no stuck writes are currently in the queue. The circuit breaker for the WordPress system is open, suggesting that writes are being throttled. The webhooks from Microsoft Lists are also open, which is expected since there are no failed subscription renewals."
+        }
+      ],
+      "escalation_reason": "It is unclear what is causing the writes to be stuck. The operator should check the circuit breaker status and the recent webhooks from Microsoft Lists to ensure they are functioning correctly.",
+      "outcome": "diagnosed",
+      "summary": "The DLQ is empty and there are no recent errors or issues in the metrics. No audit records indicate stuck writes."
+    },
+    "input_tokens": 2017,
+    "output_tokens": 521
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {
+        "entry": 5
+      },
+      "thought": "The last result showed three CRM entries with the same error. I will check one of them in full to see if it provides more details.",
+      "tool": "dlq_show"
+    },
+    "input_tokens": 1093,
+    "output_tokens": 59
+  }
+}

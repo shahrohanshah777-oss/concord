@@ -1,0 +1,44 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "No specific action is needed as the system is functioning as expected.",
+            "kind": "none"
+          },
+          "affected_deals": [],
+          "affected_entries": [],
+          "cause": "transient-errors",
+          "evidence": [
+            {
+              "quote": "GET answered 500: {\"error\":{\"code\":\"generalException\",\"message\":\"The request could not be completed.\",\"innerError\":{\"dat",
+              "step": 3
+            },
+            {
+              "quote": "PATCH answered 500: {\"error\":{\"code\":\"generalException\",\"message\":\"The request could not be completed.\",\"innerError\":{\"dat",
+              "step": 3
+            },
+            {
+              "quote": "GET answered 500: {\"error\":{\"code\":\"generalException\",\"message\":\"The request could not be completed.\",\"innerError\":{\"dat",
+              "step": 2
+            },
+            {
+              "quote": "GET answered 503: {\"code\":\"concord_error\",\"message\":\"injected failure\"}",
+              "step": 2
+            }
+          ],
+          "explanation": "The DLQ is empty, indicating no failed writes have been recorded. The attempt logs show no errors or failures, suggesting the system is functioning as expected."
+        }
+      ],
+      "escalation_reason": "The results show no issues, but it's unclear if the system is functioning as expected. The operator should check if there are any recent changes to the settings or if the system is expected to be under heavy load.",
+      "outcome": "diagnosed",
+      "summary": "The DLQ is empty and there are no open DLQ entries. No errors or failures have been reported in the attempt logs."
+    },
+    "input_tokens": 2070,
+    "output_tokens": 388
+  }
+}

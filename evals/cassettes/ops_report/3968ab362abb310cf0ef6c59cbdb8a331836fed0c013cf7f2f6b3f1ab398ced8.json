@@ -1,0 +1,34 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Ensure that the `asking_price` field in the CRM system is correctly set to a valid integer value.",
+            "kind": "needs_fix"
+          },
+          "affected_deals": [],
+          "affected_entries": [
+            18
+          ],
+          "cause": "source-record-invalid",
+          "evidence": [
+            {
+              "quote": "asking_price: Input should be a valid integer",
+              "step": 1
+            }
+          ],
+          "explanation": "The CRM system is sending a job to the DLQ with an error message indicating that the `asking_price` field is invalid (not a valid integer)."
+        }
+      ],
+      "escalation_reason": "No clear evidence of a problem related to the question. The logs show a 500 error, but no other issues are reported.",
+      "outcome": "diagnosed",
+      "summary": "The DLQ contains an entry with a 500 error related to the `asking_price` field being invalid. The usual action for this issue is to fix the invalid record in the CRM system."
+    },
+    "input_tokens": 2615,
+    "output_tokens": 243
+  }
+}

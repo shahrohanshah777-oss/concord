@@ -1,0 +1,38 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Investigate the CRM and WordPress logs for more details about the invalid asking price error.",
+            "kind": "needs_fix"
+          },
+          "affected_deals": [],
+          "affected_entries": [
+            12
+          ],
+          "cause": "target-auth-failing",
+          "evidence": [
+            {
+              "quote": "asking_price: Input should be greater than 0",
+              "step": 1
+            },
+            {
+              "quote": "asking_price: Input should be greater than 0",
+              "step": 2
+            }
+          ],
+          "explanation": "The CRM write failed due to an invalid asking price, which is a common issue. The DLQ entry indicates this error."
+        }
+      ],
+      "escalation_reason": "The evidence is not clear enough to diagnose the exact cause. The operator should check the CRM and WordPress logs for more details.",
+      "outcome": "diagnosed",
+      "summary": "The DLQ contains an entry related to a CRM write with an error about an invalid asking price. The target-auth-failing cause is the most likely explanation."
+    },
+    "input_tokens": 2492,
+    "output_tokens": 250
+  }
+}

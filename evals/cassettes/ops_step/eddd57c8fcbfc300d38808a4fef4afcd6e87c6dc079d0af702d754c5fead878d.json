@@ -1,0 +1,16 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {
+        "query": "DLQ 500"
+      },
+      "thought": "The last result showed a DLQ entry with a status code 500, indicating a failed write to Microsoft Lists. The DLQ entry shows multiple failed attempts, including a PATCH and a GET request. The metrics query shows that this is the only open DLQ entry for the lists system in the last hour. The recent_changes tool shows no changes to Concord's settings. The audit_log_search did not find any relevant audit records. The next step is to check the runbook for a potential cause of this issue.",
+      "tool": "runbook_search"
+    },
+    "input_tokens": 2718,
+    "output_tokens": 141
+  }
+}

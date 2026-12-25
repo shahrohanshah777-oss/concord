@@ -1,0 +1,48 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Replay the DLQ entries to ensure they are sent again.",
+            "kind": "replay"
+          },
+          "affected_deals": [
+            "f9d64477-3134-49e5-b346-aa7703125c79",
+            "d5431884-9d2c-4415-b04e-2f43b5fd25f5",
+            "1c39458f-1ee7-41d2-986b-25a266342775"
+          ],
+          "affected_entries": [
+            5,
+            6,
+            7
+          ],
+          "cause": "source-record-invalid",
+          "evidence": [
+            {
+              "quote": "asking_price: Input should be greater than 0",
+              "step": 1
+            },
+            {
+              "quote": "asking_price: Input should be greater than 0",
+              "step": 2
+            },
+            {
+              "quote": "asking_price: Input should be greater than 0",
+              "step": 1
+            }
+          ],
+          "explanation": "The DLQ entries are caused by invalid asking prices in CRM records, which is a known issue where someone edits a field outside of Concord's control, such as the asking price in WordPress."
+        }
+      ],
+      "escalation_reason": "The cause is unclear, but it is a known issue where external changes cause invalid entries in the DLQ. The operator should be informed about the known issue and the steps to take.",
+      "outcome": "diagnosed",
+      "summary": "The DLQ entries are caused by invalid asking prices in CRM records, which is a known issue where someone edits a field outside of Concord's control, such as the asking price in WordPress."
+    },
+    "input_tokens": 2486,
+    "output_tokens": 417
+  }
+}

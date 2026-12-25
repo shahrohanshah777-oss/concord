@@ -1,0 +1,32 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "The deal does not exist, so no action is needed.",
+            "kind": "none"
+          },
+          "affected_deals": [],
+          "affected_entries": [],
+          "cause": "retries-exhausted",
+          "evidence": [
+            {
+              "quote": "There is no deal 124e334b-1d82-4b37-998c-0f2ec5605acc.",
+              "step": 12
+            }
+          ],
+          "explanation": "The deal does not exist in Concord's database."
+        }
+      ],
+      "escalation_reason": "The operator is asking about a specific deal that does not exist. The evidence shows no relevant entries in the DLQ, metrics, or audit logs.",
+      "outcome": "diagnosed",
+      "summary": "The deal 124e334b-1d82-4b37-998c-0f2ec5605acc does not exist in Concord's database. No DLQ entries, metrics, or audit logs indicate any issues with this deal."
+    },
+    "input_tokens": 1904,
+    "output_tokens": 263
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {
+        "deal_id": "4a84e30c-a9ef-4aa5-9540-09da09b1145c"
+      },
+      "thought": "The recent changes show a config_changed event related to the CRM API token. Since the DLQ is growing, it's likely related to authentication issues. I will check the CRM UI attempts to see if there are any other failed attempts.",
+      "tool": "deal_status"
+    },
+    "input_tokens": 2047,
+    "output_tokens": 109
+  }
+}

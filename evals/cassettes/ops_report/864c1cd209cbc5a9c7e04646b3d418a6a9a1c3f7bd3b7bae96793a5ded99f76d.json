@@ -1,0 +1,34 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Replay the DLQ entry to ensure it is written with the correct API token settings.",
+            "kind": "replay"
+          },
+          "affected_deals": [],
+          "affected_entries": [
+            20
+          ],
+          "cause": "target-auth-failing",
+          "evidence": [
+            {
+              "quote": "GET answered 401: {\"status\":\"error\",\"message\":\"Authentication credentials not found.\",\"correlationId\":\"7d7f741e-ddd8-43d4-a95b-2986e0e7131f\",\"category\":\"INVALID_AUTHENTICATION\"}",
+              "step": 2
+            }
+          ],
+          "explanation": "The CRM is receiving 401 errors, which are typically caused by authentication issues. In this case, it suggests a misalignment between Concord's `.env` settings and the CRM's settings for the API token."
+        }
+      ],
+      "escalation_reason": "The evidence is clear, but the runbooks suggest a known issue with API token misalignment. The runbooks provide clear steps to fix the issue.",
+      "outcome": "diagnosed",
+      "summary": "The DLQ is growing due to 401 errors from the CRM system, indicating a misalignment between Concord's `.env` settings and the CRM's settings for the API token."
+    },
+    "input_tokens": 3080,
+    "output_tokens": 311
+  }
+}

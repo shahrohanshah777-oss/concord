@@ -1,0 +1,16 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {
+        "deal_id": "a52a74c5-2cf8-4218-8946-59749bfa8773"
+      },
+      "thought": "The DLQ entry shows a 500 error, and the audit log search did not find any relevant entries. The runbook search for DLQ 500 provides guidance on what to do. Since the DLQ is growing and the share of failed attempts is not growing, the transient errors section of the runbook suggests taking no action. The next step is to monitor the situation and consider if any changes need to be made to the target system (Microsoft Lists).",
+      "tool": "deal_status"
+    },
+    "input_tokens": 2984,
+    "output_tokens": 161
+  }
+}

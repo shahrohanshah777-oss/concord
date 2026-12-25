@@ -1,0 +1,16 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {
+        "deal_id": "427df99e-1209-4477-b231-cb378a1cbcd4"
+      },
+      "thought": "The last results show that there are two DLQ entries with a 401 error, indicating authentication issues. The DLQ entries are open and have not been resolved. The metrics show that there were no writes delivered in the last hour, which is unusual given the number of failed attempts. The recent changes show a config_changed event related to the CRM API token. I need to check the affected deals and the DLQ entries in more detail to understand the full context.",
+      "tool": "deal_status"
+    },
+    "input_tokens": 3076,
+    "output_tokens": 156
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "model": "qwen2.5:3b",
+  "not_json": "the answer isn't JSON: Expecting ',' delimiter: line 131 column 4 (char 4410)",
+  "prompt": "ops_report@v2",
+  "provider": "ollama"
+}

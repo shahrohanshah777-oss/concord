@@ -1,0 +1,88 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Concord is working as designed. No further action is needed.",
+            "kind": "none"
+          },
+          "affected_deals": [],
+          "affected_entries": [],
+          "cause": "transient-errors",
+          "evidence": [
+            {
+              "quote": "open_dlq_entries: []",
+              "step": 12
+            },
+            {
+              "quote": "waiting_writes: []",
+              "step": 13
+            },
+            {
+              "quote": "No changes to Concord's settings are recorded.",
+              "step": 11
+            },
+            {
+              "quote": "No runbook section matches.",
+              "step": 14
+            },
+            {
+              "quote": "open_dlq_entries: []",
+              "step": 1
+            },
+            {
+              "quote": "attempts_open: no rows.",
+              "step": 2
+            },
+            {
+              "quote": "attempts_last_hour: no rows.",
+              "step": 3
+            },
+            {
+              "quote": "delivered_last_hour: [\"{\\\"count\\\": 36, \\\"system\\\": \\\"crm\\\", \\\"what\\\": \\\"job done\\\"}\", \"{\\\"count\\\": 36, \\\"system\\\": \\\"lists\\\", \\\"what\\\": \\\"job done\\\"}\", \"{\\\"count\\\": 22, \\\"system\\\": \\\"wordpress\\\", \\\"what\\\": \\\"job done\\\"}\", \"{\\\"count\\\": 9, \\\"system\\\": \\\"crm\\\", \\\"what\\\": \\\"write delivered\\\"}\", \"{\\\"count\\\": 18, \\\"system\\\": \\\"lists\\\", \\\"what\\\": \\\"write delivered\\\"}\", \"{\\\"count\\\": 20, \\\"system\\\": \\\"wordpress\\\", \\\"what\\\": \\\"write delivered\\\"}\"]",
+              "step": 4
+            },
+            {
+              "quote": "backlog: no rows.",
+              "step": 5
+            },
+            {
+              "quote": "breakers: [{\"blocked_for_seconds\": null, \"breaker\": \"closed\", \"failures\": 0, \"system\": \"crm\"}, {\"blocked_for_seconds\": null, \"breaker\": \"closed\", \"failures\": 0, \"system\": \"lists\"}, {\"blocked_for_seconds\": null, \"breaker\": \"closed\", \"failures\": 0, \"system\": \"wordpress\"}]",
+              "step": 6
+            },
+            {
+              "quote": "webhooks: [{\"last_hour\": 36, \"last_received\": \"2026-12-21T05:52:04+00:00\", \"source\": \"crm\"}, {\"last_hour\": 18, \"last_received\": \"2026-12-21T05:52:06+00:00\", \"source\": \"lists\"}, {\"last_hour\": 22, \"last_received\": \"2026-12-21T05:52:06+00:00\", \"source\": \"wordpress\"}]",
+              "step": 7
+            },
+            {
+              "quote": "lists_subscription: no rows.",
+              "step": 8
+            },
+            {
+              "quote": "reconciliation: no rows.",
+              "step": 9
+            },
+            {
+              "quote": "conflicts_last_day: [{\"conflicts\": 2, \"deal_id\": \"2319344e-50cf-435a-894c-91dd8b9a6665\", \"example\": \"{\\\"fields\\\": {\\\"asking_price\\\": {\\\"kept\\\": 45000000, \\\"rejected\\\": 40500000}}}\", \"last\": \"2026-12-21T05:52:06+00:00\", \"system\": \"wordpress\"}]",
+              "step": 10
+            },
+            {
+              "quote": "Error: dlq_show needs entry",
+              "step": 15
+            }
+          ],
+          "explanation": "The DLQ is empty, and there are no entries in the audit log indicating a conflict. The recent changes show no changes to the deal's fields."
+        }
+      ],
+      "escalation_reason": "The evidence is thin. No clear cause is found, and the tools do not show any issues related to the problem reported.",
+      "outcome": "diagnosed",
+      "summary": "The DLQ is empty and no metrics show any issues. There are no entries in the audit log indicating a conflict. The recent changes show no changes to the deal's fields."
+    },
+    "input_tokens": 3113,
+    "output_tokens": 1098
+  }
+}

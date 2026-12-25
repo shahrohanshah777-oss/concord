@@ -1,0 +1,108 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "The operator should check if there are any recent changes to the settings or if there are any other tools that can provide more insight into the sync lag issue.",
+            "kind": "none"
+          },
+          "affected_deals": [],
+          "affected_entries": [],
+          "cause": "transient-errors",
+          "evidence": [
+            {
+              "quote": "The DLQ is empty.",
+              "step": 1
+            },
+            {
+              "quote": "dlq_open: no rows.",
+              "step": 2
+            },
+            {
+              "quote": "Retry-After: 2026-12-21T05:51:01+00:00, status: 429, system: 'lists'",
+              "step": 3
+            },
+            {
+              "quote": "count: 33, system: 'crm', what: 'job done'",
+              "step": 4
+            },
+            {
+              "quote": "count: 30, system: 'lists', what: 'job done'",
+              "step": 4
+            },
+            {
+              "quote": "count: 17, system: 'wordpress', what: 'job done'",
+              "step": 4
+            },
+            {
+              "quote": "count: 8, system: 'crm', what: 'write delivered'",
+              "step": 4
+            },
+            {
+              "quote": "count: 15, system: 'lists', what: 'write delivered'",
+              "step": 4
+            },
+            {
+              "quote": "count: 17, system: 'wordpress', what: 'write delivered'",
+              "step": 4
+            },
+            {
+              "quote": "count: 2, system: 'lists', what: 'writes waiting'",
+              "step": 5
+            },
+            {
+              "quote": "crm: 'blocked_for_seconds': null, 'breaker': 'closed', 'failures': 0",
+              "step": 6
+            },
+            {
+              "quote": "lists: 'blocked_for_seconds': null, 'breaker': 'closed', 'failures': 0",
+              "step": 6
+            },
+            {
+              "quote": "wordpress: 'blocked_for_seconds': null, 'breaker': 'closed', 'failures': 0",
+              "step": 6
+            },
+            {
+              "quote": "crm: 'last_hour': 33, 'last_received': '2026-12-21T05:51:00+00:00'",
+              "step": 7
+            },
+            {
+              "quote": "lists: 'last_hour': 15, 'last_received': '2026-12-21T05:51:00+00:00'",
+              "step": 7
+            },
+            {
+              "quote": "wordpress: 'last_hour': 17, 'last_received': '2026-12-21T05:51:01+00:00'",
+              "step": 7
+            },
+            {
+              "quote": "no rows.",
+              "step": 8
+            },
+            {
+              "quote": "no rows.",
+              "step": 9
+            },
+            {
+              "quote": "no rows.",
+              "step": 10
+            },
+            {
+              "quote": "No changes to Concord's settings are recorded.",
+              "step": 11
+            }
+          ],
+          "explanation": "The DLQ is empty and no metrics show any issues. The backlog is low and all breakers are closed. No webhooks from Microsoft Lists are received, but this is expected as the tool results do not show any issues related to this."
+        }
+      ],
+      "escalation_reason": "The results do not show enough to diagnose the problem. The operator should check if there are any recent changes to the settings or if there are any other tools that can provide more insight into the sync lag issue.",
+      "outcome": "diagnosed",
+      "summary": "The DLQ is empty and no metrics show any issues. The backlog is low and all breakers are closed. No webhooks from Microsoft Lists are received, but this is expected as the tool results do not show any issues related to this."
+    },
+    "input_tokens": 1803,
+    "output_tokens": 966
+  }
+}

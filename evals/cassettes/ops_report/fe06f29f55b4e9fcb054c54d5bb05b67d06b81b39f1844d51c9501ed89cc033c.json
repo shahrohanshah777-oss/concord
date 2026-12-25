@@ -1,0 +1,41 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Review and correct the CRM and WordPress configurations to ensure that asking prices are valid and authentication credentials are correct.",
+            "kind": "needs_fix"
+          },
+          "affected_deals": [],
+          "affected_entries": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "cause": "source-record-invalid",
+          "evidence": [
+            {
+              "quote": "asking_price: Input should be a valid integer",
+              "step": 2
+            },
+            {
+              "quote": "PUT answered 401: {\"code\":\"concord_error\",\"message\":\"bad signature\"}",
+              "step": 3
+            }
+          ],
+          "explanation": "The CRM entries have an error indicating an invalid asking price, and the WordPress entries have a 401 Unauthorized error. These are clear issues that need to be addressed."
+        }
+      ],
+      "escalation_reason": "The evidence shows the cause of the problem, but no other issues are apparent. The operator should check the CRM and WordPress configurations and logs for any recent changes or errors.",
+      "outcome": "diagnosed",
+      "summary": "The DLQ is growing due to two CRM entries with invalid asking prices, and two WordPress entries with 401 Unauthorized errors. These issues are clear and can be addressed."
+    },
+    "input_tokens": 3891,
+    "output_tokens": 294
+  }
+}

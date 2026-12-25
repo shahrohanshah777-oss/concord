@@ -1,0 +1,40 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Fix the deal in the CRM where the asking price is invalid. Save the deal and send a new webhook, then replay the entry or let a later change close it.",
+            "kind": "needs_fix"
+          },
+          "affected_deals": [
+            "363c9d9d-7015-4ff0-9daf-6cdcb6f16cd2"
+          ],
+          "affected_entries": [
+            12
+          ],
+          "cause": "source-record-invalid",
+          "evidence": [
+            {
+              "quote": "asking_price: Input should be greater than 0",
+              "step": 1
+            },
+            {
+              "quote": "asking_price: Input should be greater than 0",
+              "step": 2
+            }
+          ],
+          "explanation": "The DLQ entry is due to a job from the CRM in the DLQ with an error saying the record is invalid, specifically a negative price in the fetched state."
+        }
+      ],
+      "escalation_reason": "The evidence shows a negative price, which is a known invalid value. The usual action for this is to fix the deal in the CRM, but no other issues are evident.",
+      "outcome": "diagnosed",
+      "summary": "The DLQ entry is related to a source-record-invalid issue in the CRM, where the asking price is invalid. The evidence shows a negative price in the fetched state."
+    },
+    "input_tokens": 3254,
+    "output_tokens": 321
+  }
+}

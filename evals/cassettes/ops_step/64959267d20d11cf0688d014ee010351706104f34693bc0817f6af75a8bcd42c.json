@@ -1,0 +1,14 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {},
+      "thought": "I need to check the DLQ entries for the same system and status to find if there are multiple entries with the same issue. This will help me understand if the issue is isolated or affecting multiple deals.",
+      "tool": "dlq_list"
+    },
+    "input_tokens": 1711,
+    "output_tokens": 63
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {
+        "query": "target-auth-failing"
+      },
+      "thought": "The DLQ entries show 401 errors, indicating a bad signature issue. The recent_changes tool shows a config_changed event, which could be related to the signature issue. The runbook_search tool shows a section for target-auth-failing, which matches the 401 errors. I will check the recent_changes details to see if the signature configuration has changed.",
+      "tool": "runbook_search"
+    },
+    "input_tokens": 3973,
+    "output_tokens": 109
+  }
+}

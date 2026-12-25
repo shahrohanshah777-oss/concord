@@ -1,0 +1,40 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Fix the CRM job to ensure the asking price is valid and greater than zero.",
+            "kind": "needs_fix"
+          },
+          "affected_deals": [
+            "85853da9-3c20-4448-9dfb-c31038597419"
+          ],
+          "affected_entries": [
+            27
+          ],
+          "cause": "source-record-invalid",
+          "evidence": [
+            {
+              "quote": "asking_price: Input should be greater than 0",
+              "step": 1
+            },
+            {
+              "quote": "asking_price: Input should be greater than 0",
+              "step": 2
+            }
+          ],
+          "explanation": "The CRM job failed with an error about the asking price being less than or equal to zero."
+        }
+      ],
+      "escalation_reason": "The results show a single DLQ entry with an error message, but no other evidence of the issue. The question is about a specific error, and the tools don't provide more context.",
+      "outcome": "diagnosed",
+      "summary": "The DLQ is growing due to a job from the CRM failing with an error about the asking price being less than or equal to zero. The CRM job has been retried 8 times in a row, but the issue persists."
+    },
+    "input_tokens": 2862,
+    "output_tokens": 303
+  }
+}

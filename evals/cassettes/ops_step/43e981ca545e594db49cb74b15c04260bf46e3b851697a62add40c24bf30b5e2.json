@@ -1,0 +1,16 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {
+        "action": "dlq_replayed"
+      },
+      "thought": "The last result showed a DLQ entry with a status code of 500, indicating a failed write to Microsoft Lists. The DLQ entry has been fully shown, and the attempts are all in the last hour. The metrics query shows that there were 12 attempts in the last hour for this system with a status code of 500. The backlog query returned no rows, indicating no writes waiting. The breakers query shows that all systems are closed. The webhooks query shows that there were 43 webhooks received in the last hour from CRM. The lists_subscription query returned no rows, and the reconciliation and conflicts_last_day queries also returned no rows. The recent_changes query shows no changes to Concord's settings. The next step is to check the audit logs to see if there are any relevant entries.",
+      "tool": "audit_log_search"
+    },
+    "input_tokens": 2685,
+    "output_tokens": 202
+  }
+}

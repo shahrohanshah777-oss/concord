@@ -1,0 +1,16 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {
+        "action": "dlq_replayed"
+      },
+      "thought": "The last results showed no DLQ entries, no failed attempts in the last hour, and no backlog. The recent changes to Concord's settings are also empty. The operator's question about 5xx errors in the logs is not directly answered by these results. I need to check the audit logs to see if there are any relevant entries that might indicate the cause of the 5xx errors.",
+      "tool": "audit_log_search"
+    },
+    "input_tokens": 1679,
+    "output_tokens": 113
+  }
+}

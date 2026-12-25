@@ -1,0 +1,16 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {
+        "query": "lists_subscription_failed"
+      },
+      "thought": "The last results show that the config change happened around the same time as the issues started. The DLQ entries indicate that the writes to WordPress failed with a 401 Unauthorized error. The recent_changes show that the config_changed events occurred at the same time. The lists_subscription failed with a 400 error, which is related to the config change. The DLQ entries and recent_changes suggest that the config change might have affected the WordPress subscription. I need to check the details of the lists_subscription failed event and the affected entries in the WordPress system.",
+      "tool": "runbook_search"
+    },
+    "input_tokens": 3059,
+    "output_tokens": 146
+  }
+}

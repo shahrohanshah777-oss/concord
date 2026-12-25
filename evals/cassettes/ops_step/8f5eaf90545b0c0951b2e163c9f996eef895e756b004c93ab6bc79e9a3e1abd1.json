@@ -1,0 +1,14 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {},
+      "thought": "Check the recent changes to see if there were any system failures or authentication issues that could have caused the DLQ entries.",
+      "tool": "recent_changes"
+    },
+    "input_tokens": 1945,
+    "output_tokens": 45
+  }
+}

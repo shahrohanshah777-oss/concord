@@ -1,0 +1,43 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Review the config change logs to ensure that the `wordpress_shared_secret` and `lists_webhook_url` were updated correctly and that the affected entries in the DLQ were properly handled.",
+            "kind": "needs_fix"
+          },
+          "affected_deals": [],
+          "affected_entries": [
+            13,
+            14
+          ],
+          "cause": "target-auth-failing",
+          "evidence": [
+            {
+              "quote": "PUT answered 401: {\"code\":\"concord_error\",\"message\":\"bad signature\"}",
+              "step": 1
+            },
+            {
+              "quote": "PUT answered 401: {\"code\":\"concord_error\",\"message\":\"bad signature\"}",
+              "step": 2
+            },
+            {
+              "quote": "PUT answered 401: {\"code\":\"concord_error\",\"message\":\"bad signature\"}",
+              "step": 3
+            }
+          ],
+          "explanation": "The config change affected the `wordpress_shared_secret` and `lists_webhook_url`, which could have invalidated the authentication for the affected entries in the DLQ."
+        }
+      ],
+      "escalation_reason": "The config change is the most likely cause of the issues. The operator should check the config change logs to understand the details of the changes made.",
+      "outcome": "diagnosed",
+      "summary": "Several entries in the DLQ are failing with a 401 Unauthorized error, likely due to a config change that affected the `wordpress_shared_secret` and `lists_webhook_url`. The config change is the most likely cause of the issues."
+    },
+    "input_tokens": 3352,
+    "output_tokens": 361
+  }
+}

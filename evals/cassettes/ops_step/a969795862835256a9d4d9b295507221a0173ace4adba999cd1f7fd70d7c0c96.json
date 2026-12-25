@@ -1,0 +1,16 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {
+        "query": "lists_subscription_failed"
+      },
+      "thought": "The DLQ and metrics show no issues, and the recent changes indicate a config_changed event related to the lists_webhook_url. The lists_subscription query shows a recent failure. The next step is to check the details of the lists_subscription failure to understand the issue better.",
+      "tool": "runbook_search"
+    },
+    "input_tokens": 1662,
+    "output_tokens": 87
+  }
+}

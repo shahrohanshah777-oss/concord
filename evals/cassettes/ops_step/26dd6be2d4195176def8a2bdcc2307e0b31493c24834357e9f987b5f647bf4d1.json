@@ -1,0 +1,16 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {
+        "deal_id": "a1696537-3d49-4556-ae50-53ad43b8a44c"
+      },
+      "thought": "The DLQ is growing due to authentication errors (401) and internal server errors (500). The recent changes show a config_changed event related to the CRM API token. The DLQ entries are all from the CRM system, indicating that the authentication issues are likely related to CRM. The backlog query shows no entries, and the reconciliation, conflicts, and webhooks queries also show no relevant information. The next step should be to investigate the CRM API token change and its impact on the CRM system.",
+      "tool": "deal_status"
+    },
+    "input_tokens": 4631,
+    "output_tokens": 167
+  }
+}

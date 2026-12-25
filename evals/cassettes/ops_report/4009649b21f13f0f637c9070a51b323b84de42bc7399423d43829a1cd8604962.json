@@ -1,0 +1,44 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Investigate the connection issues and ensure that the WordPress system is functioning correctly. Check for any recent changes or updates that might have affected the system's connectivity.",
+            "kind": "needs_fix"
+          },
+          "affected_deals": [],
+          "affected_entries": [],
+          "cause": "target-unreachable",
+          "evidence": [
+            {
+              "quote": "attempts: 9, error: \"ConnectError: connection refused\", kind: \"write\", status: null, system: \"wordpress\"",
+              "step": 3
+            },
+            {
+              "quote": "reconciliation: no rows",
+              "step": 9
+            },
+            {
+              "quote": "conflicts_last_day: no rows",
+              "step": 10
+            },
+            {
+              "quote": "No changes to Concord's settings are recorded.",
+              "step": 11
+            }
+          ],
+          "explanation": "The DLQ is empty, and no metrics show any issues. The backlog is low, and the circuit breaker for the WordPress system is open, indicating a potential issue with writes waiting in the outbox."
+        }
+      ],
+      "escalation_reason": "The evidence is thin. It's unclear what is causing the sync lag, and it's not clear what a person should check next.",
+      "outcome": "diagnosed",
+      "summary": "The DLQ is empty and no metrics show any issues. The backlog is low, and the circuit breaker for the WordPress system is open, indicating a potential issue with writes waiting in the outbox."
+    },
+    "input_tokens": 1798,
+    "output_tokens": 352
+  }
+}

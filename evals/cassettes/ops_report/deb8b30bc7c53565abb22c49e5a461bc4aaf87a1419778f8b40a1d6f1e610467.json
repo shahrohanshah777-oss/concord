@@ -1,0 +1,36 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Monitor the throttling issue and wait for the target to become available again. Do not take any action until the target is no longer experiencing throttling issues.",
+            "kind": "wait"
+          },
+          "affected_deals": [],
+          "affected_entries": [],
+          "cause": "target-throttling",
+          "evidence": [
+            {
+              "quote": "attempts: 10, error: \"ConnectError: connection refused\", kind: \"write\", last: \"2026-12-22T06:37:08+00:00\", status: null, system: \"wordpress\"",
+              "step": 3
+            },
+            {
+              "quote": "error: \"asked to slow down\", kind: \"write\", last: \"2026-12-22T06:37:05+00:00\", status: 429, system: \"lists\"",
+              "step": 2
+            }
+          ],
+          "explanation": "The target for WordPress is experiencing throttling issues, indicated by the `Retry-After` header in the `attempts` log. This suggests that the target is temporarily unable to process writes."
+        }
+      ],
+      "escalation_reason": "The metrics show that the target for WordPress is experiencing throttling issues, indicated by the `Retry-After` header in the `attempts` log. This suggests that the target is temporarily unable to process writes, which is not covered by the runbook.",
+      "outcome": "diagnosed",
+      "summary": "The DLQ is empty and there are no recent changes to Concord's settings. The metrics show no writes in the DLQ or backlog, and no recent webhooks from Microsoft Lists. The target for WordPress is experiencing throttling issues."
+    },
+    "input_tokens": 1896,
+    "output_tokens": 409
+  }
+}

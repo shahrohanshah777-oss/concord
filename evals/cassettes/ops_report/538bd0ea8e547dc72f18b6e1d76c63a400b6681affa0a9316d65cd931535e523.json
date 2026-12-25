@@ -1,0 +1,56 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Check the connection status and logs of the WordPress system to identify and resolve the connection issues.",
+            "kind": "needs_fix"
+          },
+          "affected_deals": [],
+          "affected_entries": [],
+          "cause": "target-unreachable",
+          "evidence": [
+            {
+              "quote": "ConnectError: connection refused",
+              "step": 3
+            },
+            {
+              "quote": "writes waiting",
+              "step": 5
+            },
+            {
+              "quote": "blocked_for_seconds: 3, breaker: open, failures: 5",
+              "step": 6
+            },
+            {
+              "quote": "reconciliation: no rows",
+              "step": 9
+            },
+            {
+              "quote": "conflicts_last_day: no rows",
+              "step": 10
+            },
+            {
+              "quote": "No changes to Concord's settings are recorded.",
+              "step": 11
+            },
+            {
+              "quote": "No audit records match.",
+              "step": 12
+            }
+          ],
+          "explanation": "Connection errors with the WordPress system are preventing updates to the website. The DLQ is empty, and there are no recent changes or errors in the audit log."
+        }
+      ],
+      "escalation_reason": "The connection errors are unclear and the operator should check the WordPress system's connection status and logs for more details.",
+      "outcome": "diagnosed",
+      "summary": "The website isn't getting updates due to connection issues with the WordPress system. The DLQ is empty, and there are no recent changes or errors in the audit log. The WordPress system is experiencing connection errors, which is preventing updates."
+    },
+    "input_tokens": 1831,
+    "output_tokens": 379
+  }
+}

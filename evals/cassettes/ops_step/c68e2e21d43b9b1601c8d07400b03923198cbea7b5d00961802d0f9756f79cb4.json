@@ -1,0 +1,16 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {
+        "query": "CRM API token"
+      },
+      "thought": "The last results show that the DLQ is growing with 3 entries all related to the CRM system, all with a 401 error. The recent changes show a config_changed event related to the CRM API token. The backlog metric query shows no entries, indicating no writes waiting. The attempts_last_hour query shows 3 failed attempts in the last hour, all with a 401 error. The metrics for CRM and WordPress show no failures or blocked jobs. The recent_changes query shows a config_changed event related to the CRM API token. The deal_status query for one of the affected deals shows no waiting writes and no external IDs in CRM or WordPress. The next step should be to investigate the CRM API token configuration and ensure it is correctly set up and accessible.",
+      "tool": "runbook_search"
+    },
+    "input_tokens": 4381,
+    "output_tokens": 189
+  }
+}

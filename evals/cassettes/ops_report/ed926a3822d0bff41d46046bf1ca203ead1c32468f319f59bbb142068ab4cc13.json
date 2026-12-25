@@ -1,0 +1,48 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "No action is needed as the issue is not related to Concord's operations.",
+            "kind": "none"
+          },
+          "affected_deals": [],
+          "affected_entries": [],
+          "cause": "retries-exhausted",
+          "evidence": [
+            {
+              "quote": "No audit records match.",
+              "step": 12
+            }
+          ],
+          "explanation": "The CRM's search is down, and there are no signs of issues with Concord's operations."
+        },
+        {
+          "action": {
+            "fix": "No action is needed as the issue is not related to Concord's operations.",
+            "kind": "none"
+          },
+          "affected_deals": [],
+          "affected_entries": [],
+          "cause": "retries-exhausted",
+          "evidence": [
+            {
+              "quote": "No audit records match.",
+              "step": 12
+            }
+          ],
+          "explanation": "The CRM's search is down, and there are no signs of issues with Concord's operations."
+        }
+      ],
+      "escalation_reason": "It is unclear if Concord is the cause of the CRM's search being down. The results show no evidence of issues related to Concord's operations.",
+      "outcome": "diagnosed",
+      "summary": "The CRM's search is down, and there are no signs of issues with Concord's operations."
+    },
+    "input_tokens": 1751,
+    "output_tokens": 317
+  }
+}

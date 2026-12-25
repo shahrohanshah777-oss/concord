@@ -1,0 +1,14 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {},
+      "thought": "I've identified two entries in the DLQ with a 401 error, both related to a bad signature issue. I will check the recent changes to see if there were any config changes that might have affected these entries.",
+      "tool": "recent_changes"
+    },
+    "input_tokens": 1002,
+    "output_tokens": 67
+  }
+}
