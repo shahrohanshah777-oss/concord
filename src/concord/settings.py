@@ -105,7 +105,7 @@ class AiSettings(DatabaseSettings):
     embedding_cache_dir: str | None = None
 
     ops_runbook_path: str = "docs/runbook.md"  # relative to the working directory
-    ops_max_steps: int = 6
+    ops_max_steps: int = 3
     ops_token_budget: int = 40_000  # per question
 
     intake_watch_dir: str | None = None

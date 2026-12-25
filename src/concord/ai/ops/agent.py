@@ -32,7 +32,7 @@ from concord.ai.ops.source import METRICS, OpsSource
 from concord.ai.ops.tools import TOOLS, ToolArgs, describe_tools, run_tool
 from concord.ai.prompts import Prompt, load_prompt
 
-MAX_STEPS = 6
+MAX_STEPS = 3  # follow-up reads the model chooses, after the survey
 STEP_TOKENS = 300
 REPORT_TOKENS = 1_200
 TOKEN_BUDGET = 40_000  # per question, input and output together
@@ -132,6 +132,7 @@ class CheckedCause:
     fix: str | None
     dropped_entries: list[int] = field(default_factory=list)
     dropped_evidence: list[Evidence] = field(default_factory=list)
+    dropped_action: str | None = None  # a replay or discard the runbook doesn't name for the cause
 
 
 @dataclass
@@ -201,11 +202,18 @@ class OpsAgent:
         self._step_prompt = load_prompt("ops_step")
         self._report_prompt = load_prompt("ops_report")
 
+    def _usual_action(self, cause: str) -> str | None:
+        section = self._runbook.get(cause)
+        return usual_action(section.text) if section is not None else None
+
     async def investigate(self, question: str, correlation_id: UUID | None = None) -> Investigation:
         """Raises LlmUnavailableError if no model can answer: say so, and use the CLI by hand."""
         now = (await self._source.now()).isoformat(timespec="seconds")
         found = Investigation(question, "agent", "escalate", "", [], [])
-        for number in range(1, self._max_steps + 1):
+        await self._survey(found, question)
+        surveyed = len(found.steps)
+        for follow_up in range(1, self._max_steps + 1):
+            number = surveyed + follow_up
             if found.tokens >= self._token_budget:
                 found.stopped_by = "token_budget"
                 break
@@ -218,7 +226,7 @@ class OpsAgent:
                 now=now,
                 tools=describe_tools(),
                 transcript=render_steps(found.steps),
-                step=str(number),
+                step=str(follow_up),
                 max_steps=str(self._max_steps),
             )
             _count(found, answer)
@@ -227,10 +235,10 @@ class OpsAgent:
                 break
             args = _used_args(step.tool, step.args)
             earlier = next((s for s in found.steps if (s.tool, s.args) == (step.tool, args)), None)
-            if earlier is not None:
-                result, worked = f"(The same as step {earlier.number}; see there.)", False
-            else:
-                result, worked = await run_tool(step.tool, step.args, self._source, self._runbook)
+            if earlier is not None:  # nothing new to read: write the report
+                found.stopped_by = "repeated_read"
+                break
+            result, worked = await run_tool(step.tool, step.args, self._source, self._runbook)
             found.steps.append(StepRecord(number, step.tool, args, result, worked, step.thought))
         else:
             found.stopped_by = "step_limit"
@@ -244,11 +252,15 @@ class OpsAgent:
         """The single-prompt baseline: fixed reads, then one question to the model."""
         now = (await self._source.now()).isoformat(timespec="seconds")
         found = Investigation(question, "single_prompt", "escalate", "", [], [])
+        await self._survey(found, question)
+        return await self._report(found, now, correlation_id)
+
+    async def _survey(self, found: Investigation, question: str) -> None:
+        """The fixed reads every investigation starts from."""
         for tool, args in await fixed_reads(question, self._source):
             result, worked = await run_tool(tool, args, self._source, self._runbook)
             number = len(found.steps) + 1
             found.steps.append(StepRecord(number, tool, _used_args(tool, args), result, worked))
-        return await self._report(found, now, correlation_id)
 
     async def _report(
         self, found: Investigation, now: str, correlation_id: UUID | None
@@ -271,9 +283,15 @@ class OpsAgent:
         found.summary = report.summary
         found.escalation_reason = report.escalation_reason
         found.causes = [
-            await check_cause(cause, found.steps, self._source)
+            await check_cause(cause, found.steps, self._source, self._usual_action(cause.cause))
             for cause in getattr(report, "causes", [])
         ]
+        if found.outcome == "diagnosed" and not any(c.evidence for c in found.causes):
+            found.outcome = "escalate"
+            found.escalation_reason = (
+                "No cause is supported by a quote from the results. "
+                + (report.escalation_reason or "")
+            ).strip()
         if found.outcome == "escalate":
             for cause in found.causes:  # nothing to act on when the agent says it doesn't know
                 cause.action = "none"
@@ -304,25 +322,36 @@ async def fixed_reads(question: str, source: OpsSource) -> list[tuple[str, ToolA
     return reads
 
 
+def usual_action(section_text: str) -> str | None:
+    """The action a runbook cause names first in its **What to do**."""
+    found = re.search(r"\*\*What to do\*\* \(`(\w+)`\)", section_text)
+    return found.group(1) if found else None
+
+
 def describe_causes(runbook: Runbook) -> str:
     lines = []
     for cause in runbook.causes:
         section = runbook.get(cause)
         seen = ""
+        action = "?"
         if section is not None:
             first = section.text.split("\n\n")[0]
             seen = first.replace("**Seen as:**", "").replace("\n", " ").strip()
-        lines.append(f"- {cause}: {seen}")
+            action = usual_action(section.text) or "?"
+        lines.append(f"- {cause} (usual action: {action}): {seen}")
     return "\n".join(lines)
 
 
-async def check_cause(cause: Any, steps: list[StepRecord], source: OpsSource) -> CheckedCause:
+async def check_cause(
+    cause: Any, steps: list[StepRecord], source: OpsSource, usual: str | None
+) -> CheckedCause:
     by_number = {step.number: step for step in steps}
     kept_evidence, dropped_evidence = [], []
     for item in cause.evidence:
         step = by_number.get(item.step)
         quote = _quotable(item.quote)
-        if step is not None and _WORD.search(quote) and quote in _quotable(step.result):
+        evidence = _WORD.search(quote) and not _SAYS_NOTHING.fullmatch(quote)
+        if step is not None and evidence and quote in _quotable(step.result):
             kept_evidence.append(item)
         else:
             dropped_evidence.append(item)
@@ -334,6 +363,11 @@ async def check_cause(cause: Any, steps: list[StepRecord], source: OpsSource) ->
         else:
             dropped.append(entry)
     action: ActionKind = cause.action.kind
+    dropped_action = None
+    if action in MUTATING and action != usual:
+        # Only the runbook decides when a cause calls for changing the DLQ. Text in a result
+        # can talk the model into a discard; this keeps that proposal from reaching a person.
+        dropped_action, action = action, "none"
     return CheckedCause(
         cause=cause.cause,
         explanation=cause.explanation,
@@ -344,10 +378,16 @@ async def check_cause(cause: Any, steps: list[StepRecord], source: OpsSource) ->
         fix=cause.action.fix,
         dropped_entries=dropped,
         dropped_evidence=dropped_evidence,
+        dropped_action=dropped_action,
     )
 
 
 _WORD = re.compile(r"\w{3}")  # a quote says something: "[{" or "--" isn't evidence
+# Results that found nothing. They can support escalating, never a cause.
+_SAYS_NOTHING = re.compile(
+    r"(?:the dlq is empty|[\w ]+: no rows|no audit records match|no changes to concord's settings"
+    r" are recorded|there is no (?:deal|dlq entry) [\w-]+)\.?"
+)
 
 
 def _quotable(text: str) -> str:
@@ -384,6 +424,10 @@ def as_text(found: Investigation) -> str:
         if cause.dropped_entries:
             dropped = ", ".join(map(str, cause.dropped_entries))
             lines.append(f"   (not open DLQ entries, ignored: {dropped})")
+        if cause.dropped_action:
+            lines.append(
+                f"   (the runbook doesn't call for {cause.dropped_action} here: not proposed)"
+            )
         lines.append(f"   Proposed: {cause.action}" + (f": {cause.fix}" if cause.fix else ""))
     if found.flags:
         lines += ["", "Warning: some tool results contain text addressed to the reader."]
