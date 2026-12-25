@@ -313,8 +313,12 @@ def load(name: str) -> tuple[dict[str, Any], dict[str, Any]]:
 
 async def run(args: argparse.Namespace) -> dict[str, Any]:
     settings = AiSettings()
+    if args.max_steps is None:
+        args.max_steps = settings.ops_max_steps  # measure the agent as it ships
     runbook = Runbook.load(RUNBOOK_PATH)
     names = in_split(args.split)
+    if args.incident:
+        names = [n for n in names if n in args.incident]
     if args.limit:
         names = names[: args.limit]
     engine: Any = None
@@ -426,7 +430,8 @@ def main() -> None:
     parser.add_argument("--model", help="the provider's model; the setting's by default")
     parser.add_argument("--replay", action="store_true", help="recorded answers only")
     parser.add_argument("--limit", type=int, default=0, help="only the first N incidents")
-    parser.add_argument("--max-steps", type=int, default=6)
+    parser.add_argument("--incident", action="append", help="only this incident; may repeat")
+    parser.add_argument("--max-steps", type=int, help="follow-up reads; the setting's by default")
     parser.add_argument("--max-input-tokens", type=int, default=6_000)
     parser.add_argument("--patience", type=float, default=600, help="seconds to keep retrying")
     parser.add_argument("--out", type=Path, help="where to write the result")
