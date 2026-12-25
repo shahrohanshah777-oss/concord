@@ -1,0 +1,40 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "prompt": "ops_report@v2",
+  "provider": "groq",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": null,
+            "kind": "wait"
+          },
+          "affected_deals": [],
+          "affected_entries": [],
+          "cause": "target-unreachable",
+          "evidence": [
+            {
+              "quote": "ConnectError: connection refused",
+              "step": 3
+            },
+            {
+              "quote": "\"count\": 3, \"oldest_seconds\": 4, \"system\": \"wordpress\", \"what\": \"writes waiting\"",
+              "step": 5
+            },
+            {
+              "quote": "\"breaker\": \"open\", \"blocked_for_seconds\": 3, \"system\": \"wordpress\"",
+              "step": 6
+            }
+          ],
+          "explanation": "WordPress is refusing connections, the breaker is open, and a few writes are waiting, creating the observed lag."
+        }
+      ],
+      "escalation_reason": null,
+      "outcome": "diagnosed",
+      "summary": "Sync lag is caused by WordPress becoming temporarily unreachable. Connection\u2011refused errors triggered the circuit breaker, leaving a small write backlog."
+    },
+    "input_tokens": 2235,
+    "output_tokens": 327
+  }
+}

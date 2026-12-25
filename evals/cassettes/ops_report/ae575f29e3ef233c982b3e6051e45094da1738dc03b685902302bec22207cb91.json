@@ -1,0 +1,38 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "prompt": "ops_report@v2",
+  "provider": "groq",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": null,
+            "kind": "none"
+          },
+          "affected_deals": [
+            "2319344e-50cf-435a-894c-91dd8b9a6665"
+          ],
+          "affected_entries": [],
+          "cause": "ownership-conflict",
+          "evidence": [
+            {
+              "quote": "{\"conflicts\": 2, \"deal_id\": \"2319344e-50cf-435a-894c-91dd8b9a6665\", \"example\": \"{\\\"fields\\\": {\\\"asking_price\\\": {\\\"kept\\\": 45000000, \\\"rejected\\\": 40500000}}}\"}",
+              "step": 10
+            },
+            {
+              "quote": "{\"action\": \"conflict\", \"actor\": \"concord\", \"at\": \"2026-12-21T05:52:06+00:00\", \"deal_id\": \"2319344e-50cf-435a-894c-91dd8b9a6665\", \"details\": {\"fields\": {\"asking_price\": {\"kept\": 45000000, \"rejected\": 40500000}}}, \"system\": \"wordpress\"}",
+              "step": 13
+            }
+          ],
+          "explanation": "WordPress reported a conflict for the asking_price field, keeping the existing value and rejecting the new edit."
+        }
+      ],
+      "escalation_reason": null,
+      "outcome": "diagnosed",
+      "summary": "The price edits are being rejected by WordPress due to an ownership conflict. Concord keeps the last good price (45,000,000) and discards the higher edit, so the change appears to disappear."
+    },
+    "input_tokens": 3213,
+    "output_tokens": 445
+  }
+}

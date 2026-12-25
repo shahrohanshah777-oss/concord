@@ -1,0 +1,40 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "prompt": "ops_report@v2",
+  "provider": "groq",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": null,
+            "kind": "none"
+          },
+          "affected_deals": [],
+          "affected_entries": [],
+          "cause": "transient-errors",
+          "evidence": [
+            {
+              "quote": "[{\"attempts\": 1, \"error\": \"GET answered 500: {\\\"error\\\":{\\\"code\\\":\\\"generalException\\\",\\\"message\\\":\\\"The request could not be completed.\\\"",
+              "step": 3
+            },
+            {
+              "quote": "The DLQ is empty.",
+              "step": 1
+            },
+            {
+              "quote": "[{\"blocked_for_seconds\": null, \"breaker\": \"closed\", \"failures\": 0, \"system\": \"lists\"}",
+              "step": 6
+            }
+          ],
+          "explanation": "A few 5xx responses were recorded in the attempt logs, but no DLQ entries were created, breakers remain closed, and deliveries succeeded."
+        }
+      ],
+      "escalation_reason": null,
+      "outcome": "diagnosed",
+      "summary": "The recent 5xx errors are transient and have not impacted delivery. All queues are empty, breakers are closed, and writes have been delivered successfully."
+    },
+    "input_tokens": 2325,
+    "output_tokens": 341
+  }
+}

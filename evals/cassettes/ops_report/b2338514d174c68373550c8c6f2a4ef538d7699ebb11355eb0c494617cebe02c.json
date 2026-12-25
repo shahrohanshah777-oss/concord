@@ -1,0 +1,52 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "prompt": "ops_report@v2",
+  "provider": "groq",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Correct the asking_price values in the CRM (ensure they are positive) or adjust the validation rule if zero is acceptable. After fixing the source data, replay or re\u2011process the DLQ entries.",
+            "kind": "needs_fix"
+          },
+          "affected_deals": [
+            "f9d64477-3134-49e5-b346-aa7703125c79",
+            "d5431884-9d2c-4415-b04e-2f43b5fd25f5",
+            "1c39458f-1ee7-41d2-986b-25a266342775"
+          ],
+          "affected_entries": [
+            5,
+            6,
+            7
+          ],
+          "cause": "source-record-invalid",
+          "evidence": [
+            {
+              "quote": "[{\"attempts\": 1, \"created_at\": \"2026-12-22T06:35:27+00:00\", \"deal_id\": \"f9d64477-3134-49e5-b346-aa7703125c79\", \"entry\": 5, \"error\": \"asking_price: Input should be greater than 0\", \"system\": \"crm\"}, ...]",
+              "step": 1
+            },
+            {
+              "quote": "\"error\": \"asking_price: Input should be greater than 0\"",
+              "step": 2
+            },
+            {
+              "quote": "\"error\": \"asking_price: Input should be greater than 0\"",
+              "step": 3
+            },
+            {
+              "quote": "\"error\": \"asking_price: Input should be greater than 0\"",
+              "step": 4
+            }
+          ],
+          "explanation": "CRM change events contain an asking_price of 0 or a negative value, which violates the validation rule \"greater than 0\". The jobs are rejected and placed in the DLQ."
+        }
+      ],
+      "escalation_reason": null,
+      "outcome": "diagnosed",
+      "summary": "The DLQ is filling with three CRM sync jobs that failed because the asking_price field is invalid (zero or negative). These records never reach Microsoft Lists. No other systemic errors are evident."
+    },
+    "input_tokens": 3729,
+    "output_tokens": 608
+  }
+}

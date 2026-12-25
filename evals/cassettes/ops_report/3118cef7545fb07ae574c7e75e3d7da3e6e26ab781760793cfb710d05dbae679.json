@@ -1,0 +1,54 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "prompt": "ops_report@v2",
+  "provider": "groq",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Update the stored CRM API token to a valid value (or re\u2011enter the new token in Concord's configuration). Once the token is corrected, replay or retry the DLQ entries.",
+            "kind": "needs_fix"
+          },
+          "affected_deals": [
+            "427df99e-1209-4477-b231-cb378a1cbcd4",
+            "8a030dbd-ec95-4d9e-bc32-c013a43b6e91"
+          ],
+          "affected_entries": [
+            15,
+            16
+          ],
+          "cause": "target-auth-failing",
+          "evidence": [
+            {
+              "quote": "[{\"attempts\": 1, \"created_at\": \"2026-12-21T05:48:50+00:00\", \"deal_id\": \"427df99e-1209-4477-b231-cb378a1cbcd4\", \"entry\": 15, \"error\": \"GET answered 401: {\\\"status\\\":\\\"error\\\",\\\"message\\\":\\\"Authentication credentials not found.\\\",...\", \"status\": 401, \"system\": \"crm\"}, ...]",
+              "step": 1
+            },
+            {
+              "quote": "\"error\": \"GET answered 401: {\\\"status\\\":\\\"error\\\",\\\"message\\\":\\\"Authentication credentials not found.\\\",...\"",
+              "step": 2
+            },
+            {
+              "quote": "\"error\": \"GET answered 401: {\\\"status\\\":\\\"error\\\",\\\"message\\\":\\\"Authentication credentials not found.\\\",...\"",
+              "step": 3
+            },
+            {
+              "quote": "{\"entries\": 2, \"oldest\": \"2026-12-21T05:48:50+00:00\", \"status\": 401, \"system\": \"crm\"}",
+              "step": 4
+            },
+            {
+              "quote": "{\"action\": \"config_changed\", \"actor\": \"concord\", \"at\": \"2026-12-21T05:48:50+00:00\", \"details\": {\"changes\": [{\"secret\": true, \"setting\": \"crm_api_token\"}]}}",
+              "step": 13
+            }
+          ],
+          "explanation": "The CRM API is rejecting requests with 401 \"Authentication credentials not found\" after a recent token change, filling the DLQ with CRM entries."
+        }
+      ],
+      "escalation_reason": null,
+      "outcome": "diagnosed",
+      "summary": "All recent failures are 401 Authentication errors from the CRM API. The DLQ now contains two open entries for CRM writes, and the CRM circuit breaker is still closed. The CRM API token was changed at 05:48:50, causing the auth failure."
+    },
+    "input_tokens": 3505,
+    "output_tokens": 664
+  }
+}

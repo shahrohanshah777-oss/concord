@@ -1,0 +1,44 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "prompt": "ops_report@v2",
+  "provider": "groq",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Update the deal in the CRM so that asking_price is a positive number (e.g., correct the value to a valid amount) and then replay the dead\u2011letter entry.",
+            "kind": "needs_fix"
+          },
+          "affected_deals": [
+            "da3a9535-716d-4059-8d8c-487c7758bb2b"
+          ],
+          "affected_entries": [
+            31
+          ],
+          "cause": "source-record-invalid",
+          "evidence": [
+            {
+              "quote": "error: \"asking_price: Input should be greater than 0\"",
+              "step": 1
+            },
+            {
+              "quote": "\"propertyValue\": \"-450000\"",
+              "step": 2
+            },
+            {
+              "quote": "\"asking_price\": -45000000",
+              "step": 2
+            }
+          ],
+          "explanation": "The CRM job failed because the asking_price field is negative, which violates validation rules."
+        }
+      ],
+      "escalation_reason": null,
+      "outcome": "diagnosed",
+      "summary": "The dead\u2011letter queue contains a single entry (31) for deal da3a9535\u2011716d\u20114059\u20118d8c\u2011487c7758bb2b. The error is an invalid asking_price (negative value), which is a source\u2011record\u2011invalid issue. Fix the record in the CRM and then replay the entry."
+    },
+    "input_tokens": 2750,
+    "output_tokens": 377
+  }
+}

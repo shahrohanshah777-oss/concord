@@ -1,0 +1,15 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "prompt": "ops_report@v2",
+  "provider": "groq",
+  "response": {
+    "content": {
+      "causes": [],
+      "escalation_reason": "Deal ID not found in Concord's database or audit logs; cannot determine cause of missing website sync.",
+      "outcome": "escalate",
+      "summary": "The system has no record of deal 2fbd8ecc-3a3f-452f-9f17-6559f580fa91 and no DLQ or error metrics indicate a problem. Additional investigation is needed to determine why the deal is missing."
+    },
+    "input_tokens": 2315,
+    "output_tokens": 130
+  }
+}

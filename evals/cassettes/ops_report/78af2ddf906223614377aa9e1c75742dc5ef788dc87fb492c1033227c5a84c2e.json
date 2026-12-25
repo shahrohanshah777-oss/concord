@@ -1,0 +1,44 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "prompt": "ops_report@v2",
+  "provider": "groq",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Update the deal in the CRM to set a positive asking_price (greater than 0) and re\u2011run the sync or replay the DLQ entry.",
+            "kind": "needs_fix"
+          },
+          "affected_deals": [
+            "422f61fc-1047-402c-80d2-55ba797b97bb"
+          ],
+          "affected_entries": [
+            28
+          ],
+          "cause": "source-record-invalid",
+          "evidence": [
+            {
+              "quote": "error: \"asking_price: Input should be greater than 0\"",
+              "step": 1
+            },
+            {
+              "quote": "\"asking_price\": 0",
+              "step": 2
+            },
+            {
+              "quote": "\"error\": \"asking_price: Input should be greater than 0\"",
+              "step": 2
+            }
+          ],
+          "explanation": "The CRM emitted a validation error that the asking_price must be greater than 0, so the sync job was rejected and placed in the DLQ."
+        }
+      ],
+      "escalation_reason": null,
+      "outcome": "diagnosed",
+      "summary": "One deal failed to sync because the CRM record had an invalid asking price of zero. The DLQ contains a single open entry for that deal."
+    },
+    "input_tokens": 2722,
+    "output_tokens": 343
+  }
+}

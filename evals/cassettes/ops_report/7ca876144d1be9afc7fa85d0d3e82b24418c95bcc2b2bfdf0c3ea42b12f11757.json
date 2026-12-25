@@ -1,0 +1,36 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "prompt": "ops_report@v2",
+  "provider": "groq",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": null,
+            "kind": "wait"
+          },
+          "affected_deals": [],
+          "affected_entries": [],
+          "cause": "target-throttling",
+          "evidence": [
+            {
+              "quote": "[{\"attempts\": 1, \"error\": \"asked to slow down\", \"kind\": \"write\", \"last\": \"2026-12-21T05:51:01+00:00\", \"status\": 429, \"system\": \"lists\"}]",
+              "step": 3
+            },
+            {
+              "quote": "[{\"count\": 2, \"oldest_seconds\": 4, \"system\": \"lists\", \"what\": \"writes waiting\"}]",
+              "step": 5
+            }
+          ],
+          "explanation": "Lists returned 429 with a retry\u2011after, causing writes to wait in the outbox and a small backlog."
+        }
+      ],
+      "escalation_reason": null,
+      "outcome": "diagnosed",
+      "summary": "Sync lag is caused by Microsoft Lists throttling writes (429 responses). Writes are queued (2 waiting) and will be delivered once the throttle period ends. No DLQ entries are present."
+    },
+    "input_tokens": 2236,
+    "output_tokens": 341
+  }
+}

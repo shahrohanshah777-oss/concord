@@ -1,0 +1,62 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "prompt": "ops_report@v2",
+  "provider": "groq",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Update the WordPress shared secret in Concord's configuration to match the secret expected by WordPress.",
+            "kind": "needs_fix"
+          },
+          "affected_deals": [
+            "e8372365-2c23-4904-b6b8-3dc4b12f4419",
+            "691581a4-c3cf-4943-8dec-c572ed29d583"
+          ],
+          "affected_entries": [
+            13,
+            14
+          ],
+          "cause": "target-auth-failing",
+          "evidence": [
+            {
+              "quote": "[{\"attempts\": 1, \"created_at\": \"2026-12-22T06:36:12+00:00\", \"deal_id\": \"e8372365-2c23-4904-b6b8-3dc4b12f4419\", \"entry\": 13, \"error\": \"PUT answered 401: {\\\"code\\\":\\\"concord_error\\\",\\\"message\\\":\\\"bad signature\\\"}\", \"status\": 401, \"system\": \"wordpress\"}, {\"attempts\": 1, \"created_at\": \"2026-12-22T06:36:12+00:00\", \"deal_id\": \"691581a4-c3cf-4943-8dec-c572ed29d583\", \"entry\": 14, \"error\": \"PUT answered 401: {\\\"code\\\":\\\"concord_error\\\",\\\"message\\\":\\\"bad signature\\\"}\", \"status\": 401, \"system\": \"wordpress\"}]",
+              "step": 1
+            },
+            {
+              "quote": "{\"entries\": 2, \"oldest\": \"2026-12-22T06:36:12+00:00\", \"status\": 401, \"system\": \"wordpress\"}",
+              "step": 4
+            }
+          ],
+          "explanation": "WordPress now rejects all writes with 401 bad signature, filling the DLQ with entries 13 and 14."
+        },
+        {
+          "action": {
+            "fix": "Correct the Lists webhook URL in the configuration (restore the proper path) and re\u2011establish the subscription.",
+            "kind": "needs_fix"
+          },
+          "affected_deals": [],
+          "affected_entries": [],
+          "cause": "subscription-renewal-failing",
+          "evidence": [
+            {
+              "quote": "{\"action\": \"lists_subscription_failed\", \"at\": \"2026-12-22T06:36:12+00:00\", \"details\": {\"error\": \"POST answered 400: {\\\"error\\\":{\\\"code\\\":\\\"ValidationError\\\",\\\"message\\\":\\\"Subscription validation request failed: the endpoint answered 404.\\\",\\\"innerError\\\":{\\\"date\\\":\\\"2026-12-22T06:36:12\\\",\\\"request-id\\\":\\\"ef660808-a354-42e5-987a-c384a4278f8a\\\"}}}\", \"status\": 400}}",
+              "step": 10
+            },
+            {
+              "quote": "{\"action\": \"config_changed\", \"actor\": \"concord\", \"at\": \"2026-12-22T06:36:12+00:00\", \"details\": {\"changes\": [{\"after\": \"http://concord/webhook/lists\", \"before\": \"http://concord/webhooks/lists\", \"setting\": \"lists_webhook_url\"}]}}",
+              "step": 13
+            }
+          ],
+          "explanation": "The Lists subscription validation failed with 400 because the webhook URL was changed to a non\u2011existent endpoint."
+        }
+      ],
+      "escalation_reason": null,
+      "outcome": "diagnosed",
+      "summary": "The config change broke WordPress authentication, causing 401 bad\u2011signature errors and filling the DLQ with two entries. It also broke the Microsoft Lists subscription because the webhook URL was changed to a non\u2011existent path, resulting in a subscription validation failure."
+    },
+    "input_tokens": 3488,
+    "output_tokens": 1008
+  }
+}

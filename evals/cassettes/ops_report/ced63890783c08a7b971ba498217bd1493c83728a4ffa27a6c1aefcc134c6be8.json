@@ -1,0 +1,46 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "prompt": "ops_report@v2",
+  "provider": "groq",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Correct the ZIP code values in the source CRM records (ensure they are 5\u2011digit strings) and replay the DLQ entries after the fix.",
+            "kind": "needs_fix"
+          },
+          "affected_deals": [
+            "34ebd923-a0d0-458b-935d-991595ca629b",
+            "24b1d305-c044-47c7-b0dc-2eee32d6c87e"
+          ],
+          "affected_entries": [
+            22,
+            23
+          ],
+          "cause": "target-rejects-writes",
+          "evidence": [
+            {
+              "quote": "PUT answered 422: {\"code\":\"concord_error\",\"message\":\"Invalid parameter(s): zip must be a 5-digit ZIP code.\"}",
+              "step": 1
+            },
+            {
+              "quote": "\"zip\": \"45402\"",
+              "step": 2
+            },
+            {
+              "quote": "\"zip\": \"78701\"",
+              "step": 3
+            }
+          ],
+          "explanation": "WordPress returned HTTP\u202f422 for the planned writes, indicating invalid parameters (ZIP code must be 5\u2011digit). Both DLQ entries are for the same validation error."
+        }
+      ],
+      "escalation_reason": null,
+      "outcome": "diagnosed",
+      "summary": "Two listings failed to update because WordPress rejected the writes with a validation error: the ZIP code field was not a 5\u2011digit value. The DLQ contains the two failed entries and no other systemic issues are present."
+    },
+    "input_tokens": 3292,
+    "output_tokens": 381
+  }
+}

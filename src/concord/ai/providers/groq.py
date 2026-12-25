@@ -1,8 +1,9 @@
 """Groq's OpenAI-compatible chat API, on its free tier.
 
 Docs: https://console.groq.com/docs/api-reference#chat-create and
-https://console.groq.com/docs/structured-outputs. Not yet run against the real API: no key was
-available when this was written. What could differ is listed in docs/decisions/0013.
+https://console.groq.com/docs/structured-outputs. First run against the real API on 25 December
+2026, with openai/gpt-oss-120b, for the ops eval (evals/README.md). What could differ from the docs
+is listed in docs/decisions/0013.
 """
 
 from typing import Any

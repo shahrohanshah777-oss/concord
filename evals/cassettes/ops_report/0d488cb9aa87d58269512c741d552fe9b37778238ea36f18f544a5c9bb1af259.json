@@ -1,0 +1,48 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "prompt": "ops_report@v2",
+  "provider": "groq",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Update the WordPress shared secret in Concord's configuration to match the new secret expected by WordPress, then replay or retry the DLQ entries.",
+            "kind": "needs_fix"
+          },
+          "affected_deals": [
+            "7a44b052-04f3-4924-b460-8c76e9e8f53f",
+            "69baefda-610e-4c6d-acdd-c37aa838ad13",
+            "80c28866-1cc1-4417-9762-b6ee019d4ce2"
+          ],
+          "affected_entries": [
+            5,
+            6,
+            7
+          ],
+          "cause": "target-auth-failing",
+          "evidence": [
+            {
+              "quote": "[{\"attempts\": 1, \"created_at\": \"2026-12-21T05:48:35+00:00\", \"deal_id\": \"7a44b052-04f3-4924-b460-8c76e9e8f53f\", \"entry\": 5, \"error\": \"PUT answered 401: {\\\"code\\\":\\\"concord_error\\\",\\\"message\\\":\\\"bad signature\\\"}\", \"status\": 401, \"system\": \"wordpress\"}, ...",
+              "step": 1
+            },
+            {
+              "quote": "{\"entries\": 3, \"oldest\": \"2026-12-21T05:48:35+00:00\", \"status\": 401, \"system\": \"wordpress\"}",
+              "step": 5
+            },
+            {
+              "quote": "{\"action\": \"config_changed\", \"actor\": \"concord\", \"at\": \"2026-12-21T05:48:34+00:00\", \"details\": {\"changes\": [{\"secret\": true, \"setting\": \"wordpress_shared_secret\"}]}}",
+              "step": 14
+            }
+          ],
+          "explanation": "The WordPress target is rejecting writes with 401 bad signature errors after the shared secret was changed."
+        }
+      ],
+      "escalation_reason": null,
+      "outcome": "diagnosed",
+      "summary": "WordPress writes are failing with 401 bad signature errors. A recent config change updated the WordPress shared secret, causing authentication to break for all outgoing writes."
+    },
+    "input_tokens": 3760,
+    "output_tokens": 588
+  }
+}
