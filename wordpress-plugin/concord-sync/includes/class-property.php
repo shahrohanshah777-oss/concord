@@ -187,10 +187,11 @@ final class Property {
 	 * @param string               $deal_id   Concord's id for the deal.
 	 * @param array<string, mixed> $fields    The synced fields, all of them.
 	 * @param array<string, mixed> $on_create The fields WordPress owns, for a post that is new.
+	 * @param array<string, mixed> $verdict   The listing guardrail's verdict, if Concord sent one.
 	 * @return int The post's id.
 	 * @throws \RuntimeException If the post can't be saved.
 	 */
-	public static function write( string $deal_id, array $fields, array $on_create ): int {
+	public static function write( string $deal_id, array $fields, array $on_create, ?array $verdict = null ): int {
 		self::$concord_is_writing = true;
 		try {
 			$title = self::title( $fields['address'] );
@@ -203,6 +204,9 @@ final class Property {
 				self::set_photo_urls( $post->ID, $on_create['photo_urls'] ?? array() );
 			}
 			self::set_synced_meta( $post->ID, $fields );
+			if ( null !== $verdict ) {
+				Listing_Check::store( $post->ID, $verdict );
+			}
 			self::set_synced_columns( $post, $title, $fields['published'] );
 			self::increase_version( $post->ID );
 			return $post->ID;

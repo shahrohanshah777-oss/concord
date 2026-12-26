@@ -22,6 +22,7 @@ require_once __DIR__ . '/includes/class-installer.php';
 require_once __DIR__ . '/includes/class-settings.php';
 require_once __DIR__ . '/includes/class-signature.php';
 require_once __DIR__ . '/includes/class-property.php';
+require_once __DIR__ . '/includes/class-listing-check.php';
 require_once __DIR__ . '/includes/class-deliveries.php';
 require_once __DIR__ . '/includes/class-changes.php';
 require_once __DIR__ . '/includes/class-rest-api.php';

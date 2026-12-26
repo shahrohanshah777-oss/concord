@@ -22,7 +22,8 @@ final class Public_Page {
 	}
 
 	/**
-	 * Put the details above the description.
+	 * Put the details above the description. The description is the copy that the listing
+	 * guardrail let through last, which may be older than what marketing saved, or nothing.
 	 *
 	 * @param string $content The description as HTML.
 	 */
@@ -37,6 +38,6 @@ final class Public_Page {
 		foreach ( $fields['photo_urls'] as $url ) {
 			$details .= '<img class="concord-photo" src="' . esc_url( $url ) . '" alt="">';
 		}
-		return $details . $content;
+		return $details . wpautop( Property::to_html( Listing_Check::shown_text( $post->ID ) ) );
 	}
 }

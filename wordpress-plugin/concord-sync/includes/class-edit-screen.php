@@ -71,9 +71,44 @@ final class Edit_Screen {
 	 */
 	public static function show_owned( \WP_Post $post ): void {
 		$fields = Property::read( $post )['fields'];
+		self::show_check( $post );
 		wp_nonce_field( self::nonce_action( $post->ID ), self::NONCE );
 		self::text_box( self::DESCRIPTION, __( 'Description', 'concord-sync' ), $fields['public_description'], 12 );
 		self::text_box( self::PHOTOS, __( 'Photos, one web address per line', 'concord-sync' ), implode( "\n", $fields['photo_urls'] ), 5 );
+	}
+
+	/**
+	 * The listing guardrail's verdict on the description as it is saved now.
+	 *
+	 * @param \WP_Post $post The post.
+	 */
+	public static function show_check( \WP_Post $post ): void {
+		$verdict = Listing_Check::verdict( $post->ID );
+		$current = null !== $verdict && Listing_Check::is_about( $verdict, Listing_Check::current_text( $post->ID ) );
+		if ( ! $current || 'done' !== $verdict['state'] ) {
+			$waiting = __( 'Concord is checking this description. Until it is done, visitors see the description that was last let through.', 'concord-sync' );
+			echo '<div class="notice notice-info inline concord-check"><p>' . esc_html( $waiting ) . '</p></div>';
+			return;
+		}
+		$outcomes = array(
+			'pass'  => array( 'notice-success', __( 'Check passed: visitors see this description.', 'concord-sync' ) ),
+			'flag'  => array( 'notice-warning', __( 'Published with a warning: please read what was found and change it if needed.', 'concord-sync' ) ),
+			'block' => array( 'notice-error', __( 'Blocked: visitors don\'t see this description. Change what was found and save again.', 'concord-sync' ) ),
+		);
+
+		[ $class, $message ] = $outcomes[ $verdict['outcome'] ];
+		if ( ! $verdict['verified'] ) {
+			$message .= ' ' . __( 'Unverified: only the rules checked it, because no language model was available.', 'concord-sync' );
+		}
+		echo '<div class="notice ' . esc_attr( $class ) . ' inline concord-check"><p>' . esc_html( $message ) . '</p>';
+		if ( $verdict['findings'] ) {
+			echo '<ul>';
+			foreach ( $verdict['findings'] as $finding ) {
+				echo '<li><q>' . esc_html( $finding['quote'] ) . '</q> ' . esc_html( $finding['explanation'] ) . '</li>';
+			}
+			echo '</ul>';
+		}
+		echo '</div>';
 	}
 
 	/**

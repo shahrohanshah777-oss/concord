@@ -133,7 +133,7 @@ final class Rest_Api {
 			$request_hash = hash( 'sha256', $deal_id . $request->get_body() );
 			$known        = self::find_key( $key );
 			if ( null === $known ) {
-				$post_id = Property::write( $deal_id, $body['fields'], $body['on_create'] );
+				$post_id = Property::write( $deal_id, $body['fields'], $body['on_create'], $body['listing_check'] ?? null );
 				self::remember_key( $key, $request_hash, $post_id );
 				return array( 'post_id' => $post_id );
 			}
@@ -211,8 +211,9 @@ final class Rest_Api {
 		);
 		return $strict(
 			array(
-				'fields'    => $strict( $fields, array_keys( $fields ) ),
-				'on_create' => $strict( $owned, array() ),
+				'fields'        => $strict( $fields, array_keys( $fields ) ),
+				'on_create'     => $strict( $owned, array() ),
+				'listing_check' => Listing_Check::schema(),
 			),
 			array( 'fields', 'on_create' )
 		);

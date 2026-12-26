@@ -41,6 +41,7 @@ final class Settings_Page {
 		echo '<div class="wrap"><h1>Concord</h1>';
 		self::show_test_result();
 		self::show_form();
+		self::show_blocked();
 		self::show_deliveries();
 		echo '</div>';
 	}
@@ -128,6 +129,30 @@ final class Settings_Page {
 			?>
 		</form>
 		<?php
+	}
+
+	/**
+	 * The listings whose description the guardrail blocks, and why.
+	 */
+	private static function show_blocked(): void {
+		echo '<h2>' . esc_html__( 'Blocked descriptions', 'concord-sync' ) . '</h2>';
+		$posts = Listing_Check::blocked( self::DELIVERIES_SHOWN );
+		if ( ! $posts ) {
+			echo '<p>' . esc_html__( 'None: every description that was checked may be shown.', 'concord-sync' ) . '</p>';
+			return;
+		}
+		echo '<table class="widefat striped concord-blocked"><thead>';
+		self::show_row( 'th', array( __( 'Property', 'concord-sync' ), __( 'Checked', 'concord-sync' ), __( 'Why', 'concord-sync' ) ) );
+		echo '</thead><tbody>';
+		foreach ( $posts as $post ) {
+			$verdict = Listing_Check::verdict( $post->ID ) ?? array();
+			$reasons = array_map(
+				static fn( array $finding ): string => "\u{201C}{$finding['quote']}\u{201D} {$finding['explanation']}",
+				array_filter( $verdict['findings'] ?? array(), static fn( array $finding ): bool => 'block' === $finding['severity'] )
+			);
+			self::show_row( 'td', array( $post->post_title, (string) ( $verdict['checked_at'] ?? '' ), implode( ' ', $reasons ) ) );
+		}
+		echo '</tbody></table>';
 	}
 
 	/**

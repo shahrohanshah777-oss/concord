@@ -7,6 +7,7 @@
 
 use Concord_Sync\Deliveries;
 use Concord_Sync\Edit_Screen;
+use Concord_Sync\Listing_Check;
 use Concord_Sync\Settings;
 use Concord_Sync\Settings_Page;
 
@@ -212,6 +213,17 @@ final class Admin_Test extends Concord_Test_Case {
 			array(
 				'public_description' => 'Sunny <script>alert(1)</script>',
 				'photo_urls'         => array( 'https://example.com/1.jpg', 'javascript:alert(2)' ),
+			)
+		);
+		// Visitors see a description only once the listing guardrail has let it through.
+		Listing_Check::store(
+			$post->ID,
+			array(
+				'state'              => 'done',
+				'outcome'            => 'pass',
+				'verified'           => true,
+				'findings'           => array(),
+				'description_sha256' => hash( 'sha256', 'Sunny <script>alert(1)</script>' ),
 			)
 		);
 		$this->go_to( get_permalink( $post ) );
