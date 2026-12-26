@@ -5,7 +5,8 @@ touch the outbox, Concord's only way out to the systems, in exactly one function
 `approve` is called from the CLI only, where a person names themselves.
 
 If a new feature needs another way, such as an automatic approval policy, this test has to change
-first, in plain sight.
+first, in plain sight. The listing guardrail did: its verdict on WordPress copy is sent without a
+person, because it can only hold copy back (docs/decisions/0016). It carries no field value.
 """
 
 import ast
@@ -19,6 +20,9 @@ WRITERS = {"outbox", "queue_write", "queue_writes", "dispatch", "Dispatcher"}
 # Files that may read the outbox because nothing in them can write anything: the ops agent's source
 # shows a deal's pending writes, in a read-only transaction (tests/integration/test_ops_source.py).
 READS_ONLY = {"ai/ops/source.py"}
+# The one write the AI layer makes without a person: the deal as Concord already agreed it, plus the
+# guardrail's verdict on WordPress copy. test_the_guardrail_writes_no_field_value pins it down.
+VERDICT_WRITER = ("ai/guardrail/worker.py", "_finish")
 STATEMENTS = {"insert", "update", "delete"}
 
 
@@ -61,8 +65,32 @@ def test_only_approve_adds_to_the_outbox() -> None:
             assert not can_write(tree), name
             continue
         users |= {(name, function) for function in functions_using(tree, WRITERS)}
-    assert users == {("ai/intake/store.py", "approve")}
+    assert users == {("ai/intake/store.py", "approve"), VERDICT_WRITER}
     assert all((SRC / name).is_file() for name in READS_ONLY)
+
+
+def test_the_guardrail_writes_no_field_value() -> None:
+    """Its one write is queue_write with the deal locked from the database: nothing approved, no
+    fields of its own, to WordPress only."""
+    name, function = VERDICT_WRITER
+    tree = parsed(SRC / name)
+    (found,) = [
+        node
+        for node in ast.walk(tree)
+        if isinstance(node, ast.AsyncFunctionDef) and node.name == function
+    ]
+    calls = [
+        node
+        for node in ast.walk(found)
+        if isinstance(node, ast.Call) and getattr(node.func, "id", "") in WRITERS
+    ]
+    assert len(calls) == 1
+    (call,) = calls
+    assert getattr(call.func, "id", "") == "queue_write"
+    assert ast.unparse(call.args[2]) == "System.WORDPRESS"
+    assert {k.arg for k in call.keywords} == {"correlation_id"}  # never `approved`
+    # The deal it writes is the one just read from Concord's own copy, under its lock.
+    assert "deal = await lock_deal(db, claimed.deal_id)" in ast.unparse(found)
 
 
 def test_the_write_detector_finds_writes() -> None:
