@@ -55,6 +55,8 @@ WORKER = WorkerSettings.model_validate(
         "wordpress_shared_secret": SECRET,
         "poll_seconds": 0.05,
         "retry_base_seconds": 0.01,
+        # Whatever .env says: a test that wants the model's reading of listing copy asks for it.
+        "llm_enabled": False,
     }
 )
 LIMITS = Limits(rate=2000, burst=2000, default_pause_seconds=0.2, open_seconds=0.2)

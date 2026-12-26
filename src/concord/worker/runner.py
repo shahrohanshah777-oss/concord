@@ -48,7 +48,12 @@ class Runner:
         )
         self._settings = settings
         self.processor = Processor(
-            engine, self.adapters, adapters.lists, retry, settings.lease_seconds
+            engine,
+            self.adapters,
+            adapters.lists,
+            retry,
+            settings.lease_seconds,
+            model_reads_listings=settings.llm_enabled,
         )
         self.dispatcher = Dispatcher(engine, self.adapters, retry, settings.lease_seconds)
         self.reconciler = Reconciler(engine, self.adapters, retry)

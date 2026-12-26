@@ -12,7 +12,7 @@ from pydantic import SecretStr
 
 from concord.adapters.base import Page, RetryableError, Snapshot, to_uuid
 from concord.adapters.gateway import Gateway
-from concord.models import Fields
+from concord.models import LISTING_CHECK, Fields
 
 API = "/wp-json/concord/v1"
 NOT_FOUND = "concord_not_found"
@@ -65,7 +65,10 @@ class WordPressAdapter:
         self, deal_id: UUID, external_id: str | None, fields: Fields, owned: Fields, key: str
     ) -> str:
         # The plugin finds the post by deal_id, and creates it if it isn't there.
-        body = {"fields": fields, "on_create": owned}
+        synced = {k: v for k, v in fields.items() if k != LISTING_CHECK}
+        body: dict[str, Any] = {"fields": synced, "on_create": owned}
+        if LISTING_CHECK in fields:
+            body[LISTING_CHECK] = fields[LISTING_CHECK]
         response = await self._send("PUT", f"/properties/{deal_id}", body, key)
         return str(response.json()["post_id"])
 

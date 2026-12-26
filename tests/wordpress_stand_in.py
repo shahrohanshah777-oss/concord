@@ -5,6 +5,7 @@ tests as the real plugin. Unlike the plugin, it sends a webhook for Concord's ow
 because that is the hardest case for us.
 """
 
+import hashlib
 import hmac
 import json
 import time
@@ -33,6 +34,17 @@ class Post:
     deal_id: str
     fields: dict[str, Any]
     version: int
+    # The guardrail's verdict, and the copy visitors see: like the plugin, only copy whose verdict
+    # has arrived and doesn't block it (docs/decisions/0016).
+    listing_check: dict[str, Any] | None = None
+    shown_description: str = ""
+
+    def apply_check(self) -> None:
+        check, text = self.listing_check, self.fields["public_description"]
+        if check is None or check["state"] != "done":
+            return
+        if check["description_sha256"] == hashlib.sha256(text.encode()).hexdigest():
+            self.shown_description = "" if check["outcome"] == "block" else text
 
     def render(self) -> dict[str, Any]:
         return {
@@ -109,6 +121,9 @@ class WordPress:
             self.posts[post.post_id] = post
             self._next_id += 1
         post.fields = post.fields | body["fields"]
+        if "listing_check" in body:
+            post.listing_check = body["listing_check"]
+        post.apply_check()
         await self._saved(post, "property.updated")
         self._answers[key] = {"post_id": post.post_id}
         return self._answers[key]
@@ -167,6 +182,8 @@ def create_wordpress(site: WordPress) -> FastAPI:
             return error(400, "Idempotency-Key is required")
         if set(body["fields"]) != SYNCED or not set(body["on_create"]) <= set(OWNED):
             return error(400, "unexpected fields")
+        if not set(body) <= {"fields", "on_create", "listing_check"}:
+            return error(400, "unexpected keys")
         answer = await site.upsert(deal_id, body, key)
         if site.lost_responses or site.happens(site.lose_response_rate):
             site.lost_responses = max(0, site.lost_responses - 1)

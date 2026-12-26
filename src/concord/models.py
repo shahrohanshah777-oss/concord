@@ -10,6 +10,10 @@ from pydantic import BaseModel, ConfigDict, EmailStr, Field, model_validator
 # Canonical field names and their values as plain JSON.
 type Fields = dict[str, Any]
 
+# Carried by writes to WordPress next to the deal's fields: the listing guardrail's verdict on the
+# copy WordPress holds. Not a field of the deal (docs/decisions/0016).
+LISTING_CHECK = "listing_check"
+
 
 class System(StrEnum):
     CRM = "crm"

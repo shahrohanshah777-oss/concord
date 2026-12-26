@@ -66,6 +66,10 @@ services:
   worker:
     <<: *concord
     command: ["concord", "worker"]
+    environment:
+      <<: *concord-environment
+      # Set by `make up-ai` only: then the AI worker runs, and listing checks wait for its model.
+      LLM_ENABLED: ${CONCORD_AI:-false}
     stop_grace_period: 30s # longer than SHUTDOWN_SECONDS, so it can hand back unfinished work
     restart: unless-stopped
     depends_on:

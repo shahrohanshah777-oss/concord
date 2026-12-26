@@ -22,7 +22,7 @@ from concord.db.records import (
 from concord.db.schema import JobKind, OutboxState, inbox, jobs, mappings, outbox
 from concord.metrics import WRITES
 from concord.models import System
-from concord.ownership import fields_owned_by
+from concord.ownership import fields_owned_by, fields_written_to
 from concord.retry import RetryPolicy, assess
 from concord.worker.planner import as_json, fields_hash
 
@@ -95,9 +95,11 @@ class Dispatcher:
                 db, write, state=OutboxState.DELIVERED, delivered_at=func.clock_timestamp()
             )
             await close_dead_letters(db, write)
-            # Of the copies only. An approved proposal also writes a field the target owns, and
-            # echo detection compares the copies (docs/decisions/0014).
-            copies = {k: v for k, v in write.fields.items() if k not in owned}
+            # Of the copies only, which echo detection compares. An approved proposal also writes
+            # a field the target owns (docs/decisions/0014), and a write to WordPress carries the
+            # listing guardrail's verdict (0016).
+            copied = fields_written_to(write.target)
+            copies = {k: v for k, v in write.fields.items() if k in copied}
             written = {"external_id": external_id, "last_written_hash": fields_hash(copies)}
             await db.execute(
                 upsert(mappings)

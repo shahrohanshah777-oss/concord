@@ -25,7 +25,7 @@ up: .env ## Build and start the stack, then wait until it is healthy
 
 up-ai: .env ## The stack plus the AI layer: the intake worker and a local model in Ollama
 	@mkdir -p inbox
-	$(COMPOSE) --profile ai up --build --detach --wait
+	CONCORD_AI=true $(COMPOSE) --profile ai up --build --detach --wait
 	$(COMPOSE) exec -T ollama ollama pull $${OLLAMA_MODEL:-qwen2.5:3b}
 
 down: .env ## Stop the stack and keep its data

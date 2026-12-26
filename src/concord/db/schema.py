@@ -99,6 +99,11 @@ class ProposalRoute(StrEnum):
     SUGGEST_TO_OWNER = "suggest_to_owner"
 
 
+class ListingCheckState(StrEnum):
+    CHECKING = "checking"  # the rules found nothing to block; a language model reads it next
+    DONE = "done"
+
+
 class DlqState(StrEnum):
     OPEN = "open"
     REPLAYED = "replayed"
@@ -394,6 +399,26 @@ document_chunks = Table(
     Column("text", Text, nullable=False),
     Column("embedding", Vector(EMBEDDING_DIMENSIONS), nullable=False),
     UniqueConstraint("document_id", "ordinal"),
+)
+
+# The listing guardrail's verdict on each deal's public description (docs/decisions/0016). Every
+# write to WordPress carries it, and WordPress shows only copy with a verdict that lets it through.
+listing_checks = Table(
+    "listing_checks",
+    metadata,
+    Column("deal_id", ForeignKey("deals.deal_id"), primary_key=True),
+    # What the verdict is about. A change to either means the copy is checked again.
+    Column("description_sha256", Text, nullable=False),
+    Column("private_sha256", Text, nullable=False),
+    Column("state", _enum(ListingCheckState, "state"), nullable=False),
+    Column("verdict", JSONB, nullable=False),  # a guardrail Verdict, as WordPress gets it
+    Column("claimed_by", Text),
+    Column("claimed_until", DateTime(timezone=True)),
+    Column("attempts", Integer, nullable=False, server_default=text("0")),
+    Column("correlation_id", Uuid, nullable=False),
+    _timestamp("created_at"),
+    _timestamp("updated_at"),
+    Index("ix_listing_checks_checking", "updated_at", postgresql_where=text("state = 'checking'")),
 )
 
 # Embeddings of deal addresses, to match documents to deals. Refreshed when an address changes.

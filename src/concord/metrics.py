@@ -61,3 +61,14 @@ INTAKE_FIELDS_DROPPED = Counter(
 PROPOSALS_DECIDED = Counter(
     "concord_proposals_decided_total", "Proposals that people approved or rejected.", ["decision"]
 )
+LISTING_CHECKS = Counter(
+    "concord_listing_checks_total",
+    "Verdicts on listing copy, by outcome and by what decided: the rules, a model, or the rules "
+    "alone because no model answered (unverified).",
+    ["outcome", "by"],
+)
+LISTING_CHECK_SECONDS = Histogram(
+    "concord_listing_check_seconds",
+    "How long a model's reading of listing copy took, from claim to verdict.",
+    buckets=(0.5, 1, 2, 5, 10, 20, 30, 60, 120),
+)

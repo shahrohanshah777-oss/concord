@@ -73,6 +73,10 @@ class WorkerSettings(DatabaseSettings):
     retry_longest_seconds: float = 300
     retry_max_attempts: int = 8
 
+    # Whether the AI worker runs and reads listing copy after the guardrail's rules. Then a verdict
+    # waits for it, and WordPress keeps showing the copy it last let through meanwhile.
+    llm_enabled: bool = False
+
 
 class AiSettings(DatabaseSettings):
     """The AI layer. Off unless switched on: the sync core never needs it."""
@@ -111,6 +115,14 @@ class AiSettings(DatabaseSettings):
     intake_watch_dir: str | None = None
     intake_poll_seconds: float = 2
     intake_lease_seconds: float = 900
+
+    # The listing guardrail sits in the publish path: past this, the rules' verdict stands alone and
+    # is marked unverified. evals/README.md says how it was measured.
+    guardrail_timeout_seconds: float = 90
+    guardrail_lease_seconds: float = 300
+    # A check that fails this often for reasons other than an unavailable model is settled by the
+    # rules alone, so that no copy waits forever.
+    guardrail_max_attempts: int = 5
 
     retry_base_seconds: float = 1
     retry_longest_seconds: float = 300

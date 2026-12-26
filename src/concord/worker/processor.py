@@ -18,6 +18,7 @@ from sqlalchemy.ext.asyncio import AsyncConnection, AsyncEngine
 
 from concord.adapters.base import Adapter, PermanentError, RetryableError, Snapshot
 from concord.adapters.lists import ListsAdapter
+from concord.ai.guardrail.store import refresh_check
 from concord.db.claims import Job, LostClaimError, claim_job, in_seconds, update_claimed
 from concord.db.records import (
     about_same_record,
@@ -27,6 +28,7 @@ from concord.db.records import (
     finish_job,
     lock_deal,
     queue_writes,
+    refused_write_waits,
     save_deal,
 )
 from concord.db.schema import (
@@ -78,12 +80,16 @@ class Processor:
         lists: ListsAdapter,
         retry: RetryPolicy,
         lease_seconds: float,
+        *,
+        model_reads_listings: bool = False,
     ) -> None:
         self._engine = engine
         self._adapters = adapters
         self._lists = lists
         self._retry = retry
         self._lease_seconds = lease_seconds
+        # Whether the AI worker reads listing copy after the rules, so the rules' verdict waits.
+        self._model_reads_listings = model_reads_listings
 
     async def run_next(self, worker: str) -> bool:
         """Work on one job. Returns False if there was none to do."""
@@ -169,6 +175,13 @@ class Processor:
             write_to |= {source}  # the record doesn't carry our id yet, or someone changed it
 
         await save_deal(db, plan.deal)
+        if await refresh_check(
+            db,
+            plan.deal,
+            model_reviews=self._model_reads_listings,
+            correlation_id=job.correlation_id,
+        ) and not await refused_write_waits(db, plan.deal.deal_id, System.WORDPRESS):
+            write_to |= {System.WORDPRESS}  # the copy there has a new verdict
         values = {"last_applied_version": snapshot.version, "deleted_at": None}
         await db.execute(
             upsert(mappings)

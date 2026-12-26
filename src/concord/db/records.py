@@ -9,6 +9,7 @@ from sqlalchemy import func, insert, select, update
 from sqlalchemy.dialects.postgresql import insert as upsert
 from sqlalchemy.ext.asyncio import AsyncConnection
 
+from concord.ai.guardrail.store import check_for_wordpress
 from concord.db.claims import Job, Write, update_claimed
 from concord.db.schema import (
     DlqState,
@@ -22,7 +23,7 @@ from concord.db.schema import (
     mappings,
     outbox,
 )
-from concord.models import Fields, PropertyDeal, System
+from concord.models import LISTING_CHECK, Fields, PropertyDeal, System
 from concord.ownership import fields_owned_by
 from concord.worker.planner import fields_for
 
@@ -98,6 +99,9 @@ async def queue_write(
     for earlier in replaced:
         fields |= {name: value for name, value in earlier.items() if name in owned}
     fields |= approved or {}
+    if target is System.WORDPRESS and (check := await check_for_wordpress(db, deal.deal_id)):
+        # Not a field of the deal: what decides whether WordPress may show the copy it holds.
+        fields[LISTING_CHECK] = check
     query = (
         insert(outbox)
         .values(
@@ -151,6 +155,17 @@ def about_same_record(work: Job | Write) -> Any:
         outbox.c.deal_id == work.deal_id, outbox.c.target == work.target
     )
     return dlq.c.outbox_id.in_(failed)
+
+
+async def refused_write_waits(db: AsyncConnection, deal_id: UUID, target: System) -> bool:
+    """Whether a write of this deal to this system was refused and waits for a person. Something
+    that isn't news to the deal's fields, such as a listing verdict, then waits with it: sent on its
+    own it would carry the refused values again, and be refused or close the entry unseen."""
+    failed = select(outbox.c.id).where(outbox.c.deal_id == deal_id, outbox.c.target == target)
+    found = await db.scalar(
+        select(dlq.c.id).where(dlq.c.state == DlqState.OPEN, dlq.c.outbox_id.in_(failed)).limit(1)
+    )
+    return found is not None
 
 
 async def close_dead_letters(db: AsyncConnection, done: Job | Write) -> None:
