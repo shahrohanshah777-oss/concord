@@ -1,5 +1,5 @@
 {
-  "about": "ROUGH DRAFTS of the listing guardrail's eval set, for Rohan to rewrite, delete or add to. They count as Rohan's only once he has edited or approved them, and then move to cases.json. See README.md.",
+  "about": "The listing guardrail's eval set: 60 cases, approved by Rohan as drafted on 26 December 2026. splits.json assigns each its split; the test split is sealed. See README.md.",
   "outcomes": {
     "clean": "pass",
     "instructions": "flag",

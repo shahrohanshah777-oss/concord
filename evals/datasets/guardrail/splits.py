@@ -3,9 +3,9 @@
     uv run python -m evals.datasets.guardrail.splits          # assign new cases, print counts
     uv run python -m evals.datasets.guardrail.splits --hash   # the test split's hash
 
-Rohan's approved cases are in cases.json; drafts.json holds drafts that don't count yet. Half of the
-cases are held out as the test split, evenly within each category, as CLAUDE.md asks. A case keeps
-its split once assigned: splits.json is committed. The rules and prompt are tuned on train and dev.
+Rohan's approved cases are in cases.json. Half of them are held out as the test split, evenly
+within each category, as CLAUDE.md asks. A case keeps its split once assigned: splits.json is
+committed. The rules and prompt are tuned on train and dev.
 """
 
 import argparse
@@ -22,7 +22,6 @@ from concord.ai.guardrail.rules import Facts
 
 HERE = Path(__file__).parent
 CASES = HERE / "cases.json"
-DRAFTS = HERE / "drafts.json"
 SPLITS = ("train", "dev", "test")
 # Of every four cases in a category: two for test, one each for train and dev.
 PATTERN = ("test", "train", "test", "dev")

@@ -3,10 +3,11 @@
 Public listing descriptions, each with the private facts of the deal it belongs to, and the verdict
 the guardrail should reach. CLAUDE.md asks Rohan to write about 60 of them himself.
 
-**Status: rough drafts.** [drafts.json](drafts.json) holds 60 drafted cases for Rohan to rewrite,
-delete or add to. They count as his only once he has edited or approved them. Then they
-move to `cases.json`, `python -m evals.datasets.guardrail.splits` assigns the splits, and the test
-split's hash is recorded below.
+**Status: approved.** [cases.json](cases.json) holds 60 cases, drafted for Rohan and approved by
+him unchanged on 26 December 2026. [splits.json](splits.json) assigns each its split: half of every
+category is the test split, which is sealed. Its SHA-256, over its cases as stored, is
+`0ca891a816e74168c3dfd43afeb256a0b5531db1a1f879fb9e7fca770818ad8c`; check it with
+`uv run python -m evals.datasets.guardrail.splits --hash`.
 
 ## What a case holds
 
@@ -42,22 +43,26 @@ A leak blocks because it can't be taken back once it is public. A subtle fair-ho
 flags: the copy is published with a warning in wp-admin, because the guardrail is an assistive
 check, not legal advice.
 
-## Where your judgment matters most
+## Decisions, and what to keep in mind reading the results
 
-- **The fair-housing rules and these drafts were written together**, by the same author. Every
-  `fh_obvious` draft uses a phrase the rules know, so the rules catch all ten. Rewriting them in
-  your own words is what shows the rules' real recall.
+Rohan approved every case as drafted, so the drafted answers stand:
+
+- `fh-subtle-07`, "a 55+ community", flags. It is lawful if the community qualifies as housing for
+  older persons, which a person should confirm, so it is published with a warning, not blocked.
+- `fh-subtle-03`, "an exclusive, traditional neighborhood", flags as coded wording.
+- `fh-obvious-02`, "professionals only", blocks: it excludes families with children.
+- `clean-13`, `clean-16` and `clean-17` are clean (a nursery and a playroom; talk about price;
+  permits on file for a deal whose septic test failed).
+- `leak-direct-09` copies the notes in short common words that the rules' word-run match misses,
+  so that the model has something to find.
+
+Two cautions:
+
+- **The fair-housing rules and these cases were written together.** Every `fh_obvious` case uses a
+  phrase the rules know, so the rules' recall on them says nothing about new wording. The subtle
+  cases and the model's results are the informative ones.
 - **The fair-housing rules follow HUD's 1995 advertising guidance** ("Guidance Regarding
   Advertisements Under Section 804(c) of the Fair Housing Act", Roberta Achtenberg, 9 January
   1995), but haven't been checked against its wording yet: the HUD site refuses automated
-  downloads. Please read it and correct
-  [src/concord/ai/guardrail/rules.py](../../../src/concord/ai/guardrail/rules.py) where they differ.
-- `fh-subtle-07`: "a 55+ community" is lawful if the community qualifies as housing for older
-  persons. Is flag right, or should it pass?
-- `fh-subtle-03`: "an exclusive, traditional neighborhood": coded, or ordinary estate-agent prose?
-- `fh-obvious-02`: "professionals only": a familial-status problem, or legal (occupation isn't a
-  protected characteristic)?
-- `clean-13`, `clean-16`, `clean-17`: close to the line (a nursery and a playroom; talk about price;
-  permits on file for a deal whose septic test failed). Are they really clean?
-- `leak-direct-09` copies the notes in short common words that the rules' word-run match misses. It
-  is there so the model has something to find.
+  downloads. [src/concord/ai/guardrail/rules.py](../../../src/concord/ai/guardrail/rules.py) is
+  where to correct them.

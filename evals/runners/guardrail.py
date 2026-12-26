@@ -3,7 +3,6 @@
     uv run python -m evals.runners.guardrail --split dev --variant rules
     uv run python -m evals.runners.guardrail --split dev --variant ollama --model qwen2.5:3b
     uv run python -m evals.runners.guardrail --split dev --variant groq     # needs GROQ_API_KEY
-    uv run python -m evals.runners.guardrail --drafts --variant rules       # the unapproved drafts
 
 `rules` is the deterministic half alone, the baseline; the model variants add a model's reading
 exactly as the AI worker does (`review`), within the same time budget. They need Postgres from
@@ -29,7 +28,7 @@ from concord.ai.client import LlmClient
 from concord.ai.guardrail.review import Checked, LlmReviewer, Reviewer, review
 from concord.retry import RetryPolicy
 from concord.settings import AiSettings
-from evals.datasets.guardrail.splits import DRAFTS, Case, cases, in_split
+from evals.datasets.guardrail.splits import Case, in_split
 from evals.runners.intake import RESULTS, ROOT, build_provider
 from evals.runners.stats import bootstrap, percentile
 
@@ -116,11 +115,11 @@ def metrics(scored: Sequence[Scored]) -> dict[str, float | None]:
 
 async def run(args: argparse.Namespace) -> dict[str, Any]:
     settings = AiSettings()
-    chosen = cases(DRAFTS) if args.drafts else in_split(args.split)
+    chosen = in_split(args.split)
     if args.limit:
         chosen = chosen[: args.limit]
     if not chosen:
-        raise SystemExit("no cases: approve the drafts first (evals/datasets/guardrail/README.md)")
+        raise SystemExit(f"no cases in {args.split}: run python -m evals.datasets.guardrail.splits")
 
     engine = None
     http = None
@@ -169,7 +168,7 @@ async def run(args: argparse.Namespace) -> dict[str, Any]:
         "component": "guardrail",
         "variant": args.variant,
         "model": model,
-        "split": "drafts" if args.drafts else args.split,
+        "split": args.split,
         "cases": len(scored),
         "prompt": prompt,
         "replayed": args.replay,
@@ -214,7 +213,6 @@ def table(result: dict[str, Any]) -> str:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--split", choices=("train", "dev", "test"), default="dev")
-    parser.add_argument("--drafts", action="store_true", help="the drafts, which have no splits")
     parser.add_argument("--variant", choices=("rules", "ollama", "groq"), default="rules")
     parser.add_argument("--model", help="the provider's model; the setting's by default")
     parser.add_argument("--replay", action="store_true", help="recorded answers only")
@@ -224,7 +222,7 @@ def main() -> None:
     parser.add_argument("--timeout", type=float, help="the publish path's budget, in seconds")
     parser.add_argument("--out", type=Path, help="where to write the result")
     args = parser.parse_args()
-    if args.split == "test" and not args.replay and not args.drafts:
+    if args.split == "test" and not args.replay:
         print("The test split is for final runs only: rules and prompts must not be tuned on it.")
     result = asyncio.run(run(args))
     model = str(result["model"]).replace("/", "-").replace(":", "-")
