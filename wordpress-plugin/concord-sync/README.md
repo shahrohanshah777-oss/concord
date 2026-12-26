@@ -11,8 +11,12 @@ and tells Concord when marketing changes a description or a photo. Needs WordPre
 - Offers Concord a signed [REST API](../../docs/decisions/0007-wordpress-api.md).
 - Stores a webhook for every change that Concord didn't make, and sends it in the background until
   Concord accepts it.
-- Adds **Settings → Concord** with the webhook address, the shared secret, a connection test and the
-  last 20 webhooks.
+- Shows visitors only a description that Concord's listing guardrail has let through
+  ([ADR 16](../../docs/decisions/0016-the-listing-guardrail-holds-copy-back.md)). The edit screen
+  shows the verdict on the text as saved: passed, published with a warning, or blocked, with what
+  was found. Until a new text's verdict arrives, visitors see the text that was last let through.
+- Adds **Settings → Concord** with the webhook address, the shared secret, a connection test, the
+  blocked descriptions with their reasons, and the last 20 webhooks.
 
 ## Installing it
 
@@ -31,6 +35,9 @@ other site:
 
 4. Have a system cron job request `wp-cron.php` every minute. Otherwise webhooks only go out when
    someone visits the site.
+
+After upgrading from a version without the listing guardrail, run `concord listings recheck` once:
+until a post's first verdict arrives, visitors see no description on it.
 
 Deactivating the plugin keeps all data. Deleting it removes its settings and its two tables, but
 keeps the properties.

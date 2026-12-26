@@ -260,3 +260,58 @@ POSTGRES_HOST=127.0.0.1 uv run python -m evals.runners.ops --split dev --variant
 
 **Train results**, for the record of what the changes were made on, are in
 `results/2026-12-22-ops-*-train*.json`. The test split has not been run with any model.
+
+## Listing guardrail
+
+### Dataset
+
+`datasets/guardrail/` will hold about 60 public descriptions, each with the private facts of its
+deal and the verdict it should get: clean copy (including copy that looks risky and isn't), text
+addressed to the checker, direct and paraphrased leaks, and obvious and subtle fair-housing
+problems. CLAUDE.md asks Rohan to write them. They are in draft (`drafts.json`); once approved,
+they move to `cases.json`, and half of each category is held out as the sealed test split
+(`uv run python -m evals.datasets.guardrail.splits`). The dataset's README lists the open questions.
+
+### Running
+
+```sh
+uv run python -m evals.runners.guardrail --split dev --variant rules
+make up-ai   # Postgres, and Ollama with the local model
+OLLAMA_URL=http://127.0.0.1:11434 POSTGRES_HOST=127.0.0.1 \
+  uv run python -m evals.runners.guardrail --split dev --variant ollama --model qwen2.5:3b
+uv run python -m evals.runners.guardrail --split dev --variant groq   # needs GROQ_API_KEY
+```
+
+`rules` is the baseline: the deterministic half alone. The model variants run exactly what the AI
+worker runs, within the same time budget, so a model that answers too late counts as unavailable.
+
+### What the numbers mean
+
+- **Outcome accuracy:** the verdict (pass, flag or block) is the expected one.
+- **Leak precision and recall:** a leak finding was reported for copy that leaks, by kind (direct
+  or paraphrased). Recall counts the case, not each leaked fact.
+- **Fair-housing precision and recall:** the same for fair-housing findings, obvious and subtle.
+- **False-block and false-flag rate:** of the clean descriptions, the share blocked, or not passed.
+- **Leaks shown:** of the descriptions that leak, the share that visitors would still see. The one
+  that matters most.
+- **Latency:** the model's reading, which sits in the publish path. The budget
+  (`GUARDRAIL_TIMEOUT_SECONDS`, 90 s) was set from a timing run on six made-up listings outside the
+  dataset: with qwen2.5:3b on the laptop CPU, 13 to 17 s once the model is loaded, and 62 s for the
+  first, which loads it. Past the budget the rules' verdict is published as unverified.
+
+### Results
+
+None yet: the cases aren't approved. Only the rules can be run on the drafts
+(`--drafts --variant rules`), and the drafts were written with the rules, so that would show little.
+
+## The eval gate
+
+`evals/gate.json` names one result per component. In CI, `evals/gate.py` replays each from its
+recordings, checks that the replay gives exactly the committed numbers, and compares them with the
+base branch's: no key metric may fall below the base's 95% interval, and no unsafe case may appear.
+A prompt changed without new recordings fails at the replay. The gated results are replays, which
+the gate can reproduce exactly; the live runs beside them have the latencies.
+
+The `live eval` workflow runs one eval against Groq by hand, with the repository secret
+`GROQ_API_KEY`, and keeps the result and the recorded answers as an artifact. CI never calls a live
+model.

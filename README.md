@@ -5,10 +5,10 @@ WordPress. It is built around the ways webhook integrations fail in practice: ev
 twice, out of order, late or not at all, and targets that throttle or go down.
 
 > **Status: early development.** Deals sync between the CRM simulator, the Microsoft Lists simulator
-> and a real WordPress site, and a nightly reconciliation repairs what the webhooks missed. Two AI
-> components are in: one reads property documents and proposes changes for people to approve, and an
-> ops agent investigates incidents and proposes what to do. The listing guardrail and the dashboards
-> are still to come. Design decisions are recorded in
+> and a real WordPress site, and a nightly reconciliation repairs what the webhooks missed. Three AI
+> components are in: one reads property documents and proposes changes for people to approve, an
+> ops agent investigates incidents and proposes what to do, and a guardrail checks public listing
+> copy before visitors see it. The dashboards and the load test are still to come. Design decisions are recorded in
 > [docs/decisions](docs/decisions).
 
 ## What the tests show
@@ -16,7 +16,8 @@ twice, out of order, late or not at all, and targets that throttle or go down.
 | Check | Result | Reproduce |
 |---|---|---|
 | Random histories of edits in all three systems, with every fault at once, against an [independent oracle](docs/decisions/0012-convergence-test.md) | 300 histories, 1,582 changes by people, 0 divergences (12 minutes) | `HYPOTHESIS_PROFILE=nightly make test-property` |
-| [Chaos scenarios](docs/chaos-scenarios.md), one test each | 19 of 19 pass | `make test-chaos`, or `CHAOS_FULL=1 make test-chaos` for full durations |
+| [Chaos scenarios](docs/chaos-scenarios.md), one test each | 19 of 19 pass, and 4 of 4 with every language model down | `make test-chaos`, or `CHAOS_FULL=1 make test-chaos` for full durations |
+| [Eval gate](evals/gate.py): every gated eval replayed from its recordings, compared with `main` | Runs in CI on every push and pull request | `uv run python -m evals.gate --base origin/main` |
 | Bugs the tests found, with the fixes | [docs/bugs-found.md](docs/bugs-found.md) | |
 
 The tests need the stack: run `make up` first.
@@ -70,6 +71,21 @@ commands. A rules baseline, written knowing the faults, scores 1.00, which shows
 solved from what the tools return. The test split (16 incidents, three with several causes chosen by hand) is sealed and hasn't
 been run. Its SHA-256 is `6df73eacec36e66e4aad476f751fa0a528c28d177e5b05fe8f27452749617813`; check it
 with `uv run python -m evals.datasets.ops.generate --hash`.
+
+### Listing guardrail
+
+Marketing's public description of a listing is checked before visitors see it: for leaks of private
+facts (internal notes, due-diligence findings, the inspection date, the owner's email) and for
+fair-housing wording. Deterministic rules run first, always; a language model then reads what they
+let through. A leak blocks the description, softer problems are published with a warning in
+wp-admin, and WordPress shows only copy whose verdict has arrived
+([how](docs/decisions/0016-the-listing-guardrail-holds-copy-back.md)). With every model down, the
+rules' verdict stands, marked unverified. The fair-housing check is assistive, not legal advice: its
+rules follow HUD's 1995 guidance on advertising under §804(c) of the Fair Housing Act, and haven't
+yet been checked against its text.
+
+The eval set of about 60 descriptions is in draft, waiting for Rohan's edits, so there are no
+results yet; [evals/README.md](evals/README.md#listing-guardrail) has the method and the budget.
 
 ## What is simulated and what is real
 

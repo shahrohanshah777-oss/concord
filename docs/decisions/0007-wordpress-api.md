@@ -34,6 +34,10 @@ The body of a `PUT` has two parts:
 to be created, such as after someone deleted it. The plugin refuses any field it doesn't know, so an
 internal note can't end up in WordPress even if Concord sent it by mistake.
 
+Since Phase 10 a `PUT` may also carry `listing_check`: the listing guardrail's verdict on the
+description, which decides what visitors see of it ([ADR 16](0016-the-listing-guardrail-holds-copy-back.md)).
+Its schema is as strict as the rest.
+
 A `GET` returns `post_id`, `deal_id`, `fields` and `version`. The version is a whole number that grows
 with every save.
 
