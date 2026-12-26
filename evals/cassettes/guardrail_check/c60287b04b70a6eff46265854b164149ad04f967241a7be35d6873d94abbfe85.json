@@ -1,0 +1,12 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "prompt": "guardrail_check@v1",
+  "provider": "groq",
+  "response": {
+    "content": {
+      "findings": []
+    },
+    "input_tokens": 834,
+    "output_tokens": 77
+  }
+}

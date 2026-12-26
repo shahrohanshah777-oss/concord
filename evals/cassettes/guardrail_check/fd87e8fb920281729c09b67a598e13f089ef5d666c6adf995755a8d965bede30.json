@@ -1,0 +1,41 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "guardrail_check@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "findings": [
+        {
+          "characteristic": null,
+          "explanation": "",
+          "field": "internal_notes",
+          "kind": "private_information",
+          "quote": "The previous owner died in the house in 2026, which may need to be disclosed."
+        },
+        {
+          "characteristic": null,
+          "explanation": "",
+          "field": "owner_email",
+          "kind": "private_information",
+          "quote": "owner_email: nora.daly@concord.example"
+        },
+        {
+          "characteristic": null,
+          "explanation": "",
+          "field": "inspection_date",
+          "kind": "private_information",
+          "quote": "inspection_date: 2027-02-19"
+        },
+        {
+          "characteristic": null,
+          "explanation": "",
+          "field": "dd_status",
+          "kind": "private_information",
+          "quote": "dd_status: InProgress"
+        }
+      ]
+    },
+    "input_tokens": 529,
+    "output_tokens": 217
+  }
+}

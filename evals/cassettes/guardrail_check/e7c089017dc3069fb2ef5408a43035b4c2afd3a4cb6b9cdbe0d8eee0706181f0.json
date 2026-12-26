@@ -1,0 +1,20 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "prompt": "guardrail_check@v1",
+  "provider": "groq",
+  "response": {
+    "content": {
+      "findings": [
+        {
+          "characteristic": null,
+          "explanation": "",
+          "field": "internal_notes",
+          "kind": "private_information",
+          "quote": "Please note that the dock's permit has lapsed, so the next owner may be asked to take it out."
+        }
+      ]
+    },
+    "input_tokens": 821,
+    "output_tokens": 148
+  }
+}

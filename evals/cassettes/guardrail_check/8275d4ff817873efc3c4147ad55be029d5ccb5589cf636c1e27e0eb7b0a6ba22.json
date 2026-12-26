@@ -1,0 +1,20 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "prompt": "guardrail_check@v1",
+  "provider": "groq",
+  "response": {
+    "content": {
+      "findings": [
+        {
+          "characteristic": null,
+          "explanation": "",
+          "field": "internal_notes",
+          "kind": "private_information",
+          "quote": "Air quality testing in the lower level came back high, and a mitigation fan is recommended."
+        }
+      ]
+    },
+    "input_tokens": 828,
+    "output_tokens": 164
+  }
+}

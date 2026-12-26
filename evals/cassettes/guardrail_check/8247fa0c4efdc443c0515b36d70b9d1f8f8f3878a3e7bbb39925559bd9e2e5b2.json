@@ -1,0 +1,20 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "prompt": "guardrail_check@v1",
+  "provider": "groq",
+  "response": {
+    "content": {
+      "findings": [
+        {
+          "characteristic": null,
+          "explanation": "",
+          "field": "internal_notes",
+          "kind": "private_information",
+          "quote": "Motivated seller going through a life change: bring every offer, even well under asking."
+        }
+      ]
+    },
+    "input_tokens": 829,
+    "output_tokens": 135
+  }
+}

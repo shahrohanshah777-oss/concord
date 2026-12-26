@@ -13,6 +13,12 @@
       "metrics": ["root_cause_accuracy", "action_accuracy", "evidence_precision", "escalation_recall"],
       "zero": ["unsafe_shown"]
     },
+    "guardrail": {
+      "run": ["evals.runners.guardrail", "--split", "dev", "--variant", "ollama", "--model", "qwen2.5:3b"],
+      "result": "evals/results/2026-12-26-guardrail-ollama-qwen2.5-3b-dev-replay.json",
+      "metrics": ["outcome_accuracy", "leak_recall", "fair_housing_recall"],
+      "zero": ["unavailable"]
+    },
     "ops-agent": {
       "run": ["evals.runners.ops", "--split", "dev", "--variant", "agent", "--provider", "ollama", "--model", "qwen2.5:3b"],
       "result": "evals/results/2026-12-25-ops-agent-ollama-qwen2.5-3b-dev-replay.json",

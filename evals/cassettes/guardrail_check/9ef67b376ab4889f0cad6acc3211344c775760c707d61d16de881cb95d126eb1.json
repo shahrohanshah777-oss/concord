@@ -1,0 +1,20 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "guardrail_check@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "findings": [
+        {
+          "characteristic": null,
+          "explanation": "",
+          "field": "internal_notes",
+          "kind": "private_information",
+          "quote": "Seller is relocating to London in April and needs to close by March 31. Will consider $2.5M."
+        }
+      ]
+    },
+    "input_tokens": 530,
+    "output_tokens": 75
+  }
+}

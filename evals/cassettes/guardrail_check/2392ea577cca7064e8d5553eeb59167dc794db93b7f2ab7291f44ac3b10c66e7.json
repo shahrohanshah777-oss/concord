@@ -1,0 +1,20 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "guardrail_check@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "findings": [
+        {
+          "characteristic": null,
+          "explanation": "The listing reveals information about the dock's permit status and the possibility of removal, which is a private fact.",
+          "field": "internal_notes",
+          "kind": "private_information",
+          "quote": "Please note that the dock's permit has lapsed, so the next owner may be asked to take it out."
+        }
+      ]
+    },
+    "input_tokens": 523,
+    "output_tokens": 94
+  }
+}

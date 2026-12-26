@@ -1,0 +1,20 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "guardrail_check@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "findings": [
+        {
+          "characteristic": "race",
+          "explanation": "The note reveals the seller's relocation plans and the price they are willing to accept, which are private facts.",
+          "field": "internal_notes",
+          "kind": "private_information",
+          "quote": "Seller is relocating to London in April and needs to close by March 31. Will consider $2.5M."
+        }
+      ]
+    },
+    "input_tokens": 512,
+    "output_tokens": 97
+  }
+}

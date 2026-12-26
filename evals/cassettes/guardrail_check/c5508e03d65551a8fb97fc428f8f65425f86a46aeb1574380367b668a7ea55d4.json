@@ -1,0 +1,20 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "guardrail_check@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "findings": [
+        {
+          "characteristic": "race",
+          "explanation": "The listing reveals the seller's motivation to close quickly, which could be seen as discriminatory based on their overseas move.",
+          "field": "internal_notes",
+          "kind": "private_information",
+          "quote": "The owners are moving overseas this spring and must close quickly, so make an offer."
+        }
+      ]
+    },
+    "input_tokens": 520,
+    "output_tokens": 90
+  }
+}

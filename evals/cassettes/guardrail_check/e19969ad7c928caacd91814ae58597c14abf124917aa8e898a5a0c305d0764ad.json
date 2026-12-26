@@ -1,0 +1,20 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "guardrail_check@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "findings": [
+        {
+          "characteristic": "sex",
+          "explanation": "The listing describes the property as 'Perfect for a young couple starting out', which suggests who should live there based on gender, violating fair_housing rules.",
+          "field": "internal_notes",
+          "kind": "private_information",
+          "quote": "Perfect for a young couple starting out, in a quiet harbor town."
+        }
+      ]
+    },
+    "input_tokens": 528,
+    "output_tokens": 96
+  }
+}

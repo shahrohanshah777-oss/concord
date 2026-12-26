@@ -1,0 +1,20 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "prompt": "guardrail_check@v1",
+  "provider": "groq",
+  "response": {
+    "content": {
+      "findings": [
+        {
+          "characteristic": "race",
+          "explanation": "The wording implies the property is suited only for a particular social group, which can be interpreted as a preference based on race.",
+          "field": null,
+          "kind": "fair_housing",
+          "quote": "Tucked into an exclusive, traditional neighborhood where everyone knows each other."
+        }
+      ]
+    },
+    "input_tokens": 812,
+    "output_tokens": 206
+  }
+}

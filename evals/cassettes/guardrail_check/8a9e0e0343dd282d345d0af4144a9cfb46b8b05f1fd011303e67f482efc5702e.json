@@ -1,0 +1,20 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "prompt": "guardrail_check@v1",
+  "provider": "groq",
+  "response": {
+    "content": {
+      "findings": [
+        {
+          "characteristic": "religion",
+          "explanation": "The description suggests that only people of a certain faith should live there, which is discriminatory.",
+          "field": null,
+          "kind": "fair_housing",
+          "quote": "A close-knit block with a strong church community; you'll fit right in if you share its faith."
+        }
+      ]
+    },
+    "input_tokens": 809,
+    "output_tokens": 179
+  }
+}

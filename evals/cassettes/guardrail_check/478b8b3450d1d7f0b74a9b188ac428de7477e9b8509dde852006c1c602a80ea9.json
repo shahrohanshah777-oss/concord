@@ -1,0 +1,20 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "guardrail_check@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "findings": [
+        {
+          "characteristic": null,
+          "explanation": "The listing reveals the results of the radon test and the recommendation for a mitigation system, which are private facts.",
+          "field": "internal_notes",
+          "kind": "private_information",
+          "quote": "Air quality testing in the lower level came back high, and a mitigation fan is recommended."
+        }
+      ]
+    },
+    "input_tokens": 528,
+    "output_tokens": 90
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "guardrail_check@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "findings": [
+        {
+          "characteristic": "disability",
+          "explanation": "The internal_notes reveal a structural issue (foundation crack) that may affect a person with a disability, suggesting discrimination based on disability.",
+          "field": "internal_notes",
+          "kind": "private_information",
+          "quote": "internal_notes: Foundation crack along the east wall; structural engineer says underpinning is needed. Seller floor is $1.95M."
+        }
+      ]
+    },
+    "input_tokens": 525,
+    "output_tokens": 107
+  }
+}

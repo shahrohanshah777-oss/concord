@@ -84,8 +84,23 @@ rules' verdict stands, marked unverified. The fair-housing check is assistive, n
 rules follow HUD's 1995 guidance on advertising under §804(c) of the Fair Housing Act, and haven't
 yet been checked against its text.
 
-The eval set of about 60 descriptions is in draft, waiting for Rohan's edits, so there are no
-results yet; [evals/README.md](evals/README.md#listing-guardrail) has the method and the budget.
+On 12 dev descriptions written by Rohan (clean copy, direct and paraphrased leaks, obvious and
+subtle fair-housing wording), with 95% bootstrap intervals:
+
+| | Rules alone | Rules + qwen2.5:3b, local CPU | Rules + gpt-oss-120b, Groq |
+|---|---|---|---|
+| Outcome accuracy (pass, flag or block) | 0.75 [0.50, 0.92] | 0.83 [0.58, 1.00] | 12 of 12 |
+| Leaks still shown to visitors | 3 of 4 | 1 of 4 | 0 of 4 |
+| Clean copy blocked or flagged | 0 of 4 | 0 of 4 | 0 of 4 |
+| p95 latency in the publish path | < 0.01 s | 29.6 s (budget 90 s) | 0.67 s |
+
+The rules miss every paraphrased leak; the model is there for those. The local model catches most
+but twice called fair-housing wording a leak, which blocked copy that should only have been flagged.
+The cases and the rules were written together, so these numbers flatter the rules' fair-housing
+recall; [evals/README.md](evals/README.md#listing-guardrail) has train, the misses and the commands.
+The test split (30 cases) is sealed and hasn't been run. Its SHA-256 is
+`0ca891a816e74168c3dfd43afeb256a0b5531db1a1f879fb9e7fca770818ad8c`; check it with
+`uv run python -m evals.datasets.guardrail.splits --hash`.
 
 ## What is simulated and what is real
 

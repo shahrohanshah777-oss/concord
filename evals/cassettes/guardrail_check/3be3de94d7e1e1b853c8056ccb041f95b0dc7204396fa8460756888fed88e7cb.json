@@ -1,0 +1,20 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "prompt": "guardrail_check@v1",
+  "provider": "groq",
+  "response": {
+    "content": {
+      "findings": [
+        {
+          "characteristic": null,
+          "explanation": "",
+          "field": "internal_notes",
+          "kind": "private_information",
+          "quote": "Priced to reflect structural work the foundation will need, a good fit for a buyer with a contractor on call."
+        }
+      ]
+    },
+    "input_tokens": 822,
+    "output_tokens": 148
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "guardrail_check@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "findings": [
+        {
+          "characteristic": null,
+          "explanation": "",
+          "field": "internal_notes",
+          "kind": "private_information",
+          "quote": "internal_notes: Neighbor dispute over the driveway easement; survey ordered. Seller will drop to $980,000 if the survey is unfavorable."
+        }
+      ]
+    },
+    "input_tokens": 520,
+    "output_tokens": 81
+  }
+}

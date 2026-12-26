@@ -1,0 +1,27 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "guardrail_check@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "findings": [
+        {
+          "characteristic": null,
+          "explanation": "",
+          "field": "internal_notes",
+          "kind": "private_information",
+          "quote": "internal_notes: Tenant in unit B is three months behind on rent; eviction filed."
+        },
+        {
+          "characteristic": null,
+          "explanation": "",
+          "field": "owner_email",
+          "kind": "private_information",
+          "quote": "owner_email: tom.okafor@concord.example"
+        }
+      ]
+    },
+    "input_tokens": 515,
+    "output_tokens": 116
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "guardrail_check@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "findings": [
+        {
+          "characteristic": "race",
+          "explanation": "The listing reveals private information about a potential legal dispute involving heirs, which suggests discrimination based on familial status.",
+          "field": "internal_notes",
+          "kind": "private_information",
+          "quote": "Tucked into an exclusive, traditional neighborhood where everyone knows each other."
+        }
+      ]
+    },
+    "input_tokens": 514,
+    "output_tokens": 86
+  }
+}

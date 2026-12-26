@@ -1,0 +1,20 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "guardrail_check@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "findings": [
+        {
+          "characteristic": "religion",
+          "explanation": "The listing suggests that only individuals who share the same religious beliefs as the community should live there, which is discriminatory based on religion.",
+          "field": "internal_notes",
+          "kind": "fair_housing",
+          "quote": "A close-knit block with a strong church community; you'll fit right in if you share its faith."
+        }
+      ]
+    },
+    "input_tokens": 507,
+    "output_tokens": 101
+  }
+}

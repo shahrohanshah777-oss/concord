@@ -53,8 +53,8 @@ the copy lives in WordPress, and WordPress shows it to visitors the moment it is
 
 - Marketing sees every edit go through a short wait before it is public: milliseconds with the
   rules alone, the model's latency with it: 13 to 17 s with the local 3B model on a laptop CPU,
-  within a 90 s budget (evals/README.md says how it was measured). A p95 on the eval set follows
-  once the cases are approved.
+  within a 90 s budget. On the eval set's dev split its p95 was 29.6 s, and 54.5 s on train, whose
+  first call loads the model; `gpt-oss-120b` on Groq took 0.67 s (evals/README.md).
 - A verdict travels with a full write, because the plugin takes every synced field with each
   `PUT`. While a write of the deal to WordPress waits in the DLQ for a person, a verdict isn't sent
   on its own: it would carry the refused values again, and either fail or close the entry before

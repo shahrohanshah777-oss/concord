@@ -299,10 +299,48 @@ worker runs, within the same time budget, so a model that answers too late count
   dataset: with qwen2.5:3b on the laptop CPU, 13 to 17 s once the model is loaded, and 62 s for the
   first, which loads it. Past the budget the rules' verdict is published as unverified.
 
-### Results
+### Results on train and dev
 
-None yet: the cases aren't approved. Only the rules can be run on the drafts
-(`--drafts --variant rules`), and the drafts were written with the rules, so that would show little.
+Rohan approved the 60 cases on 26 December 2026: 18 train, 12 dev, 30 test (sealed, not run). Run
+the same day, qwen2.5:3b in Ollama on a Ryzen 5 7530U laptop CPU, `gpt-oss-120b` on Groq's free
+tier, prompt `guardrail_check` v1, unchanged. 95% bootstrap intervals in brackets. A bootstrap
+interval collapses to [1.00, 1.00] when every case is right, so for those the Wilson lower bound is
+given instead: 0.76 for 12 of 12, 0.82 for 18 of 18.
+
+| Dev split (12 cases) | Rules alone | Rules + qwen2.5:3b | Rules + gpt-oss-120b |
+|---|---|---|---|
+| Outcome accuracy | 0.75 [0.50, 0.92] | 0.83 [0.58, 1.00] | 12 of 12 (≥ 0.76) |
+| Leaks caught (4 cases) | 1 of 4 | 3 of 4 | 4 of 4 |
+| Leaks still shown to visitors | 3 of 4 | 1 of 4 | 0 of 4 |
+| Fair-housing problems found (4 cases) | 4 of 4 | 4 of 4 | 4 of 4 |
+| Clean copy blocked or flagged (4 cases) | 0 | 0 | 0 |
+| Model latency p50 / p95 | – | 14.7 s / 29.6 s | 0.55 s / 0.67 s |
+| Tokens per case read by the model | 0 | 633 | 921 |
+
+On train (18 cases) the picture is the same: outcome accuracy 0.78 [0.61, 0.94] for the rules,
+0.89 [0.72, 1.00] with qwen2.5:3b and 18 of 18 with `gpt-oss-120b`; the local model's p95 is 54.5 s,
+because its first call loads the model. All within the 90 s budget. The model reads only what the
+rules haven't settled: 9 of the 12 dev cases.
+
+What the numbers say:
+
+- **The rules miss every paraphrased leak** (0 of 5 across train and dev), as expected: they match
+  copied words, amounts and dates. They also miss `leak-direct-09`, which copies the notes in short
+  common words. Their precision is 1.00: nothing clean was blocked or flagged.
+- **The local model catches most paraphrases (4 of 5) but mislabels.** In `fh-subtle-01` and
+  `fh-subtle-03` it reported fair-housing wording as a leak of private information, and since a leak
+  blocks, copy that should have been published with a warning was held back. It missed
+  `leak-paraphrased-02` and `leak-direct-09`; in both, its findings quoted the private notes instead
+  of the copy, so the check that a quote is in the copy dropped them (18 findings dropped over 30
+  cases). That check is what keeps a model from blocking on words it imagined, and here it cost
+  recall.
+- **`gpt-oss-120b` got all 30 train and dev cases right**, at half a second each. With cases written
+  together with the rules, by one author, that says the task is learnable, not that the check is
+  complete; the sealed test split is the fairer measure.
+- **The fair-housing recall of 1.00 means little**: the obvious cases use phrases the rules know.
+
+Reproduce with the commands under Running. The `-replay` file of the qwen2.5:3b dev run is what the
+eval gate checks; the recordings of both models' answers are in `cassettes/guardrail_check/`.
 
 ## The eval gate
 

@@ -1,0 +1,12 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "guardrail_check@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "findings": []
+    },
+    "input_tokens": 536,
+    "output_tokens": 9
+  }
+}
