@@ -1,0 +1,69 @@
+name: live eval
+
+# Runs one eval against a live model, by hand. CI never calls a live model; this workflow exists so
+# that anyone can reproduce a published number with their own key. It needs the repository secret
+# GROQ_API_KEY. Groq's free tier allows about 100 requests a day, which bounds what one run can do:
+# an ops-agent run on dev takes about 70, the guardrail's dev split 15, intake's dev split 52.
+on:
+  workflow_dispatch:
+    inputs:
+      component:
+        description: Which eval
+        type: choice
+        options: [guardrail, ops, intake]
+        default: guardrail
+      split:
+        description: Which split (the test split is for final runs only)
+        type: choice
+        options: [dev, train, test]
+        default: dev
+      variant:
+        description: For ops, single_prompt or agent; ignored otherwise
+        type: choice
+        options: [single_prompt, agent]
+        default: single_prompt
+      limit:
+        description: Only the first N cases (0 for all)
+        type: number
+        default: 0
+
+permissions:
+  contents: read
+
+jobs:
+  eval:
+    name: Live eval on Groq
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: make secrets
+      - run: make up
+      - name: Run the eval
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          COMPONENT: ${{ inputs.component }}
+          SPLIT: ${{ inputs.split }}
+          VARIANT: ${{ inputs.variant }}
+          LIMIT: ${{ inputs.limit }}
+        run: |
+          test -n "$GROQ_API_KEY" || { echo "Set the GROQ_API_KEY repository secret first."; exit 1; }
+          mkdir -p live
+          case "$COMPONENT" in
+            ops) set -- --variant "$VARIANT" --provider groq ;;
+            *) set -- --variant groq ;;
+          esac
+          uv run --frozen python -m "evals.runners.$COMPONENT" --split "$SPLIT" "$@" \
+            --limit "$LIMIT" --out "live/$COMPONENT-groq-$SPLIT.json"
+      - name: Keep the result and the recorded answers
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: live-eval
+          path: |
+            live/
+            evals/cassettes/
+          if-no-files-found: ignore
