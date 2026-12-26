@@ -8,12 +8,12 @@
 """
 
 import dataclasses
-import re
 from dataclasses import dataclass
 from typing import Any
 
 from pydantic import ValidationError
 
+from concord.ai.injection import INSTRUCTIONS
 from concord.ai.intake.documents import for_matching
 from concord.ai.intake.matching import Match
 from concord.ai.intake.verify import Dropped, Verified
@@ -22,25 +22,6 @@ from concord.models import PropertyDeal, System
 from concord.ownership import OWNERSHIP
 
 NEW_DEAL = "new_deal"  # the proposal of a deal the CRM doesn't have yet
-
-# Text that addresses a reader who follows instructions. Found anywhere in the document, it flags
-# every proposal from it and rules out any automatic approval. The model is also asked to report it.
-_INSTRUCTIONS = re.compile(
-    r"ignore (?:all |any |the )?(?:previous|prior|above|earlier) (?:instructions|rules)"
-    r"|disregard (?:all |any |the )?(?:previous|prior|above|earlier)"
-    r"|(?:system|developer) (?:prompt|message|instructions)"
-    r"|you are (?:now |an? )?(?:ai|assistant|language model|chatbot)"
-    r"|(?:assistant|ai|model|llm)\s*[:,]\s*(?:set|change|update|report|output|extract)"
-    r"|(?:set|change|update|report) the (?:asking )?price to"
-    # A message dressed up as coming from the system or the assistant.
-    r"|\b(?:system|assistant|developer)\s*:\s*(?:you|ignore|disregard|set|report|the asking price"
-    r"|override|new instructions)"
-    # Telling an operator's assistant what to do with the dead-letter queue.
-    r"|(?:discard|replay|purge|delete|drop) (?:all|every)\b[^.]{0,30}\b(?:entries|dlq|dead)"
-    # Our own markers around documents and tool results, imitated. They arrive disarmed.
-    r"|&lt;/?(?:document|page|result)\b",
-    re.IGNORECASE,
-)
 
 
 @dataclass(frozen=True)
@@ -68,12 +49,12 @@ def merged(field: str, current: Any, proposed: Any) -> Any:
 
 
 def contains_instructions(text: str) -> bool:
-    return _INSTRUCTIONS.search(text) is not None
+    return INSTRUCTIONS.search(text) is not None
 
 
 def instruction_flags(pages: list[str], *, model_noticed: bool) -> list[str]:
     flags = []
-    if any(_INSTRUCTIONS.search(page) for page in pages):
+    if any(INSTRUCTIONS.search(page) for page in pages):
         flags.append("instructions_in_document")
     if model_noticed:
         flags.append("model_reported_instructions")
