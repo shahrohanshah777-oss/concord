@@ -1,5 +1,5 @@
-"""Reads queued documents: chunks and embeddings into pgvector, then the pipeline, then proposals.
-
+"""The AI worker. It finishes listing checks (guardrail/worker.py) and reads queued documents:
+chunks and embeddings into pgvector, then the pipeline, then proposals.
 If no language model can answer, the document waits and is tried again later, with backoff and
 without limit: nothing is lost while a provider is down or a budget is used up. With LLM_ENABLED
 off, documents are still accepted and wait in the queue.
@@ -30,6 +30,8 @@ from sqlalchemy.ext.asyncio import AsyncEngine, create_async_engine
 from concord.ai.client import InputTooLargeError, LlmClient, LlmUnavailableError
 from concord.ai.connect import budgets, connect_providers
 from concord.ai.embeddings import Embedder, FastEmbedder
+from concord.ai.guardrail.review import LlmReviewer
+from concord.ai.guardrail.worker import GuardrailWorker
 from concord.ai.intake.documents import MEDIA_TYPES, UnreadableError, read_pages
 from concord.ai.intake.extraction import Extractor, LlmExtractor
 from concord.ai.intake.matching import address_text
@@ -288,6 +290,13 @@ async def run_intake(settings: AiSettings, *, metrics_port: int = 9000) -> None:
             lease_seconds=settings.intake_lease_seconds,
             max_input_tokens=settings.llm_max_input_tokens,
         )
+        # In the same process: both need the same providers, budgets and breakers.
+        guardrail = GuardrailWorker(
+            engine,
+            LlmReviewer(client, timeout_seconds=settings.guardrail_timeout_seconds),
+            lease_seconds=settings.guardrail_lease_seconds,
+            max_attempts=settings.guardrail_max_attempts,
+        )
         log.info(
             "intake_started",
             llm_enabled=settings.llm_enabled,
@@ -299,7 +308,8 @@ async def run_intake(settings: AiSettings, *, metrics_port: int = 9000) -> None:
                 if settings.intake_watch_dir:
                     await add_from_folder(engine, Path(settings.intake_watch_dir))
                 if settings.llm_enabled:
-                    busy = await worker.run_next(name)
+                    # Listing copy first: it waits in the publish path, documents don't.
+                    busy = await guardrail.run_next(name) or await worker.run_next(name)
             except Exception:
                 log.exception("intake_error")
             if not busy:
