@@ -37,6 +37,7 @@ from concord.reconcile.reconciler import AlreadyRunningError
 from concord.reconcile.report import as_markdown, load_report
 from concord.retry import RetryPolicy
 from concord.settings import AiSettings, DatabaseSettings, WorkerSettings
+from concord.worker.listings import recheck_listings
 from concord.worker.runner import Runner, run_worker
 
 app = typer.Typer(no_args_is_help=True, pretty_exceptions_show_locals=False)
@@ -46,6 +47,8 @@ subscriptions_app = typer.Typer(no_args_is_help=True, help="Change notifications
 app.add_typer(subscriptions_app, name="subscriptions")
 proposals_app = typer.Typer(no_args_is_help=True, help="Changes that documents suggest.")
 app.add_typer(proposals_app, name="proposals")
+listings_app = typer.Typer(no_args_is_help=True, help="The guardrail's verdicts on listing copy.")
+app.add_typer(listings_app, name="listings")
 
 EntryId = Annotated[int, typer.Argument(help="The number shown by `concord dlq list`.")]
 ProposalId = Annotated[int, typer.Argument(help="The number shown by `concord proposals list`.")]
@@ -235,6 +238,19 @@ async def _replay(entry: int, by: str, engine: AsyncEngine) -> int:
 
 async def _discard(entry: int, by: str, reason: str, engine: AsyncEngine) -> None:
     await dlq.discard(engine, entry, by, reason)
+
+
+@listings_app.command("recheck")
+def listings_recheck() -> None:
+    """Check every deal's WordPress copy again and send the verdicts, such as after an upgrade."""
+    settings = WorkerSettings()
+    count = _with_database(
+        lambda engine: recheck_listings(engine, model_reviews=settings.llm_enabled)
+    )
+    waits = " The AI worker reads them next." if settings.llm_enabled else ""
+    typer.echo(
+        f"{count} deals are checked again; their verdicts are on the way to WordPress.{waits}"
+    )
 
 
 @subscriptions_app.command("renew")
