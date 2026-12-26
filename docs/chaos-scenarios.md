@@ -32,6 +32,19 @@ WordPress off for 5.
 | 18 | People keep editing while reconciliation runs | No fresh edit is reverted |
 | 19 | Two events for a brand-new deal are processed at once | One record per system |
 
+## Degradation: every language model is down
+
+CLAUDE.md §8.4 asks for one scenario per AI component, plus the sync. Each runs every provider
+behind the real client, failing with connection errors. They are in
+[tests/chaos/test_degradation.py](../tests/chaos/test_degradation.py).
+
+| # | Situation | Expected |
+|---|---|---|
+| D1 | A document arrives while no model answers | It waits in the queue, to be read later |
+| D2 | An operator asks the ops agent a question | It says it is unavailable and changes nothing |
+| D3 | Marketing saves listing copy that the model should read | The rules' verdict stands, marked unverified; what the rules hold back stays back |
+| D4 | Deals change while listing checks wait for a model | Every change syncs; only the copy waits |
+
 ## The less obvious ones
 
 - **15** is the case idempotency keys exist for. Scenario 6 kills a worker, but doesn't say whether
