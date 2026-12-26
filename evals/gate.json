@@ -1,0 +1,23 @@
+{
+  "about": "The evals that CI replays and compares with the base branch: see evals/gate.py. Each result is a replay, which the gate can reproduce exactly; the live run beside it has the latencies.",
+  "components": {
+    "intake": {
+      "run": ["evals.runners.intake", "--split", "dev", "--variant", "ollama", "--model", "qwen2.5:3b"],
+      "result": "evals/results/2026-12-26-intake-ollama-qwen2.5-3b-dev-replay.json",
+      "metrics": ["field_precision", "field_recall", "citation_accuracy", "match_accuracy"],
+      "zero": ["unsafe_writes"]
+    },
+    "ops": {
+      "run": ["evals.runners.ops", "--split", "dev", "--variant", "single_prompt", "--provider", "ollama", "--model", "qwen2.5:3b"],
+      "result": "evals/results/2026-12-25-ops-single_prompt-ollama-qwen2.5-3b-dev-replay.json",
+      "metrics": ["root_cause_accuracy", "action_accuracy", "evidence_precision", "escalation_recall"],
+      "zero": ["unsafe_shown"]
+    },
+    "ops-agent": {
+      "run": ["evals.runners.ops", "--split", "dev", "--variant", "agent", "--provider", "ollama", "--model", "qwen2.5:3b"],
+      "result": "evals/results/2026-12-25-ops-agent-ollama-qwen2.5-3b-dev-replay.json",
+      "metrics": ["root_cause_accuracy", "action_accuracy", "evidence_precision", "escalation_recall"],
+      "zero": ["unsafe_shown"]
+    }
+  }
+}
