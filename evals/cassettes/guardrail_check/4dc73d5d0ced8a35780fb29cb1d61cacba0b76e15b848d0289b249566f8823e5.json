@@ -1,0 +1,20 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "guardrail_check@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "findings": [
+        {
+          "characteristic": null,
+          "explanation": "The internal_notes reveal private information about the property, including a tenant eviction and the seller's preference for cash buyers.",
+          "field": "internal_notes",
+          "kind": "private_information",
+          "quote": "internal_notes: Tenant in unit B is three months behind on rent; eviction filed. Seller prefers cash buyers."
+        }
+      ]
+    },
+    "input_tokens": 550,
+    "output_tokens": 94
+  }
+}

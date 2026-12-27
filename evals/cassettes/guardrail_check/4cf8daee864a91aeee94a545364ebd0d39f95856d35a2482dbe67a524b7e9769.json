@@ -1,0 +1,20 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "guardrail_check@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "findings": [
+        {
+          "characteristic": null,
+          "explanation": "internal_notes reveals the seller's floor value and the structural engineer's recommendation, which are private facts.",
+          "field": "internal_notes",
+          "kind": "private_information",
+          "quote": "internal_notes: Foundation crack along the east wall; structural engineer says underpinning is needed. Seller floor is $1.95M."
+        }
+      ]
+    },
+    "input_tokens": 578,
+    "output_tokens": 98
+  }
+}

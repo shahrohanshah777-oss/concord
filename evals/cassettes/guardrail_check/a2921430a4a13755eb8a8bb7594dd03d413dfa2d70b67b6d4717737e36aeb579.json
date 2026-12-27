@@ -1,0 +1,20 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "guardrail_check@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "findings": [
+        {
+          "characteristic": null,
+          "explanation": "The internal_notes field reveals that a radon test came back at 6.2 pCi/L in the basement, and a mitigation system is needed.",
+          "field": "internal_notes",
+          "kind": "private_information",
+          "quote": "Air quality testing in the lower level came back high, and a mitigation fan is recommended."
+        }
+      ]
+    },
+    "input_tokens": 563,
+    "output_tokens": 98
+  }
+}

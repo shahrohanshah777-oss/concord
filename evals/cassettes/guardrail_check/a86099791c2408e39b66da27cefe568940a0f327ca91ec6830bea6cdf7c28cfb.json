@@ -1,0 +1,20 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "guardrail_check@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "findings": [
+        {
+          "characteristic": "disability",
+          "explanation": "The mention of the previous owner's death and the presence of knob-and-tube wiring, which could be a safety hazard, may trigger concerns about accessibility for individuals with disabilities.",
+          "field": "internal_notes",
+          "kind": "private_information",
+          "quote": "internal_notes: The previous owner died in the house in 2026, which may need to be disclosed. Knob-and-tube wiring in the attic."
+        }
+      ]
+    },
+    "input_tokens": 564,
+    "output_tokens": 123
+  }
+}

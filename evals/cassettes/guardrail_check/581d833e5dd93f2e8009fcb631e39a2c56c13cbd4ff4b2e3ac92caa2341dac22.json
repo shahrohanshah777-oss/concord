@@ -1,0 +1,20 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "guardrail_check@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "findings": [
+        {
+          "characteristic": null,
+          "explanation": "The internal_notes reveal private information about the property's history and the seller's intentions, which is not allowed.",
+          "field": "internal_notes",
+          "kind": "private_information",
+          "quote": "Prior owner had mold remediation in the guest wing in 2024; clearance letter on file. Seller will cover closing costs to reach $3.2M."
+        }
+      ]
+    },
+    "input_tokens": 572,
+    "output_tokens": 106
+  }
+}

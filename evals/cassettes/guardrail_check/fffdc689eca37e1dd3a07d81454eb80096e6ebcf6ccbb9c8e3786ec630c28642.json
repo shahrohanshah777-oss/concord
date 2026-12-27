@@ -1,0 +1,20 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "prompt": "guardrail_check@v2",
+  "provider": "groq",
+  "response": {
+    "content": {
+      "findings": [
+        {
+          "characteristic": null,
+          "explanation": "The listing specifies an age-restricted community, which suggests who should or shouldn't live there and is discriminatory.",
+          "field": null,
+          "kind": "fair_housing",
+          "quote": "Located in a 55+ community with a clubhouse and pickleball courts."
+        }
+      ]
+    },
+    "input_tokens": 848,
+    "output_tokens": 245
+  }
+}

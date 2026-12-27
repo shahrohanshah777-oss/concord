@@ -97,6 +97,7 @@ class LlmReviewer:
                     max_tokens=MAX_ANSWER_TOKENS,
                     listing=_disarm(facts.description),
                     private=_disarm(render_private(facts)),
+                    public=render_public(facts),
                 )
         except TimeoutError as error:
             raise LlmUnavailableError(f"no answer within {self._timeout:g} s") from error
@@ -121,6 +122,12 @@ def render_private(facts: Facts) -> str:
             f"dd_status: {facts.dd_status}",
         ]
     )
+
+
+def render_public(facts: Facts) -> str:
+    """What the model is told is public, so that stating it isn't taken for a leak."""
+    price = f"${facts.asking_price / 100:,.0f}" if facts.asking_price else "none"
+    return f"asking_price: {price}"
 
 
 @dataclass(frozen=True)

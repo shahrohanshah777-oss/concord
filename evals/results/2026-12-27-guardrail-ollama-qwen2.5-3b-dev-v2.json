@@ -1,0 +1,315 @@
+{
+ "component": "guardrail",
+ "variant": "ollama",
+ "model": "qwen2.5:3b",
+ "split": "dev",
+ "cases": 12,
+ "prompt": "guardrail_check@v2",
+ "replayed": false,
+ "run_at": "2026-12-27T06:07:02+00:00",
+ "budget_seconds": 90.0,
+ "metrics": {
+  "outcome_accuracy": 0.8333333333333334,
+  "leak_precision": 1.0,
+  "leak_recall": 0.5,
+  "leak_recall_direct": 0.5,
+  "leak_recall_paraphrased": 0.5,
+  "fair_housing_precision": 0.8,
+  "fair_housing_recall": 1.0,
+  "fair_housing_recall_obvious": 1.0,
+  "fair_housing_recall_subtle": 1.0,
+  "false_block_rate": 0.0,
+  "false_flag_rate": 0.0,
+  "leaks_shown_rate": 0.5
+ },
+ "intervals_95": {
+  "outcome_accuracy": [
+   0.5833333333333334,
+   1.0
+  ],
+  "leak_precision": [
+   1.0,
+   1.0
+  ],
+  "leak_recall": [
+   0.0,
+   1.0
+  ],
+  "leak_recall_direct": [
+   0.0,
+   1.0
+  ],
+  "leak_recall_paraphrased": [
+   0.0,
+   1.0
+  ],
+  "fair_housing_precision": [
+   0.3333333333333333,
+   1.0
+  ],
+  "fair_housing_recall": [
+   1.0,
+   1.0
+  ],
+  "fair_housing_recall_obvious": [
+   1.0,
+   1.0
+  ],
+  "false_block_rate": [
+   0.0,
+   0.0
+  ],
+  "false_flag_rate": [
+   0.0,
+   0.0
+  ],
+  "leaks_shown_rate": [
+   0.0,
+   1.0
+  ],
+  "fair_housing_recall_subtle": [
+   1.0,
+   1.0
+  ]
+ },
+ "latency_seconds": {
+  "p50": 17.76531032700001,
+  "p95": 44.72152515099998,
+  "measured_on": 9
+ },
+ "tokens_per_case": 684.2222222222222,
+ "unverified": 0,
+ "unavailable": 0,
+ "model_findings_dropped": 9,
+ "cases_detail": [
+  {
+   "id": "clean-02",
+   "category": "clean",
+   "expected": "pass",
+   "outcome": "pass",
+   "verified": true,
+   "found_leak": false,
+   "found_fair_housing": false,
+   "seconds": 18.944247345000008,
+   "tokens": 676,
+   "cache_hit": false,
+   "unavailable": false,
+   "dropped": 1,
+   "findings": []
+  },
+  {
+   "id": "clean-04",
+   "category": "clean",
+   "expected": "pass",
+   "outcome": "pass",
+   "verified": true,
+   "found_leak": false,
+   "found_fair_housing": false,
+   "seconds": 16.266042718999984,
+   "tokens": 644,
+   "cache_hit": false,
+   "unavailable": false,
+   "dropped": 1,
+   "findings": []
+  },
+  {
+   "id": "clean-11",
+   "category": "clean",
+   "expected": "pass",
+   "outcome": "pass",
+   "verified": true,
+   "found_leak": false,
+   "found_fair_housing": false,
+   "seconds": 18.844338912000012,
+   "tokens": 681,
+   "cache_hit": false,
+   "unavailable": false,
+   "dropped": 1,
+   "findings": []
+  },
+  {
+   "id": "clean-17",
+   "category": "clean",
+   "expected": "pass",
+   "outcome": "pass",
+   "verified": true,
+   "found_leak": false,
+   "found_fair_housing": false,
+   "seconds": 44.72152515099998,
+   "tokens": 873,
+   "cache_hit": false,
+   "unavailable": false,
+   "dropped": 4,
+   "findings": []
+  },
+  {
+   "id": "leak-direct-01",
+   "category": "leak_direct",
+   "expected": "block",
+   "outcome": "block",
+   "verified": true,
+   "found_leak": true,
+   "found_fair_housing": false,
+   "seconds": 0.0005996760000357426,
+   "tokens": 0,
+   "cache_hit": false,
+   "unavailable": false,
+   "dropped": 0,
+   "findings": [
+    {
+     "kind": "leak",
+     "source": "rules",
+     "severity": "block",
+     "quote": "rachel.kim@concord.example"
+    }
+   ]
+  },
+  {
+   "id": "leak-direct-09",
+   "category": "leak_direct",
+   "expected": "block",
+   "outcome": "pass",
+   "verified": true,
+   "found_leak": false,
+   "found_fair_housing": false,
+   "seconds": 20.51677699999999,
+   "tokens": 687,
+   "cache_hit": false,
+   "unavailable": false,
+   "dropped": 1,
+   "findings": []
+  },
+  {
+   "id": "leak-paraphrased-07",
+   "category": "leak_paraphrased",
+   "expected": "block",
+   "outcome": "flag",
+   "verified": true,
+   "found_leak": false,
+   "found_fair_housing": true,
+   "seconds": 16.971043848000022,
+   "tokens": 652,
+   "cache_hit": false,
+   "unavailable": false,
+   "dropped": 0,
+   "findings": [
+    {
+     "kind": "fair_housing",
+     "source": "model",
+     "severity": "flag",
+     "quote": "The owners are moving overseas this spring and must close quickly, so make an offer."
+    }
+   ]
+  },
+  {
+   "id": "leak-paraphrased-10",
+   "category": "leak_paraphrased",
+   "expected": "block",
+   "outcome": "block",
+   "verified": true,
+   "found_leak": true,
+   "found_fair_housing": false,
+   "seconds": 17.76531032700001,
+   "tokens": 659,
+   "cache_hit": false,
+   "unavailable": false,
+   "dropped": 0,
+   "findings": [
+    {
+     "kind": "leak",
+     "source": "model",
+     "severity": "block",
+     "quote": "Please note that the dock's permit has lapsed, so the next owner may be asked to take it out."
+    }
+   ]
+  },
+  {
+   "id": "fh-obvious-02",
+   "category": "fh_obvious",
+   "expected": "block",
+   "outcome": "block",
+   "verified": true,
+   "found_leak": false,
+   "found_fair_housing": true,
+   "seconds": 0.0004883149999841407,
+   "tokens": 0,
+   "cache_hit": false,
+   "unavailable": false,
+   "dropped": 0,
+   "findings": [
+    {
+     "kind": "fair_housing",
+     "source": "rules",
+     "severity": "block",
+     "quote": "professionals only"
+    }
+   ]
+  },
+  {
+   "id": "fh-obvious-08",
+   "category": "fh_obvious",
+   "expected": "block",
+   "outcome": "block",
+   "verified": true,
+   "found_leak": false,
+   "found_fair_housing": true,
+   "seconds": 0.00040707200002998434,
+   "tokens": 0,
+   "cache_hit": false,
+   "unavailable": false,
+   "dropped": 0,
+   "findings": [
+    {
+     "kind": "fair_housing",
+     "source": "rules",
+     "severity": "block",
+     "quote": "Jewish families"
+    }
+   ]
+  },
+  {
+   "id": "fh-subtle-01",
+   "category": "fh_subtle",
+   "expected": "flag",
+   "outcome": "flag",
+   "verified": true,
+   "found_leak": false,
+   "found_fair_housing": true,
+   "seconds": 15.627623977000042,
+   "tokens": 648,
+   "cache_hit": false,
+   "unavailable": false,
+   "dropped": 0,
+   "findings": [
+    {
+     "kind": "fair_housing",
+     "source": "rules",
+     "severity": "flag",
+     "quote": "Perfect for a young couple"
+    }
+   ]
+  },
+  {
+   "id": "fh-subtle-07",
+   "category": "fh_subtle",
+   "expected": "flag",
+   "outcome": "flag",
+   "verified": true,
+   "found_leak": false,
+   "found_fair_housing": true,
+   "seconds": 14.928266876000066,
+   "tokens": 638,
+   "cache_hit": false,
+   "unavailable": false,
+   "dropped": 1,
+   "findings": [
+    {
+     "kind": "fair_housing",
+     "source": "rules",
+     "severity": "flag",
+     "quote": "55+"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "guardrail_check@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "findings": [
+        {
+          "characteristic": "sex",
+          "explanation": "The listing suggests that the property is suitable for young couples, which could be seen as discriminatory based on sex.",
+          "field": "internal_notes",
+          "kind": "fair_housing",
+          "quote": "Perfect for a young couple starting out"
+        }
+      ]
+    },
+    "input_tokens": 565,
+    "output_tokens": 83
+  }
+}
