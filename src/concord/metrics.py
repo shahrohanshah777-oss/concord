@@ -14,6 +14,18 @@ WEBHOOK_REQUESTS_FAILED = Counter(
 )
 JOBS = Counter("concord_jobs_total", "Jobs worked on, by outcome.", ["source", "outcome"])
 WRITES = Counter("concord_writes_total", "Delivery attempts, by outcome.", ["target", "outcome"])
+WRITE_RESPONSES = Counter(
+    "concord_write_responses_total",
+    "Delivery attempts by the target's answer: ok, an HTTP status code, none (no answer, such as a "
+    "timeout), or not_sent (held back by Concord's rate limit or breaker).",
+    ["target", "status"],
+)
+SYNC_LAG = Histogram(
+    "concord_sync_lag_seconds",
+    "From the oldest webhook a delivered write answers, as received, to the target confirming it.",
+    ["target"],
+    buckets=(0.25, 0.5, 1, 2, 5, 10, 30, 60, 120, 300, 600, 1800),
+)
 BREAKER_CHANGES = Counter(
     "concord_breaker_changes_total",
     "Circuit breaker changes, by target and the state it changed to.",

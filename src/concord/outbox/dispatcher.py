@@ -9,7 +9,7 @@ from sqlalchemy import case, exists, func, select
 from sqlalchemy.dialects.postgresql import insert as upsert
 from sqlalchemy.ext.asyncio import AsyncConnection, AsyncEngine
 
-from concord.adapters.base import Adapter, PermanentError, RecordGoneError
+from concord.adapters.base import Adapter, CallError, NotSentError, PermanentError, RecordGoneError
 from concord.db.claims import LostClaimError, Write, claim_write, in_seconds, update_claimed
 from concord.db.records import (
     about_same_record,
@@ -20,7 +20,7 @@ from concord.db.records import (
     queue_job,
 )
 from concord.db.schema import JobKind, OutboxState, inbox, jobs, mappings, outbox
-from concord.metrics import WRITES
+from concord.metrics import SYNC_LAG, WRITE_RESPONSES, WRITES
 from concord.models import System
 from concord.ownership import fields_owned_by, fields_written_to
 from concord.retry import RetryPolicy, assess
@@ -55,22 +55,28 @@ class Dispatcher:
         ):
             try:
                 async with asyncio.timeout(self._lease_seconds * 0.75):
-                    await self._deliver(write)
+                    lag = await self._deliver(write)
                 outcome = "delivered"
+                WRITE_RESPONSES.labels(write.target, "ok").inc()
+                if lag is not None:
+                    SYNC_LAG.labels(write.target).observe(lag)
             except asyncio.CancelledError:
                 await asyncio.shield(self._put_back(write))
                 raise
             except LostClaimError:
                 outcome = "lost_claim"
             except RecordGoneError as error:
+                WRITE_RESPONSES.labels(write.target, _answer(error)).inc()
                 outcome = await self._record_gone(write, error)
             except Exception as error:
+                WRITE_RESPONSES.labels(write.target, _answer(error)).inc()
                 outcome = await self._fail(write, error)
             WRITES.labels(write.target, outcome).inc()
             log.info("write_finished", outcome=outcome)
         return True
 
-    async def _deliver(self, write: Write) -> None:
+    async def _deliver(self, write: Write) -> float | None:
+        """Write, and return the sync lag in seconds, if the write answers a webhook."""
         if write.attempts >= self._retry.max_attempts:
             raise PermanentError(f"gave up after {write.attempts} attempts without a result")
         async with self._engine.begin() as db:
@@ -94,6 +100,7 @@ class Dispatcher:
             await update_claimed(
                 db, write, state=OutboxState.DELIVERED, delivered_at=func.clock_timestamp()
             )
+            lag = await _lag(db, write)
             await close_dead_letters(db, write)
             # Of the copies only, which echo detection compares. An approved proposal also writes
             # a field the target owns (docs/decisions/0014), and a write to WordPress carries the
@@ -124,6 +131,7 @@ class Dispatcher:
                 correlation_id=write.correlation_id,
                 details={"external_id": external_id, "fields": write.fields},
             )
+        return lag
 
     async def _record_gone(self, write: Write, error: RecordGoneError) -> str:
         """Nothing left to write to. Look at the record again, in case its deletion is news."""
@@ -198,3 +206,30 @@ class Dispatcher:
             outbox.c.state == OutboxState.PENDING,
         )
         return bool(await db.scalar(select(query)))
+
+
+def _answer(error: Exception) -> str:
+    """The status label of a failed attempt."""
+    if isinstance(error, NotSentError):
+        return "not_sent"
+    if isinstance(error, CallError) and error.status is not None:
+        return str(error.status)
+    return "none"
+
+
+async def _lag(db: AsyncConnection, write: Write) -> float | None:
+    """Seconds since the oldest webhook behind this write was received.
+
+    A job that absorbed later jobs for the same record answers their webhooks too. Writes queued
+    by reconciliation, a replay or an approved proposal answer none, and have no lag.
+    """
+    if write.job_id is None:
+        return None
+    oldest = (
+        select(func.min(inbox.c.received_at))
+        .select_from(jobs.join(inbox, jobs.c.inbox_id == inbox.c.id))
+        .where((jobs.c.id == write.job_id) | (jobs.c.absorbed_by == write.job_id))
+        .scalar_subquery()
+    )
+    seconds = await db.scalar(select(func.extract("epoch", func.clock_timestamp() - oldest)))
+    return None if seconds is None else float(seconds)
