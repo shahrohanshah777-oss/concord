@@ -35,7 +35,9 @@ dev = [
     "pre-commit",
     "pytest",
     "pytest-asyncio",
+    "pyyaml>=6.0.5",
     "ruff",
+    "types-pyyaml>=6.0.12.20261226",
 ]
 
 [build-system]

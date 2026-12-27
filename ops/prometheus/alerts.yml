@@ -1,0 +1,79 @@
+# Every alert names the runbook section that says what to do (docs/runbook.md, "Alerts").
+# The gauges come from the worker, which reads them from Postgres: with several worker processes
+# each reports the same value, so the rules use max(), not sum().
+groups:
+  - name: concord
+    rules:
+      - alert: ConcordWorkerDown
+        expr: up{job="worker"} == 0
+        for: 2m
+        labels:
+          severity: page
+        annotations:
+          summary: The worker hasn't answered for 2 minutes, so nothing is processed or delivered.
+          runbook: docs/runbook.md#alerts
+
+      - alert: ConcordDlqGrowing
+        expr: max by (system) (delta(concord_dlq_open[15m])) > 0
+        for: 5m
+        labels:
+          severity: ticket
+        annotations:
+          summary: "{{ $labels.system }}: open DLQ entries rose in the last 15 minutes."
+          runbook: docs/runbook.md#the-dlq-is-growing
+
+      - alert: ConcordWritesWaiting
+        expr: max by (target) (concord_outbox_oldest_pending_seconds) > 300
+        for: 5m
+        labels:
+          severity: ticket
+        annotations:
+          summary: "{{ $labels.target }}: a write has waited more than 5 minutes to be delivered."
+          runbook: docs/runbook.md#writes-are-waiting-and-sync-lag-is-rising
+
+      - alert: ConcordSyncLagHigh
+        expr: >-
+          histogram_quantile(0.95,
+            sum by (le, target) (rate(concord_sync_lag_seconds_bucket[10m]))) > 60
+        for: 10m
+        labels:
+          severity: ticket
+        annotations:
+          summary: "{{ $labels.target }}: p95 sync lag above 60 s for 10 minutes."
+          runbook: docs/runbook.md#writes-are-waiting-and-sync-lag-is-rising
+
+      - alert: ConcordBreakerStuckOpen
+        # Never closed for 10 minutes: it opened, and every probe since has failed.
+        expr: min by (system) (min_over_time(concord_breaker_state[10m])) >= 1
+        labels:
+          severity: ticket
+        annotations:
+          summary: "{{ $labels.system }}: the circuit breaker hasn't closed for 10 minutes."
+          runbook: docs/runbook.md#a-circuit-breaker-stays-open
+
+      - alert: ConcordReconcileDrift
+        # A few repairs a night are lost webhooks; more than 10 of one kind point to a cause.
+        expr: sum by (system, kind) (increase(concord_drift_total[2h])) > 10
+        labels:
+          severity: ticket
+        annotations:
+          summary: "{{ $labels.system }}: reconciliation found {{ $value }} differences of kind {{ $labels.kind }}."
+          runbook: docs/runbook.md#reconciliation-finds-drift
+
+      - alert: ConcordReconcileIncomplete
+        expr: increase(concord_reconcile_runs_total{outcome="incomplete"}[1d]) > 0
+        labels:
+          severity: ticket
+        annotations:
+          summary: A reconciliation couldn't read every system, so it repaired only what it saw.
+          runbook: docs/runbook.md#reconciliation-finds-drift
+
+      - alert: ConcordListsSubscriptionNotRenewed
+        # Renewal starts with 14 of 28 days left. A day later, it has been failing for a day.
+        expr: max(concord_lists_subscription_expires_timestamp_seconds) - time() < 13 * 86400
+        for: 15m
+        labels:
+          severity: ticket
+        annotations:
+          summary: The Microsoft Lists subscription isn't being renewed, so its webhooks will stop.
+          runbook: docs/runbook.md#subscription-renewal-failing

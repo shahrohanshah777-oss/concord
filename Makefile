@@ -28,11 +28,14 @@ up-ai: .env ## The stack plus the AI layer: the intake worker and a local model 
 	CONCORD_AI=true $(COMPOSE) --profile ai up --build --detach --wait
 	$(COMPOSE) exec -T ollama ollama pull $${OLLAMA_MODEL:-qwen2.5:3b}
 
+obs: .env ## Start Prometheus and Grafana: the dashboard is at http://localhost:3000
+	$(COMPOSE) --profile observability up --detach --wait prometheus grafana
+
 down: .env ## Stop the stack and keep its data
-	$(COMPOSE) --profile ai down
+	$(COMPOSE) --profile ai --profile observability down
 
 reset: .env ## Stop the stack and DELETE its data volumes
-	$(COMPOSE) --profile ai down --volumes
+	$(COMPOSE) --profile ai --profile observability down --volumes
 
 logs: .env ## Follow the logs of every service
 	$(COMPOSE) logs --follow

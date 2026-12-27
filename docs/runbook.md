@@ -7,6 +7,25 @@ is wrong. Each cause has an id, such as `target-auth-failing`, which the ops age
 Commands that change anything (`concord dlq replay`, `concord dlq discard`) are always run by a
 person. The ops agent only proposes them.
 
+## Alerts
+
+Prometheus raises these (`ops/prometheus/alerts.yml`); the dashboard at http://localhost:3000 shows
+the same metrics (`make obs`). Each alert leads to the section that says what to do.
+
+| Alert | What it means | Go to |
+|---|---|---|
+| `ConcordWorkerDown` | The worker hasn't answered for 2 minutes: webhooks are still stored, but nothing is processed or delivered. | `docker compose ps` and the worker's logs; work resumes where it stopped once it runs |
+| `ConcordDlqGrowing` | Open DLQ entries for one system rose in the last 15 minutes. | [The DLQ is growing](#the-dlq-is-growing) |
+| `ConcordWritesWaiting` | A write has waited more than 5 minutes for its target. | [Writes are waiting](#writes-are-waiting-and-sync-lag-is-rising) |
+| `ConcordSyncLagHigh` | p95 time from webhook to confirmed write above 60 s for 10 minutes. | [Writes are waiting](#writes-are-waiting-and-sync-lag-is-rising) |
+| `ConcordBreakerStuckOpen` | A target's circuit breaker hasn't closed for 10 minutes. | [A circuit breaker stays open](#a-circuit-breaker-stays-open) |
+| `ConcordReconcileDrift` | The nightly reconciliation found more than 10 differences of one kind in one system. | [Reconciliation finds drift](#reconciliation-finds-drift) |
+| `ConcordReconcileIncomplete` | A reconciliation couldn't read every system, so it repaired only what it saw. | [Reconciliation finds drift](#reconciliation-finds-drift) |
+| `ConcordListsSubscriptionNotRenewed` | Less than 13 of the subscription's 28 days are left: renewal, which starts at 14, has failed for a day. | [subscription-renewal-failing](#subscription-renewal-failing) |
+
+The drift alerts count the nightly run in the worker. A run started with `make reconcile` is its
+own short process, so its counts appear in its report, not in Prometheus.
+
 ## Symptoms
 
 ### The DLQ is growing

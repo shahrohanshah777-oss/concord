@@ -1,0 +1,20 @@
+# Scrapes Concord's processes in the Compose stack. Short intervals, because the stack is for
+# watching chaos scenarios and the demo as they happen.
+global:
+  scrape_interval: 5s
+  evaluation_interval: 15s
+
+rule_files:
+  - alerts.yml
+
+scrape_configs:
+  - job_name: ingress
+    static_configs:
+      - targets: ["ingress:8000"]
+  - job_name: worker
+    static_configs:
+      - targets: ["worker:9000"]
+  # Only with `make up-ai`; otherwise its target is down, which no alert looks at.
+  - job_name: intake
+    static_configs:
+      - targets: ["intake:9000"]
