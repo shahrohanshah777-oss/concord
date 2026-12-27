@@ -96,6 +96,7 @@ subtle fair-housing wording), with 95% bootstrap intervals:
 
 The rules miss every paraphrased leak; the model is there for those. The local model catches most
 but twice called fair-housing wording a leak, which blocked copy that should only have been flagged.
+A prompt change that fixed this on train published one more leak on dev, so the first prompt stays.
 The cases and the rules were written together, so these numbers flatter the rules' fair-housing
 recall; [evals/README.md](evals/README.md#listing-guardrail) has train, the misses and the commands.
 The test split (30 cases) is sealed and hasn't been run. Its SHA-256 is
