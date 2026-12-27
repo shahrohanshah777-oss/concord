@@ -45,6 +45,16 @@ class IngressSettings(DatabaseSettings):
     store_timeout_seconds: float = 2.5
 
 
+class ChaosSettings(DatabaseSettings):
+    """Where `concord chaos` reaches the simulators' fault switches and Toxiproxy."""
+
+    crm_api_url: str
+    crm_api_token: Secret
+    lists_api_url: str
+    toxiproxy_api_url: str = "http://toxiproxy:8474"
+    ingress_url: str = "http://ingress:8000"
+
+
 class WorkerSettings(DatabaseSettings):
     crm_api_url: str
     crm_api_token: Secret

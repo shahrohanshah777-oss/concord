@@ -7,13 +7,14 @@ from collections.abc import Awaitable, Callable
 from functools import partial
 from pathlib import Path
 from typing import Annotated
+from uuid import UUID
 
 import httpx
 import structlog
 import typer
 from sqlalchemy.ext.asyncio import AsyncEngine, create_async_engine
 
-from concord import dlq
+from concord import chaos, dlq
 from concord.adapters.base import CallError
 from concord.adapters.gateway import TIMEOUT_SECONDS
 from concord.ai.client import LlmClient, LlmUnavailableError
@@ -36,7 +37,7 @@ from concord.logs import configure_logging
 from concord.reconcile.reconciler import AlreadyRunningError
 from concord.reconcile.report import as_markdown, load_report
 from concord.retry import RetryPolicy
-from concord.settings import AiSettings, DatabaseSettings, WorkerSettings
+from concord.settings import AiSettings, ChaosSettings, DatabaseSettings, WorkerSettings
 from concord.worker.listings import recheck_listings
 from concord.worker.runner import Runner, run_worker
 
@@ -65,6 +66,60 @@ def worker() -> None:
     """Process jobs and deliver writes until stopped."""
     configure_logging()
     asyncio.run(run_worker(WorkerSettings()))
+
+
+@app.command()
+def status(
+    deal_id: Annotated[UUID, typer.Argument(help="Concord's id of the deal.")],
+) -> None:
+    """Show one deal: its values, its record in each system, waiting writes and DLQ entries."""
+    found = _with_database(lambda engine: LiveSource(engine).deal(deal_id))
+    if found is None:
+        typer.echo(f"Error: there is no deal {deal_id}", err=True)
+        raise typer.Exit(1)
+    typer.echo(f"Deal {deal_id}")
+    for name, value in found["fields"].items():
+        typer.echo(f"  {name:<20} {value}")
+    typer.echo("Records")
+    for record in found["records"]:
+        gone = f"  deleted {record['deleted_at']}" if record["deleted_at"] else ""
+        typer.echo(
+            f"  {record['system']:<10} {record['external_id']:<40} "
+            f"version {record['last_applied_version']}{gone}"
+        )
+    waiting = found["waiting_writes"]
+    typer.echo(f"Writes waiting: {len(waiting)}")
+    for write in waiting:
+        typer.echo(f"  to {write['target']:<10} {write['state']:<8} attempts {write['attempts']}")
+    entries = found["open_dlq_entries"]
+    typer.echo(f"Open DLQ entries: {len(entries)}")
+    for entry in entries:
+        typer.echo(f"  {entry['id']}  {str(entry['error'])[:100]}")
+
+
+@app.command("chaos")
+def chaos_command(
+    scenario: Annotated[
+        str,
+        typer.Argument(
+            help="; ".join(f"{name}: {s.help}" for name, s in chaos.SCENARIOS.items()),
+        ),
+    ],
+    seconds: Annotated[float, typer.Option(help="How long the fault lasts, where it lasts.")] = 60,
+) -> None:
+    """Switch on a fault in the running stack, edit a few deals, and say what Concord did."""
+    if scenario not in chaos.SCENARIOS:
+        typer.echo(f"Error: no scenario {scenario!r}; try {', '.join(chaos.SCENARIOS)}", err=True)
+        raise typer.Exit(2)
+    settings = ChaosSettings()
+    urls = {
+        "crm": settings.crm_api_url,
+        "lists": settings.lists_api_url,
+        "toxiproxy": settings.toxiproxy_api_url,
+        "ingress": settings.ingress_url,
+    }
+    token = settings.crm_api_token.get_secret_value()
+    _with_database(lambda engine: chaos.run(scenario, seconds, engine, urls, token, typer.echo))
 
 
 @app.command()
@@ -323,6 +378,8 @@ def _with_database[T](work: Callable[[AsyncEngine], Awaitable[T]]) -> T:
         CallError,
         ProposalError,
         UnreadableError,
+        chaos.ChaosError,
+        httpx.HTTPError,
     ) as error:
         typer.echo(f"Error: {error}", err=True)
         raise typer.Exit(1) from error

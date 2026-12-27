@@ -118,3 +118,35 @@ async def test_an_operator_decides_what_a_document_proposes(world: World, tmp_pa
 
     assert (await world.list_item(crm_id))["DdStatus"] == "Failed"
     assert "No proposals are waiting" in (await concord("proposals", "list")).output
+
+
+@pytest.mark.usefixtures("use_test_database")
+async def test_status_shows_a_deal_in_every_system(world: World) -> None:
+    crm_id = await world.new_deal()
+    await world.settle()
+    deal_id = await world.deal_id(crm_id)
+
+    result = await concord("status", str(deal_id))
+
+    assert result.exit_code == 0, result.output
+    assert f"Deal {deal_id}" in result.output
+    for system in ("crm", "lists", "wordpress"):
+        assert f"  {system} " in result.output
+    assert "Writes waiting: 0" in result.output
+    assert "Open DLQ entries: 0" in result.output
+    assert "internal_notes" in result.output  # an operator may see it; WordPress may not
+
+
+@pytest.mark.usefixtures("use_test_database")
+async def test_status_of_an_unknown_deal_is_an_error() -> None:
+    result = await concord("status", "00000000-0000-0000-0000-000000000000")
+
+    assert result.exit_code == 1
+    assert "there is no deal" in result.output
+
+
+async def test_an_unknown_chaos_scenario_is_refused() -> None:
+    result = await concord("chaos", "meteor")
+
+    assert result.exit_code == 2
+    assert "duplicates" in result.output

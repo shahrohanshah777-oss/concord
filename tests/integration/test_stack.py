@@ -137,6 +137,26 @@ def test_reconciling_repairs_a_change_that_nobody_reported(stack: Stack) -> None
     wait_until(lambda: (stack.list_item(street) or {}).get("AskingPrice") == 425_000)
 
 
+def test_the_duplicates_chaos_scenario_writes_once_per_deal(stack: Stack) -> None:
+    for _ in range(3):
+        stack.new_listing()
+    result = subprocess.run(  # noqa: S603 - a fixed command
+        [*COMPOSE, "exec", "-T", "worker", "concord", "chaos", "duplicates"],
+        capture_output=True,
+        text=True,
+        check=True,
+        timeout=180,
+    )
+    lines = {line.split(":")[0].strip(): line for line in result.stdout.splitlines()}
+
+    dropped = int(lines["copies the inbox dropped"].split(":")[1])
+    assert dropped >= 4 * 3  # 3 deals' edits, 4 extra copies of each webhook
+    assert "DLQ entries opened: 0" in result.stdout
+    # The fault is off afterwards.
+    crm = httpx.get(f"http://127.0.0.1:{os.environ.get('CRM_SIM_PORT', '8081')}/_chaos")
+    assert crm.json()["faults"]["duplicate_webhooks"] == 1
+
+
 def test_wordpress_reaches_its_database() -> None:
     port = os.environ.get("WORDPRESS_PORT", "8080")
 
