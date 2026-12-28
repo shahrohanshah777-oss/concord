@@ -12,6 +12,12 @@ WEBHOOK_REQUESTS_FAILED = Counter(
     "Webhook requests that were refused or couldn't be stored, by reason.",
     ["source", "reason"],
 )
+WEBHOOK_SECONDS = Histogram(
+    "concord_webhook_seconds",
+    "From a webhook request reaching the ingress to its answer, checks and storing included.",
+    ["source"],
+    buckets=(0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1, 2.5, 5, 10),
+)
 JOBS = Counter("concord_jobs_total", "Jobs worked on, by outcome.", ["source", "outcome"])
 WRITES = Counter("concord_writes_total", "Delivery attempts, by outcome.", ["target", "outcome"])
 WRITE_RESPONSES = Counter(

@@ -20,7 +20,7 @@ from concord.ingress.events import Batch, parse_crm, parse_lists, parse_wordpres
 from concord.ingress.store import store_events
 from concord.ingress.verification import RejectedError, verify_hubspot, verify_wordpress
 from concord.logs import configure_logging
-from concord.metrics import WEBHOOK_EVENTS, WEBHOOK_REQUESTS_FAILED
+from concord.metrics import WEBHOOK_EVENTS, WEBHOOK_REQUESTS_FAILED, WEBHOOK_SECONDS
 from concord.models import System
 from concord.settings import IngressSettings
 
@@ -48,6 +48,13 @@ def create_app(
     app = FastAPI(title="Concord", lifespan=lifespan, openapi_url=None)
 
     async def receive(source: System, request: Request, read: Callable[[bytes], Batch]) -> Response:
+        started = time.perf_counter()
+        try:
+            return await handle(source, request, read)
+        finally:
+            WEBHOOK_SECONDS.labels(source).observe(time.perf_counter() - started)
+
+    async def handle(source: System, request: Request, read: Callable[[bytes], Batch]) -> Response:
         def fail(status: int, reason: str) -> Response:
             WEBHOOK_REQUESTS_FAILED.labels(source, reason).inc()
             log.warning("webhook_failed", source=source, reason=reason, status=status)
