@@ -2,6 +2,7 @@
 
 import asyncio
 from collections import Counter
+from datetime import UTC, datetime
 from typing import Any
 
 import pytest
@@ -14,6 +15,7 @@ from concord.models import System
 from concord.reconcile.reconciler import AlreadyRunningError, Reconciler
 from concord.reconcile.report import Finding, Report, as_markdown, load_report
 from concord.retry import RetryPolicy
+from simulators.crm_sim import store as crm_store
 from simulators.crm_sim.app import DEALS
 from simulators.lists_sim.app import ITEMS
 from tests.world import World, unreachable
@@ -625,6 +627,71 @@ async def test_a_repair_that_reads_an_older_copy_waits_for_the_newer_one(world: 
     await world.crm.delete("/_chaos")
     await world.settle()
     assert (await world.list_item(crm_id))["AskingPrice"] == 500_000
+
+
+class _Frozen:
+    """A stand-in for `datetime` in the CRM simulator's store: every change happens at `at`."""
+
+    def __init__(self, at: datetime) -> None:
+        self.at = at
+
+    def now(self, tz: Any = None) -> datetime:
+        return self.at
+
+
+async def test_a_repair_whose_older_copy_has_the_same_version_waits_for_the_newer_one(
+    world: World, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # Found by the nightly convergence run on 2026-12-22, 12-24, 12-27 and 2027-01-01. HubSpot's
+    # updatedAt, the CRM version, has milliseconds: two edits within one share it, so a copy from
+    # between them carries the same version as the newest and passes the version check.
+    crm_id = await world.new_deal()
+    await world.settle()
+    monkeypatch.setattr(crm_store, "datetime", _Frozen(datetime.now(UTC)))
+    await world.crm.post("/_chaos", json={"drop_webhooks_rate": 1, "stale_read_rate": 1})
+    await world.edit_crm(crm_id, amount="600000")
+    await world.edit_crm(crm_id, amount="500000")  # the same millisecond as the edit before
+
+    report = await reconcile(world)  # the list of deals is current; every single read is older
+    runner = world.runner()
+    async with asyncio.timeout(10):
+        while not (job := await _repair_tried(world, report, times=3)):
+            await runner.processor.run_next("w")
+
+    assert [found.external_id for found in report.findings] == [crm_id]
+    assert job.state == "queued", "the older copy was taken for the newest"
+    assert "other values" in job.attempt_log[-1]["error"]
+    await world.crm.delete("/_chaos")
+    await world.settle()
+    assert (await world.list_item(crm_id))["AskingPrice"] == 500_000
+
+
+async def test_the_last_attempt_takes_a_read_whose_version_is_shared_and_says_so(
+    world: World, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # A read of the seen version that says something else may also be a later edit made in the
+    # same millisecond, and no number of reads tells them apart. The last attempt takes it, audited.
+    crm_id = await world.new_deal()
+    await world.settle()
+    monkeypatch.setattr(crm_store, "datetime", _Frozen(datetime.now(UTC)))
+    await world.crm.post("/_chaos", json={"drop_webhooks_rate": 1, "stale_read_rate": 1})
+    await world.edit_crm(crm_id, amount="600000")
+    await world.edit_crm(crm_id, amount="500000")
+
+    await reconcile(world)
+    await world.settle(world.runner(retry_max_attempts=2))
+
+    (accepted,) = await world.rows(audit_log, action="ambiguous_read_accepted")
+    assert accepted.system == "crm"
+    assert (await world.list_item(crm_id))["AskingPrice"] == 600_000
+
+
+async def _repair_tried(world: World, report: Report, times: int) -> Any:
+    """The job reconciliation queued, once it has failed `times` times or finished."""
+    for job in await world.rows(jobs, correlation_id=report.correlation_id):
+        if job.attempts >= times or job.state == "done":
+            return job
+    return None
 
 
 async def test_a_change_feed_entry_that_reads_an_older_copy_waits_for_the_newer_one(

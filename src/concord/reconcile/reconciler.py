@@ -127,7 +127,7 @@ class Reconciler:
                 else:
                     moving = doubtful  # it may be what our own write has just created
                 # A job reads the record again before acting. It must not take an older copy for it.
-                seen = snapshot.version
+                seen = snapshot
                 if moving or record in queued or not verdict.findings:
                     report.rechecked += 1
                     await self._repair(db, report, JobKind.SYNC_RECORD, system, record, seen)
@@ -197,10 +197,19 @@ class Reconciler:
         kind: JobKind,
         system: System,
         record: str,
-        seen: int | None = None,
+        seen: Snapshot | None = None,
     ) -> None:
-        if not report.dry_run:
-            await queue_job(db, kind, system, record, report.correlation_id, min_version=seen)
+        if report.dry_run:
+            return
+        await queue_job(
+            db,
+            kind,
+            system,
+            record,
+            report.correlation_id,
+            min_version=seen.version if seen else None,
+            seen_hash=seen.content_hash() if seen else None,
+        )
 
     async def _start(self, *, dry_run: bool) -> Report:
         correlation_id = uuid4()

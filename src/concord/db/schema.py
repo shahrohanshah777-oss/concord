@@ -189,6 +189,9 @@ jobs = Table(
     # The record is known to be at least this new, because a scan or a change feed saw it. A read
     # that returns an older version came from a copy that lags behind, and is tried again (0011).
     Column("min_version", BigInteger),
+    # What the record said at min_version. Versions with milliseconds can still be shared by two
+    # edits, so a read of that version that says something else may be the older copy too (0011).
+    Column("seen_hash", Text),
     _timestamp("run_after"),
     Column("claimed_by", Text),
     Column("claimed_until", DateTime(timezone=True)),

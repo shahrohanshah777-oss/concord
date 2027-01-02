@@ -1,5 +1,7 @@
 """What the workers need from a system, and the ways a call to it can fail."""
 
+import hashlib
+import json
 from dataclasses import dataclass
 from decimal import Decimal, InvalidOperation
 from typing import Any, Protocol
@@ -20,6 +22,11 @@ class Snapshot:
     version: int
     deal_id: UUID | None
     fields: Fields
+
+    def content_hash(self) -> str:
+        """What the record says, without its version: two copies with one version can differ."""
+        content = {"deal_id": self.deal_id, "fields": self.fields}
+        return hashlib.sha256(json.dumps(content, sort_keys=True, default=str).encode()).hexdigest()
 
 
 @dataclass(frozen=True)

@@ -32,6 +32,7 @@ class Job:
     attempt_log: list[Fields]
     claimed_by: str
     min_version: int | None
+    seen_hash: str | None
     claimed_at: datetime
 
 
@@ -116,18 +117,22 @@ async def claim_job(engine: AsyncEngine, worker: str, lease_seconds: float) -> J
                 continue
             job = Job(*claimed)
             expected = await _absorb(db, found)
-            if expected is not None and (job.min_version or 0) < expected:
+            if expected is not None and (job.min_version or 0) < expected[0]:
+                version, seen_hash = expected
                 await db.execute(
-                    update(jobs).where(jobs.c.id == job.id).values(min_version=expected)
+                    update(jobs)
+                    .where(jobs.c.id == job.id)
+                    .values(min_version=version, seen_hash=seen_hash)
                 )
-                job = replace(job, min_version=expected)
+                job = replace(job, min_version=version, seen_hash=seen_hash)
             await db.commit()
             return job
 
 
-async def _absorb(db: AsyncConnection, job: Any) -> int | None:
+async def _absorb(db: AsyncConnection, job: Any) -> tuple[int, str | None] | None:
     """Finish the other waiting jobs for this record. We are about to read its current state, which
-    includes whatever those jobs were about. Returns the newest version they expected to read."""
+    includes whatever those jobs were about. Returns the newest version they expected to read, with
+    what the record said at that version if they knew."""
     waiting = (
         select(jobs.c.id)
         .where(
@@ -143,9 +148,10 @@ async def _absorb(db: AsyncConnection, job: Any) -> int | None:
         update(jobs)
         .where(jobs.c.id.in_(waiting))
         .values(state=JobState.DONE, finished_at=func.now(), absorbed_by=job.id)
-        .returning(jobs.c.min_version)
+        .returning(jobs.c.min_version, jobs.c.seen_hash)
     )
-    return max((version for (version,) in absorbed if version is not None), default=None)
+    expected = [(version, seen) for version, seen in absorbed if version is not None]
+    return max(expected, key=lambda pair: pair[0], default=None)
 
 
 async def claim_write(engine: AsyncEngine, worker: str, lease_seconds: float) -> Write | None:
@@ -195,6 +201,7 @@ _JOB_COLUMNS = (
     "attempt_log",
     "claimed_by",
     "min_version",
+    "seen_hash",
 )
 _WRITE_COLUMNS = (
     "id",

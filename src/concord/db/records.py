@@ -128,12 +128,14 @@ async def queue_job(
     correlation_id: UUID,
     inbox_id: int | None = None,
     min_version: int | None = None,
+    seen_hash: str | None = None,
 ) -> int:
     values = {
         "resource_id": resource_id,
         "correlation_id": correlation_id,
         "inbox_id": inbox_id,
         "min_version": min_version,
+        "seen_hash": seen_hash,
     }
     query = insert(jobs).values(kind=kind, source=system, **values).returning(jobs.c.id)
     job_id: int = (await db.execute(query)).scalar_one()

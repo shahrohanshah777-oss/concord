@@ -72,6 +72,17 @@ class StaleReadError(RetryableError):
         super().__init__(f"read version {read}, but version {expected} exists")
 
 
+class SameVersionOtherValuesError(RetryableError):
+    """The record we read has the version a scan saw, but not what it said then.
+
+    Versions with milliseconds can be shared by two edits, so this may be the older copy. It is
+    tried again like any lagging read; a last attempt takes it, since it may be a later edit.
+    """
+
+    def __init__(self, version: int) -> None:
+        super().__init__(f"read version {version} with other values than a scan saw in it")
+
+
 class Processor:
     def __init__(
         self,
@@ -131,11 +142,27 @@ class Processor:
         snapshot = await self._adapters[job.source].fetch(job.resource_id)
         if snapshot is not None and snapshot.version < (job.min_version or 0):
             raise StaleReadError(snapshot.version, job.min_version)
+        ambiguous = (
+            snapshot is not None
+            and job.seen_hash is not None
+            and snapshot.version == job.min_version
+            and snapshot.content_hash() != job.seen_hash
+        )
+        if ambiguous and job.attempts + 1 < self._retry.max_attempts:
+            raise SameVersionOtherValuesError(job.min_version or 0)
         async with self._engine.begin() as db:
             if snapshot is None:
                 outcome = await self._record_deleted(db, job)
             else:
                 outcome = await self._record_found(db, job, snapshot)
+                if ambiguous and (mapping := await find_mapping(db, job.source, job.resource_id)):
+                    await self._audit(
+                        db,
+                        job,
+                        "ambiguous_read_accepted",
+                        mapping.deal_id,
+                        version=snapshot.version,
+                    )
             if outcome == "look_again":
                 await update_claimed(
                     db, job, state=JobState.QUEUED, run_after=in_seconds(LOOK_AGAIN_SECONDS)
