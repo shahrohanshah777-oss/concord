@@ -33,13 +33,21 @@ Every number here comes from a script in the repo; the command is next to it.
 
 | Check | Result | Reproduce |
 |---|---|---|
-| Random histories of edits in all three systems, with every fault at once, against an [independent oracle](docs/decisions/0012-convergence-test.md) | 300 histories, 1,582 changes by people, **0 divergences** (12 minutes) | `HYPOTHESIS_PROFILE=nightly make test-property` |
+| Random histories of edits in all three systems, with every fault at once, against an [independent oracle](docs/decisions/0012-convergence-test.md) | 300 histories, 1,582 changes by people, 0 divergences in the measured run (12 minutes). **The nightly run has since failed on 4 of the last 14 nights**: two CRM edits in the same millisecond share a version, so an outdated read can pass for the current one ([open](#known-open-bug)) | `HYPOTHESIS_PROFILE=nightly make test-property` |
 | [Chaos scenarios](docs/chaos-scenarios.md), [one test each](tests/chaos/test_scenarios.py) | **19 of 19 pass**, and [4 of 4](tests/chaos/test_degradation.py) with every language model down | `make test-chaos`, or `CHAOS_FULL=1 make test-chaos` for full durations |
 | Duplicate records created | **0**: the oracle checks every history for duplicates and orphans, and scenario 1 delivers one webhook 50 times for one write per target | `make test-property`, `make test-chaos` |
 | Bugs the tests found, with the fixes | **[docs/bugs-found.md](docs/bugs-found.md)** | |
 | [Eval gate](evals/gate.py): every gated eval replayed from its recordings and compared with `main` | Runs in CI on every push and pull request | `uv run python -m evals.gate --base origin/main` |
 
 The tests need the stack: run `make up` first.
+
+<a id="known-open-bug"></a>**Known open bug.** The CRM's version is its `updatedAt`, in milliseconds.
+When two edits land in the same millisecond, a copy of the first and the current record carry the
+same version, so the check that makes a job read again after an outdated read
+([ADR 11](docs/decisions/0011-reads-from-a-lagging-copy.md)) can't see it. Hypothesis found a history
+where every webhook is lost, reconciliation queues the repair, and the job's read returns the older
+price, which then reaches Lists and WordPress; all four failures have this shape. The fix is in
+progress.
 
 ### Load
 
