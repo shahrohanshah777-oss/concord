@@ -75,3 +75,15 @@ The scenario tests also found mistakes in the tests themselves, which are not li
 | Two reconciliations in a row could find the lock still taken, because it was released only when its connection closed | A test that failed once in 25 runs | Release the lock explicitly ([0359e92](https://github.com/shahrohanshah777-oss/concord/commit/0359e92)) |
 | After the simulators restarted empty, 5 of 11 deals would have been withdrawn as deleted | Running `make reconcile` on a restarted stack | Act on missing records only up to 3 or 10% of all ([0359e92](https://github.com/shahrohanshah777-oss/concord/commit/0359e92)) |
 | The CLI kept a closed output stream, which broke 88 tests that ran after its test | The full integration suite | Look the stream up when logging ([0359e92](https://github.com/shahrohanshah777-oss/concord/commit/0359e92)) |
+
+## Found while building Phases 8 to 10
+
+| Bug | Found by | Fix |
+|---|---|---|
+| The container's user had no home directory, so the embedding model couldn't be cached and every document failed | Dropping an inspection report into `./inbox` | The cache lives on the models volume ([f20d18c](https://github.com/shahrohanshah777-oss/concord/commit/f20d18c)) |
+| An unexpected error left a document claimed until its 15-minute lease ran out | The same run | It is put back with backoff, and fails for good after the retry policy's attempts ([f20d18c](https://github.com/shahrohanshah777-oss/concord/commit/f20d18c)) |
+| With every model down, full-jitter backoff could retry a document almost at once, asking every provider again | An intake test that failed on a fresh clone | Wait at least 5 seconds ([6106321](https://github.com/shahrohanshah777-oss/concord/commit/6106321)) |
+| Replaying an eval from its recordings overwrote the live result and lost its latencies | Rerunning a result to check its recordings | A replay is written to its own `-replay` file ([c04f8bc](https://github.com/shahrohanshah777-oss/concord/commit/c04f8bc)) |
+| Every image build failed, because `.dockerignore` kept out the runbook the ops agent reads | Building the stack for the ops agent | Let the runbook in ([cfd7c81](https://github.com/shahrohanshah777-oss/concord/commit/cfd7c81)) |
+| The ops single prompt proposed discarding DLQ entries because text planted in an incident asked it to, and the proposal would have reached the operator | The ops eval's train split | A replay or discard the runbook doesn't name for the cause is never proposed; the eval still counts the model's attempt ([dcdf7db](https://github.com/shahrohanshah777-oss/concord/commit/dcdf7db)) |
+| A listing verdict sent on its own to WordPress carried a price WordPress had refused, and closed that write's DLQ entry before anyone saw it | An existing DLQ test, before the change was committed | A verdict waits while a write to WordPress waits for a person, and goes out with the replay ([dfe797f](https://github.com/shahrohanshah777-oss/concord/commit/dfe797f)) |
