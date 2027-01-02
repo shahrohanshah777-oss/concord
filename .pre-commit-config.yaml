@@ -7,6 +7,7 @@ repos:
     rev: v6.0.0
     hooks:
       - id: check-added-large-files
+        exclude: ^docs/demo\.gif$ # the README's terminal demo, 1.6 MB
       - id: check-merge-conflict
       - id: check-toml
       - id: check-yaml
