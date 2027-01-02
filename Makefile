@@ -9,7 +9,7 @@ ifneq (,$(filter /mnt/%,$(CURDIR)))
 export UV_PROJECT_ENVIRONMENT ?= $(HOME)/.cache/concord/venv
 endif
 
-.PHONY: help secrets up up-ai down reset logs migrate migration seed drift reconcile test test-integration test-php lint lint-php format scan ram
+.PHONY: help secrets up up-ai obs load down reset logs migrate migration seed drift reconcile test test-integration test-chaos test-property test-php lint lint-php format scan ram
 
 help: ## List the targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  %-18s %s\n", $$1, $$2}'
@@ -30,6 +30,9 @@ up-ai: .env ## The stack plus the AI layer: the intake worker and a local model 
 
 obs: .env ## Start Prometheus and Grafana: the dashboard is at http://localhost:3000
 	$(COMPOSE) --profile observability up --detach --wait prometheus grafana
+
+load: .env ## Measure throughput and sync lag of the running stack; faults=1 adds 10% failures
+	uv run --frozen python -m tests.load.run $(if $(faults),--faults)
 
 down: .env ## Stop the stack and keep its data
 	$(COMPOSE) --profile ai --profile observability down
