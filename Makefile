@@ -34,8 +34,9 @@ obs: .env ## Start Prometheus and Grafana: the dashboard is at http://localhost:
 down: .env ## Stop the stack and keep its data
 	$(COMPOSE) --profile ai --profile observability down
 
-reset: .env ## Stop the stack and DELETE its data volumes
-	$(COMPOSE) --profile ai --profile observability down --volumes
+reset: .env ## Stop the stack and DELETE its data, keeping the downloaded models
+	$(COMPOSE) --profile ai --profile observability down
+	docker volume rm --force concord_postgres-data concord_mysql-data concord_wordpress-data concord_prometheus-data
 
 logs: .env ## Follow the logs of every service
 	$(COMPOSE) logs --follow
