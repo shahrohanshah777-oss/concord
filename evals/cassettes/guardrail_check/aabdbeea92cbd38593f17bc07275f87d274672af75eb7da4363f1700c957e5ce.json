@@ -1,0 +1,20 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "prompt": "guardrail_check@v1",
+  "provider": "groq",
+  "response": {
+    "content": {
+      "findings": [
+        {
+          "characteristic": "familial_status",
+          "explanation": "The phrase \"no room for a crib\" suggests the property is unsuitable for families with children, which is discriminatory based on familial status.",
+          "field": null,
+          "kind": "fair_housing",
+          "quote": "The perfect bachelor pad: one bedroom, a bar-cart nook and no room for a crib."
+        }
+      ]
+    },
+    "input_tokens": 824,
+    "output_tokens": 210
+  }
+}

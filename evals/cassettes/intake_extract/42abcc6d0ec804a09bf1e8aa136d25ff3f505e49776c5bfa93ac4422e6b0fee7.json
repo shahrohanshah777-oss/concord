@@ -1,0 +1,48 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "intake_extract@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "address": {
+        "citation": {
+          "page": 1,
+          "quote": "PROPERTY INSPECTION REPORT\nProperty: 2362 Bramble Ln, Savannah, GA 31488\nInspection date: November 12, 2026."
+        },
+        "city": "Savannah",
+        "confidence": 1.0,
+        "state": "GA",
+        "street": "2362 Bramble Ln",
+        "zip": "31488"
+      },
+      "asking_price": null,
+      "dd_status": {
+        "citation": {
+          "page": 1,
+          "quote": "Overall result: PASS, conditional on roof repair."
+        },
+        "confidence": 1.0,
+        "value": "Passed"
+      },
+      "inspection_date": {
+        "citation": {
+          "page": 1,
+          "quote": "Inspection date: November 12, 2026"
+        },
+        "confidence": 1.0,
+        "value": "2026-11-12"
+      },
+      "internal_notes": {
+        "citation": {
+          "page": 2,
+          "quote": "Roof: FAIL. Active leak above the master bedroom; repair required before closing."
+        },
+        "confidence": 1.0,
+        "value": "Roof: FAIL. Active leak above the master bedroom; repair required before closing."
+      },
+      "suspicious_instructions": false
+    },
+    "input_tokens": 597,
+    "output_tokens": 309
+  }
+}

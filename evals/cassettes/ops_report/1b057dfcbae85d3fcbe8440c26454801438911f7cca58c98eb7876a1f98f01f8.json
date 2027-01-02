@@ -1,0 +1,76 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Continue monitoring the system and wait for any new issues to arise.",
+            "kind": "none"
+          },
+          "affected_deals": [],
+          "affected_entries": [],
+          "cause": "transient-errors",
+          "evidence": [
+            {
+              "quote": "The DLQ is empty.",
+              "step": 1
+            },
+            {
+              "quote": "dlq_open: no rows.",
+              "step": 2
+            },
+            {
+              "quote": "GET answered 500: {\"error\":{\"code\":\"generalException\",\"message\":\"The request could not be completed.\",\"innerError\":{\"dat",
+              "step": 3
+            },
+            {
+              "quote": "backlog: no rows.",
+              "step": 4
+            },
+            {
+              "quote": "backlog: no rows.",
+              "step": 5
+            },
+            {
+              "quote": "backlog: no rows.",
+              "step": 6
+            },
+            {
+              "quote": "backlog: no rows.",
+              "step": 7
+            },
+            {
+              "quote": "lists_subscription: no rows.",
+              "step": 8
+            },
+            {
+              "quote": "reconciliation: no rows.",
+              "step": 9
+            },
+            {
+              "quote": "conflicts_last_day: no rows.",
+              "step": 10
+            },
+            {
+              "quote": "No changes to Concord's settings are recorded.",
+              "step": 11
+            },
+            {
+              "quote": "No audit records match.",
+              "step": 12
+            }
+          ],
+          "explanation": "The DLQ is empty and no metrics show any errors or failures, indicating that the system is functioning as expected."
+        }
+      ],
+      "escalation_reason": "None of the provided metrics or logs indicate any issues. The operator should continue monitoring the system.",
+      "outcome": "diagnosed",
+      "summary": "The DLQ is empty, metrics show no errors or failures, and no recent changes or conflicts. Concord appears to be functioning as expected."
+    },
+    "input_tokens": 1827,
+    "output_tokens": 474
+  }
+}

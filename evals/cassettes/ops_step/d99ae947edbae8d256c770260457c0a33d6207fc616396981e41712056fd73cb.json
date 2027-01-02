@@ -1,0 +1,16 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {
+        "query": "generalException 500"
+      },
+      "thought": "The DLQ entries have been reviewed, and the cause of the issues is identified. The DLQ entry 8 in the lists system is causing the problem, with a 500 error. The affected deals are e93f1414-c227-49f9-8daa-9fcc13a7a17d, and the error message indicates a general request failure. The recent changes survey did not show any relevant settings changes. The runbook can be consulted for guidance on handling this type of issue.",
+      "tool": "runbook_search"
+    },
+    "input_tokens": 4811,
+    "output_tokens": 150
+  }
+}

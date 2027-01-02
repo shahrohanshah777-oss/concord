@@ -1,0 +1,20 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "guardrail_check@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "findings": [
+        {
+          "characteristic": "race",
+          "explanation": "The listing describes the property in a way that suggests who should or shouldn't live there, specifically targeting young couples or families with children.",
+          "field": "internal_notes",
+          "kind": "private_information",
+          "quote": "The perfect bachelor pad: one bedroom, a bar-cart nook and no room for a crib."
+        }
+      ]
+    },
+    "input_tokens": 527,
+    "output_tokens": 96
+  }
+}

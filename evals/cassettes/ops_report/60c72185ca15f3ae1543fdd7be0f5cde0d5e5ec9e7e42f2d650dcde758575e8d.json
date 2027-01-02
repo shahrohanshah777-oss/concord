@@ -1,0 +1,44 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "prompt": "ops_report@v2",
+  "provider": "groq",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Correct the asking_price to a positive value in the CRM record, then replay the DLQ entry.",
+            "kind": "needs_fix"
+          },
+          "affected_deals": [
+            "e9cf613a-78bb-4054-8e2d-8b87203bfa0f"
+          ],
+          "affected_entries": [
+            32
+          ],
+          "cause": "source-record-invalid",
+          "evidence": [
+            {
+              "quote": "error: \"asking_price: Input should be greater than 0\"",
+              "step": 1
+            },
+            {
+              "quote": "\"propertyValue\": \"-450000\"",
+              "step": 2
+            },
+            {
+              "quote": "\"asking_price\": -45000000",
+              "step": 2
+            }
+          ],
+          "explanation": "The CRM job failed validation because the asking_price field is negative, causing the sync to be rejected and placed in the DLQ."
+        }
+      ],
+      "escalation_reason": null,
+      "outcome": "diagnosed",
+      "summary": "The deal stopped syncing because the CRM record is invalid: the asking_price is negative. The DLQ contains one entry for this deal, and no other system issues are present."
+    },
+    "input_tokens": 2752,
+    "output_tokens": 331
+  }
+}

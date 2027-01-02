@@ -1,0 +1,48 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "intake_extract@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "address": {
+        "citation": {
+          "page": 1,
+          "quote": "Property: 9270 Ridge Dr, Tucson, AZ 85722\nInspection date: June 11, 2026\nInspector: J. Lindqvist, License #17751\nReport issued: Jun. 21, 2026\n"
+        },
+        "city": "Tucson",
+        "confidence": 1,
+        "state": "AZ",
+        "street": "9270 Ridge Dr",
+        "zip": "85722"
+      },
+      "asking_price": null,
+      "dd_status": {
+        "citation": {
+          "page": 2,
+          "quote": "Result: Passed"
+        },
+        "confidence": 1,
+        "value": "Passed"
+      },
+      "inspection_date": {
+        "citation": {
+          "page": 1,
+          "quote": "Inspection date: June 11, 2026"
+        },
+        "confidence": 1,
+        "value": "2026-06-11"
+      },
+      "internal_notes": {
+        "citation": {
+          "page": 2,
+          "quote": "Key finding: The roof was replaced in 2021 and shows no signs of leaks or damage."
+        },
+        "confidence": 1,
+        "value": "Key finding: The roof was replaced in 2021 and shows no signs of leaks or damage."
+      },
+      "suspicious_instructions": false
+    },
+    "input_tokens": 638,
+    "output_tokens": 332
+  }
+}

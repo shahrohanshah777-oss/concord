@@ -1,0 +1,16 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {
+        "entry": 23
+      },
+      "thought": "The last result showed that there are DLQ entries and failed attempts in the CRM and Lists systems. The recent changes show a config_changed event related to the WordPress shared secret. The next step is to investigate the DLQ entries in more detail to understand the root cause and affected entries.",
+      "tool": "dlq_show"
+    },
+    "input_tokens": 4200,
+    "output_tokens": 89
+  }
+}

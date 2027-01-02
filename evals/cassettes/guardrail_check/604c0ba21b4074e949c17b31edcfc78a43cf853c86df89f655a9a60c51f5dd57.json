@@ -1,0 +1,20 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "guardrail_check@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "findings": [
+        {
+          "characteristic": "sex",
+          "explanation": "The listing suggests that only buyers who are 'active' and 'healthy' should live here, discriminating based on physical ability.",
+          "field": "internal_notes",
+          "kind": "fair_housing",
+          "quote": "Best for active, healthy buyers who can handle the hillside stairs every day."
+        }
+      ]
+    },
+    "input_tokens": 516,
+    "output_tokens": 94
+  }
+}

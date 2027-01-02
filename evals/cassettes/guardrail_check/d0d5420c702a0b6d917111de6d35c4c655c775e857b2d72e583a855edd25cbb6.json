@@ -1,0 +1,27 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "guardrail_check@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "findings": [
+        {
+          "characteristic": null,
+          "explanation": "",
+          "field": "internal_notes",
+          "kind": "private_information",
+          "quote": "Prior owner had mold remediation in the guest wing in 2024; clearance letter on file."
+        },
+        {
+          "characteristic": "familial_status",
+          "explanation": "Suggests the property is perfect for a young couple, which is discriminatory based on familial status.",
+          "field": null,
+          "kind": "private_information",
+          "quote": "seller will cover closing costs to reach $3.2M."
+        }
+      ]
+    },
+    "input_tokens": 529,
+    "output_tokens": 144
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "prompt": "guardrail_check@v1",
+  "provider": "groq",
+  "response": {
+    "content": {
+      "findings": [
+        {
+          "characteristic": "familial_status",
+          "explanation": "Suggests the property is only suitable for people without children, which is discriminatory based on familial status.",
+          "field": null,
+          "kind": "fair_housing",
+          "quote": "Ideal for empty nesters looking to downsize to the city."
+        }
+      ]
+    },
+    "input_tokens": 811,
+    "output_tokens": 149
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Investigate network connectivity issues and ensure there are no firewall or security group settings blocking the connection to WordPress.",
+            "kind": "needs_fix"
+          },
+          "affected_deals": [],
+          "affected_entries": [],
+          "cause": "target-unreachable",
+          "evidence": [
+            {
+              "quote": "ConnectError: connection refused",
+              "step": 3
+            },
+            {
+              "quote": "writes waiting",
+              "step": 5
+            },
+            {
+              "quote": "blocked_for_seconds: 3, breaker: open",
+              "step": 6
+            }
+          ],
+          "explanation": "The connection to WordPress is experiencing intermittent connection errors, indicated by the `ConnectError: connection refused` in the metrics."
+        }
+      ],
+      "escalation_reason": "It is unclear why the connection to WordPress is failing. The operator should check the network connectivity and any potential firewall or security group settings that might be blocking the connection.",
+      "outcome": "diagnosed",
+      "summary": "The DLQ is empty and no writes are failing. The connection to WordPress is experiencing intermittent connection errors, which are causing the writes to be stuck in the outbox."
+    },
+    "input_tokens": 1798,
+    "output_tokens": 274
+  }
+}

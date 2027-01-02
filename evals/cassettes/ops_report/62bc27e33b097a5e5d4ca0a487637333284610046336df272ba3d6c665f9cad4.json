@@ -1,0 +1,112 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Verify the deal ID and ensure the deal was recently created or updated.",
+            "kind": "none"
+          },
+          "affected_deals": [],
+          "affected_entries": [],
+          "cause": "retries-exhausted",
+          "evidence": [
+            {
+              "quote": "There is no deal a4341c76-1b4c-4952-8eae-b6b231a0850e.",
+              "step": 12
+            }
+          ],
+          "explanation": "The deal does not exist in Concord's database."
+        },
+        {
+          "action": {
+            "fix": "Verify that the deal is not stuck in any of the target systems and ensure that the deal is not being processed by any of the systems.",
+            "kind": "none"
+          },
+          "affected_deals": [],
+          "affected_entries": [],
+          "cause": "target-auth-failing",
+          "evidence": [
+            {
+              "quote": "The DLQ is empty.",
+              "step": 1
+            },
+            {
+              "quote": "dlq_open: no rows.",
+              "step": 2
+            },
+            {
+              "quote": "attempts_last_hour: no rows.",
+              "step": 3
+            },
+            {
+              "quote": "[{",
+              "step": 4
+            },
+            {
+              "quote": "backlog: no rows.",
+              "step": 5
+            },
+            {
+              "quote": "backlog: no rows.",
+              "step": 6
+            },
+            {
+              "quote": "backlog: no rows.",
+              "step": 7
+            },
+            {
+              "quote": "backlog: no rows.",
+              "step": 8
+            },
+            {
+              "quote": "backlog: no rows.",
+              "step": 9
+            },
+            {
+              "quote": "backlog: no rows.",
+              "step": 10
+            },
+            {
+              "quote": "backlog: no rows.",
+              "step": 11
+            },
+            {
+              "quote": "backlog: no rows.",
+              "step": 12
+            },
+            {
+              "quote": "backlog: no rows.",
+              "step": 13
+            }
+          ],
+          "explanation": "The DLQ is empty, and there are no metrics or logs indicating any issues with the target systems."
+        },
+        {
+          "action": {
+            "fix": "Verify that the Microsoft Lists integration is working correctly and that the deal is being processed by Microsoft Lists.",
+            "kind": "none"
+          },
+          "affected_deals": [],
+          "affected_entries": [],
+          "cause": "subscription-renewal-failing",
+          "evidence": [
+            {
+              "quote": "webhooks: no rows.",
+              "step": 7
+            }
+          ],
+          "explanation": "No webhooks from Microsoft Lists have been received in the last hour."
+        }
+      ],
+      "escalation_reason": "The results show nothing wrong with the deal or the systems. The deal does not exist, and there are no logs indicating any issues. The operator should check if the deal ID is correct and if the deal was recently created or updated.",
+      "outcome": "diagnosed",
+      "summary": "The deal a4341c76-1b4c-4952-8eae-b6b231a0850e does not exist in Concord's database. The DLQ is empty, and there are no metrics or logs indicating any issues with the target systems. No webhooks from Microsoft Lists have been received in the last hour, and there are no subscription renewal failures in the audit log."
+    },
+    "input_tokens": 1904,
+    "output_tokens": 828
+  }
+}

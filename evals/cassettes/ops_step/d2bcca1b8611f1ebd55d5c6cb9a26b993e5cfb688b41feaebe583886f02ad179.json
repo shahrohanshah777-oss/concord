@@ -1,0 +1,16 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {
+        "entry": 1
+      },
+      "thought": "The last results show that the DLQ entry is related to a 500 error in the lists system. The DLQ has one entry, and the attempts show a pattern of 500 errors. The metrics show that the DLQ is the only system with a 500 error in the last hour. The backlog query shows no entries, and the breakers, webhooks, and reconciliation queries show no issues. Since the recent_changes query shows no changes to Concord's settings, the next step is to look deeper into the DLQ entry to understand the context and potential cause.",
+      "tool": "dlq_show"
+    },
+    "input_tokens": 2587,
+    "output_tokens": 152
+  }
+}

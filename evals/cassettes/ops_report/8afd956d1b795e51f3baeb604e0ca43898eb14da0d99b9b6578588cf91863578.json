@@ -1,0 +1,42 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "prompt": "ops_report@v2",
+  "provider": "groq",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": null,
+            "kind": "wait"
+          },
+          "affected_deals": [],
+          "affected_entries": [
+            3
+          ],
+          "cause": "target-unreachable",
+          "evidence": [
+            {
+              "quote": "ConnectError: connection refused",
+              "step": 3
+            },
+            {
+              "quote": "\"count\": 3, \"oldest_seconds\": 4, \"system\": \"wordpress\", \"what\": \"writes waiting\"",
+              "step": 5
+            },
+            {
+              "quote": "\"breaker\": \"open\", \"blocked_for_seconds\": 3, \"system\": \"wordpress\"",
+              "step": 6
+            }
+          ],
+          "explanation": "WordPress target is unreachable; the circuit breaker is open after repeated connection\u2011refused errors, causing writes to wait in the outbox."
+        }
+      ],
+      "escalation_reason": null,
+      "outcome": "diagnosed",
+      "summary": "Writes to WordPress are blocked due to a circuit\u2011breaker open caused by connection\u2011refused errors. No DLQ entries exist, and other systems are delivering normally."
+    },
+    "input_tokens": 2237,
+    "output_tokens": 369
+  }
+}

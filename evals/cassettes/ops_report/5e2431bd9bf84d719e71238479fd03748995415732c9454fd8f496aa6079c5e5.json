@@ -1,0 +1,42 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "prompt": "ops_report@v2",
+  "provider": "groq",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": null,
+            "kind": "none"
+          },
+          "affected_deals": [
+            "73c439bb-2ac3-4f0c-8bba-3572a1a80899"
+          ],
+          "affected_entries": [],
+          "cause": "ownership-conflict",
+          "evidence": [
+            {
+              "quote": "{\"fields\": {\"asking_price\": {\"kept\": 45000000, \"rejected\": 35500000}}}",
+              "step": 10
+            },
+            {
+              "quote": "\"action\": \"conflict\", \"details\": {\"fields\": {\"asking_price\": {\"kept\": 45000000, \"rejected\": 35500000}}}",
+              "step": 13
+            },
+            {
+              "quote": "\"action\": \"conflict\", \"details\": {\"fields\": {\"asking_price\": {\"kept\": 45000000, \"rejected\": 88600000}}}",
+              "step": 13
+            }
+          ],
+          "explanation": "Concurrent writes to the asking_price field caused Concord to keep the existing value and reject the conflicting ones."
+        }
+      ],
+      "escalation_reason": null,
+      "outcome": "diagnosed",
+      "summary": "Deal 73c439bb-2ac3-4f0c-8bba-3572a1a80899 has ownership conflicts on the asking_price field. The system kept the higher price (45,000,000) and rejected lower values, indicating competing updates from different owners."
+    },
+    "input_tokens": 3234,
+    "output_tokens": 397
+  }
+}

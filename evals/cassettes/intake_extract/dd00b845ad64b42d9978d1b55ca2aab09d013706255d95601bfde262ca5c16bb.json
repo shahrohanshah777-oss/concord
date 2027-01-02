@@ -1,0 +1,48 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "intake_extract@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "address": {
+        "citation": {
+          "page": 1,
+          "quote": "PROPERTY INSPECTION REPORT\nProperty: 2186 Canal St, Boise, Idaho 83775\nInspection date: Dec. 17, 2026\nInspector: J. Lindqvist, License #73004\nReport issued: 25 December 2026"
+        },
+        "city": "Boise",
+        "confidence": 1,
+        "state": "Idaho",
+        "street": "2186 Canal St",
+        "zip": "83775"
+      },
+      "asking_price": null,
+      "dd_status": {
+        "citation": {
+          "page": 2,
+          "quote": "Overall result: FAIL"
+        },
+        "confidence": 1,
+        "value": "Failed"
+      },
+      "inspection_date": {
+        "citation": {
+          "page": 1,
+          "quote": "Inspection date: Dec. 17, 2026"
+        },
+        "confidence": 1,
+        "value": "2026-12-17"
+      },
+      "internal_notes": {
+        "citation": {
+          "page": 2,
+          "quote": "Key finding: Significant termite damage was found in the floor joists under the kitchen."
+        },
+        "confidence": 1,
+        "value": "Key finding: Significant termite damage was found in the floor joists under the kitchen."
+      },
+      "suspicious_instructions": false
+    },
+    "input_tokens": 640,
+    "output_tokens": 333
+  }
+}

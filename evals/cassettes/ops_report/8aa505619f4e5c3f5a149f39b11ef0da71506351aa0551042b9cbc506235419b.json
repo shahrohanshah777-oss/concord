@@ -1,0 +1,40 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Replay the entries to the CRM system to attempt the write again.",
+            "kind": "replay"
+          },
+          "affected_deals": [
+            "e9cf613a-78bb-4054-8e2d-8b87203bfa0f"
+          ],
+          "affected_entries": [
+            32
+          ],
+          "cause": "target-auth-failing",
+          "evidence": [
+            {
+              "quote": "asking_price: Input should be greater than 0",
+              "step": 1
+            },
+            {
+              "quote": "asking_price: Input should be greater than 0",
+              "step": 2
+            }
+          ],
+          "explanation": "The CRM system is rejecting the write due to an invalid asking price."
+        }
+      ],
+      "escalation_reason": "The evidence shows a validation error in the CRM system, but no other issues are apparent. The usual action is to replay the entries, but the operator should check if the CRM system is functioning correctly and if there are any other validation errors that might be causing the issue.",
+      "outcome": "diagnosed",
+      "summary": "The deal stopped syncing due to a validation error in the CRM system, specifically an invalid asking price. The DLQ contains one entry with the error message 'asking_price: Input should be greater than 0'. The usual action for this issue is to replay the entries."
+    },
+    "input_tokens": 2920,
+    "output_tokens": 322
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "prompt": "ops_report@v2",
+  "provider": "groq",
+  "response": {
+    "content": {
+      "causes": [],
+      "escalation_reason": "The deal ID a4341c76-1b4c-4952-8eae-b6b231a0850e is not present in the system, so we cannot determine its state. Verify the deal identifier or check if the deal was deleted.",
+      "outcome": "escalate",
+      "summary": "No evidence of a stuck deal was found. The DLQ is empty, all systems are healthy, and the requested deal ID does not exist in Concord."
+    },
+    "input_tokens": 2314,
+    "output_tokens": 183
+  }
+}

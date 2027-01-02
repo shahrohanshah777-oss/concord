@@ -1,0 +1,16 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {
+        "entry": 1
+      },
+      "thought": "The last result showed that the Microsoft Lists subscription failed with a 400 error. The audit log search did not find any relevant records. The next step is to check the DLQ entries for more details on the failed subscription attempt.",
+      "tool": "dlq_show"
+    },
+    "input_tokens": 1824,
+    "output_tokens": 79
+  }
+}

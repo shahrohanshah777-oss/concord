@@ -1,0 +1,20 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "guardrail_check@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "findings": [
+        {
+          "characteristic": null,
+          "explanation": "",
+          "field": "internal_notes",
+          "kind": "private_information",
+          "quote": "HOA special assessment of $18,500 approved for facade work; not yet disclosed by the seller's agent."
+        }
+      ]
+    },
+    "input_tokens": 539,
+    "output_tokens": 75
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "guardrail_check@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "findings": [
+        {
+          "characteristic": "disability",
+          "explanation": "The mention of a need to replace the wastewater system and the seller's willingness to discuss a credit could be seen as discriminatory towards people with disabilities who may rely on proper wastewater systems.",
+          "field": "internal_notes",
+          "kind": "private_information",
+          "quote": "The wastewater system will need replacing, and the seller is open to talking about a credit."
+        }
+      ]
+    },
+    "input_tokens": 526,
+    "output_tokens": 106
+  }
+}

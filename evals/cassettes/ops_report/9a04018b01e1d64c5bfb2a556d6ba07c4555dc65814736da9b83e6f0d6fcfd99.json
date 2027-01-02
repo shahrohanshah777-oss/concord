@@ -1,0 +1,54 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Investigate the CRM system logs to identify the cause of the 500 errors and ensure that the CRM system is not experiencing any issues that could be causing these errors.",
+            "kind": "needs_fix"
+          },
+          "affected_deals": [
+            "e93f1414-c227-49f9-8daa-9fcc13a7a17d",
+            "682bb9ab-8068-41ec-a03b-3cedb4368bbc",
+            "a5c30a2d-82cd-41dd-86dc-668b2b109ac1",
+            "e5c174b1-130c-4f41-9037-24bc54bf9932"
+          ],
+          "affected_entries": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "cause": "target-auth-failing",
+          "evidence": [
+            {
+              "quote": "PATCH answered 500: {\"error\":{\"code\":\"generalException\",\"message\":\"The request could not be completed.\",\"innerError\":{\"date\":\"2026-12-22T06:35:59\",\"request-id\":\"28375a4c-a067-4520-9d37-ee3287f9ec1b\"}}",
+              "step": 1
+            },
+            {
+              "quote": "PUT answered 422: {\"code\":\"concord_error\",\"message\":\"Invalid parameter(s): zip must be a 5-digit ZIP code.\"}",
+              "step": 2
+            },
+            {
+              "quote": "PUT answered 422: {\"code\":\"concord_error\",\"message\":\"Invalid parameter(s): zip must be a 5-digit ZIP code.\"}",
+              "step": 3
+            },
+            {
+              "quote": "PUT answered 422: {\"code\":\"concord_error\",\"message\":\"Invalid parameter(s): zip must be a 5-digit ZIP code.\"}",
+              "step": 4
+            }
+          ],
+          "explanation": "The CRM system is experiencing 500 errors, which are a general exception that prevents the request from being completed. This issue is affecting the CRM system's ability to write to the target system."
+        }
+      ],
+      "escalation_reason": "It is unclear why the CRM system is experiencing 500 errors. The operator should check the CRM system logs and ensure that the CRM is not experiencing any issues that could be causing these errors.",
+      "outcome": "diagnosed",
+      "summary": "The dead-letter queue contains entries from the CRM system with a 500 error, indicating a general exception that prevents the request from being completed. This issue affects deals with IDs 'e93f1414-c227-49f9-8daa-9fcc13a7a17d', '682bb9ab-8068-41ec-a03b-3cedb4368bbc', 'a5c30a2d-82cd-41dd-86dc-668b2b109ac1', and 'e5c174b1-130c-4f41-9037-24bc54bf9932'."
+    },
+    "input_tokens": 5140,
+    "output_tokens": 778
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Monitor the DLQ and wait for the issue to clear by itself. No specific action is needed.",
+            "kind": "wait"
+          },
+          "affected_deals": [],
+          "affected_entries": [
+            35
+          ],
+          "cause": "target-throttling",
+          "evidence": [
+            {
+              "quote": "GET answered 500: {\"error\":{\"code\":\"generalException\",\"message\":\"The request could not be completed.\",\"innerError\":{\"date\":\"2026-12-21T05:50:47\",\"request-id\":\"ccb2cc4b-d357-494d-a5b3-8068e6e9ab50\"}}",
+              "step": 1
+            },
+            {
+              "quote": "GET answered 500: {\"error\":{\"code\":\"generalException\",\"message\":\"The request could not be completed.\",\"innerError\":{\"date\":\"2026-12-21T05:50:25\",\"request-id\":\"e10a5e6f-7f36-4ee7-a104-b50a851ba853\"}}",
+              "step": 2
+            },
+            {
+              "quote": "GET answered 500: {\"error\":{\"code\":\"generalException\",\"message\":\"The request could not be completed.\",\"innerError\":{\"date\":\"2026-12-21T05:50:25\",\"request-id\":\"98db3cd9-7878-40ff-bad1-4b5559ca7746\"}}",
+              "step": 2
+            }
+          ],
+          "explanation": "The DLQ entry shows a 500 error from the lists system, indicating a general exception. This is consistent with a target-throttling issue, where the target is temporarily unable to process requests due to high load or other transient issues."
+        }
+      ],
+      "escalation_reason": "The evidence is not clear enough to diagnose the exact cause. The DLQ entry shows a 500 error, but no other details are provided. The usual action for this type of error is to wait, as the issue is likely temporary and will clear by itself.",
+      "outcome": "diagnosed",
+      "summary": "The dead-letter queue contains a single entry with a 500 error from the lists system, indicating a general exception. The issue is likely related to a target-throttling problem, where the target is temporarily unable to process requests due to high load or other transient issues."
+    },
+    "input_tokens": 2914,
+    "output_tokens": 587
+  }
+}

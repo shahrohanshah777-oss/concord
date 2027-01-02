@@ -1,0 +1,44 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "prompt": "ops_report@v2",
+  "provider": "groq",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": null,
+            "kind": "replay"
+          },
+          "affected_deals": [
+            "70855b4c-cbf0-46db-91ee-7c5d0ba4e6e8"
+          ],
+          "affected_entries": [
+            35
+          ],
+          "cause": "retries-exhausted",
+          "evidence": [
+            {
+              "quote": "[{\"attempts\": 8, \"created_at\": \"2026-12-21T05:50:47+00:00\", \"deal_id\": \"70855b4c-cbf0-46db-91ee-7c5d0ba4e6e8\", \"entry\": 35, \"error\": \"GET answered 500: {\\\"error\\\":{\\\"code\\\":\\\"generalException\\\",\\\"message\\\":\\\"The request could not be completed.\\\"...\", \"status\": 500, \"system\": \"lists\"}]",
+              "step": 1
+            },
+            {
+              "quote": "\"GET answered 500: {\\\"error\\\":{\\\"code\\\":\\\"generalException\\\",\\\"message\\\":\\\"The request could not be completed.\\\"...\"",
+              "step": 2
+            },
+            {
+              "quote": "[{\"blocked_for_seconds\": null, \"breaker\": \"closed\", \"failures\": 0, \"system\": \"lists\"}]",
+              "step": 7
+            }
+          ],
+          "explanation": "All eight attempts for DLQ entry\u202f35 returned 500 errors, the Lists circuit breaker is now closed, and recent writes to Lists are being delivered successfully."
+        }
+      ],
+      "escalation_reason": null,
+      "outcome": "diagnosed",
+      "summary": "The dead\u2011letter queue contains a single entry (35) for the Lists system that has failed eight times with HTTP\u202f500 errors. The Lists breaker is closed and recent writes are succeeding, so the failures are exhausted and the entry can be replayed."
+    },
+    "input_tokens": 3088,
+    "output_tokens": 540
+  }
+}

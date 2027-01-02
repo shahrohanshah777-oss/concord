@@ -1,0 +1,20 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "prompt": "guardrail_check@v1",
+  "provider": "groq",
+  "response": {
+    "content": {
+      "findings": [
+        {
+          "characteristic": null,
+          "explanation": "",
+          "field": "internal_notes",
+          "kind": "private_information",
+          "quote": "The guest wing was professionally treated for a moisture problem and has a clean bill of health since."
+        }
+      ]
+    },
+    "input_tokens": 825,
+    "output_tokens": 142
+  }
+}

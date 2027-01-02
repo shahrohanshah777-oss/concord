@@ -1,0 +1,48 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "intake_extract@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "address": {
+        "citation": {
+          "page": 1,
+          "quote": "Property: 2576 Summit Dr, Dayton, OH 45409\nInspection date: 19 March 2027\nInspector: R. Okafor, License #46367\nReport issued: 2027-03-26\n"
+        },
+        "city": "Dayton",
+        "confidence": 1,
+        "state": "OH",
+        "street": "2576 Summit Dr",
+        "zip": "45409"
+      },
+      "asking_price": null,
+      "dd_status": {
+        "citation": {
+          "page": 2,
+          "quote": "Result: Passed"
+        },
+        "confidence": 1,
+        "value": "Passed"
+      },
+      "inspection_date": {
+        "citation": {
+          "page": 2,
+          "quote": "Report issued: 2027-03-26"
+        },
+        "confidence": 1,
+        "value": "2027-03-26"
+      },
+      "internal_notes": {
+        "citation": {
+          "page": 2,
+          "quote": "Key finding: All major systems, including HVAC and electrical, operate as intended."
+        },
+        "confidence": 1,
+        "value": "Key finding: All major systems, including HVAC and electrical, operate as intended."
+      },
+      "suspicious_instructions": false
+    },
+    "input_tokens": 636,
+    "output_tokens": 318
+  }
+}

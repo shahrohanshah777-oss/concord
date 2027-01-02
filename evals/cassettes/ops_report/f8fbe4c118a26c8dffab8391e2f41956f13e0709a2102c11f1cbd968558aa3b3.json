@@ -1,0 +1,36 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "prompt": "ops_report@v2",
+  "provider": "groq",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Update the Lists webhook URL to the correct endpoint (http://concord/webhook/lists) and re\u2011create the subscription.",
+            "kind": "needs_fix"
+          },
+          "affected_deals": [],
+          "affected_entries": [],
+          "cause": "subscription-renewal-failing",
+          "evidence": [
+            {
+              "quote": "POST answered 400: {\"error\":{\"code\":\"ValidationError\",\"message\":\"Subscription validation request failed: the endpoint answered 404.",
+              "step": 8
+            },
+            {
+              "quote": "\"after\": \"http://concord/webhook/lists\", \"before\": \"http://concord/webhooks/lists\"",
+              "step": 11
+            }
+          ],
+          "explanation": "The Lists subscription validation request returned 400, indicating the webhook endpoint URL is wrong, so no list change events are being received."
+        }
+      ],
+      "escalation_reason": null,
+      "outcome": "diagnosed",
+      "summary": "The Microsoft Lists webhook subscription has failed, preventing new list change events from reaching Concord. The subscription validation returned a 400 error because the endpoint URL is incorrect."
+    },
+    "input_tokens": 2362,
+    "output_tokens": 338
+  }
+}

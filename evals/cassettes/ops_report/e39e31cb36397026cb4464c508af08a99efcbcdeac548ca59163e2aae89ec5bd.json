@@ -1,0 +1,40 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Review and correct the `asking_price` field in the CRM record for the deal with ID `88a253c7-9fae-4ad6-93c5-9cd2a33e8336`.",
+            "kind": "needs_fix"
+          },
+          "affected_deals": [
+            "88a253c7-9fae-4ad6-93c5-9cd2a33e8336"
+          ],
+          "affected_entries": [
+            29
+          ],
+          "cause": "source-record-invalid",
+          "evidence": [
+            {
+              "quote": "asking_price: Input should be a valid integer",
+              "step": 1
+            },
+            {
+              "quote": "asking_price: Input should be a valid integer",
+              "step": 2
+            }
+          ],
+          "explanation": "The DLQ entry shows an error related to the `asking_price` field being invalid, which is a common issue where the value is not a valid integer."
+        }
+      ],
+      "escalation_reason": "The cause is unclear, but the operator should check the CRM record for the deal with ID `88a253c7-9fae-4ad6-93c5-9cd2a33e8336` to ensure the `asking_price` field is valid.",
+      "outcome": "diagnosed",
+      "summary": "The dead-letter queue contains one entry with an error related to the `asking_price` field being invalid. The usual action for this issue is to fix the record in the CRM."
+    },
+    "input_tokens": 2411,
+    "output_tokens": 367
+  }
+}

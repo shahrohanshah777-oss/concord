@@ -1,0 +1,48 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "prompt": "ops_report@v2",
+  "provider": "groq",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Correct the ZIP values in the source CRM records (or adjust the mapping/validation logic) so they are 5\u2011digit strings before the write is sent to WordPress.",
+            "kind": "needs_fix"
+          },
+          "affected_deals": [
+            "09b4740c-c86d-45ce-9816-d4b3ddd64cf2",
+            "bfab6b44-9e18-474d-8367-c6d86995f679",
+            "52881ce1-e1d9-4bd8-a866-7e2bcaa2fab2"
+          ],
+          "affected_entries": [
+            24,
+            25,
+            26
+          ],
+          "cause": "target-rejects-writes",
+          "evidence": [
+            {
+              "quote": "PUT answered 422: {\"code\":\"concord_error\",\"message\":\"Invalid parameter(s): zip must be a 5-digit ZIP code.\"}",
+              "step": 1
+            },
+            {
+              "quote": "\"error\": \"PUT answered 422: {\\\"code\\\":\\\"concord_error\\\",\\\"message\\\":\\\"Invalid parameter(s): zip must be a 5-digit ZIP code.\\\"}\"",
+              "step": 2
+            },
+            {
+              "quote": "{\"entries\": 3, \"oldest\": \"2026-12-21T05:49:12+00:00\", \"status\": 422, \"system\": \"wordpress\"}",
+              "step": 5
+            }
+          ],
+          "explanation": "WordPress returned 422 responses for the planned writes, indicating a validation failure (ZIP must be a 5\u2011digit code). All three DLQ entries are from the same system and share the same error."
+        }
+      ],
+      "escalation_reason": null,
+      "outcome": "diagnosed",
+      "summary": "The dead\u2011letter queue contains three entries from WordPress that failed with HTTP\u202f422 validation errors about ZIP codes. The writes are being rejected by WordPress because the ZIP field does not meet the required 5\u2011digit format."
+    },
+    "input_tokens": 3824,
+    "output_tokens": 514
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {
+        "deal_id": "lists_subscription_failed"
+      },
+      "thought": "The DLQ is empty, there are no failed attempts, no backlog, no circuit breakers are open, and the webhooks are functioning. The recent changes show a config_changed event related to the lists_webhook_url. The lists_subscription failed with a 400 error. I need to check the affected entries and what to do next.",
+      "tool": "deal_status"
+    },
+    "input_tokens": 1659,
+    "output_tokens": 103
+  }
+}

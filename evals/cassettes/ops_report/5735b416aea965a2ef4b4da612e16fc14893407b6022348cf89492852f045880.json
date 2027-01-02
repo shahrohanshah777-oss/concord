@@ -1,0 +1,44 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "prompt": "ops_report@v2",
+  "provider": "groq",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Correct the asking_price in the CRM record to be a whole integer (e.g., 450001) and then replay the dead\u2011letter entry.",
+            "kind": "needs_fix"
+          },
+          "affected_deals": [
+            "88a253c7-9fae-4ad6-93c5-9cd2a33e8336"
+          ],
+          "affected_entries": [
+            29
+          ],
+          "cause": "source-record-invalid",
+          "evidence": [
+            {
+              "quote": "error: \"asking_price: Input should be a valid integer\"",
+              "step": 1
+            },
+            {
+              "quote": "\"asking_price\": \"450000.555\"",
+              "step": 2
+            },
+            {
+              "quote": "\"entries\": 1",
+              "step": 3
+            }
+          ],
+          "explanation": "The CRM sync job failed because the asking_price field contains a non\u2011integer value, which the system rejects."
+        }
+      ],
+      "escalation_reason": null,
+      "outcome": "diagnosed",
+      "summary": "The dead\u2011letter queue contains a single entry caused by an invalid CRM record: the asking_price is not an integer. Fix the source data and replay the entry."
+    },
+    "input_tokens": 2736,
+    "output_tokens": 338
+  }
+}

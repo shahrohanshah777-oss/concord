@@ -1,0 +1,16 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {
+        "entry": 1
+      },
+      "thought": "The last result showed a ConnectError in the DLQ entry related to the WordPress system. The runbook search found a relevant section for this issue. The next step is to check the DLQ entry in full to see the details and determine the cause.",
+      "tool": "dlq_show"
+    },
+    "input_tokens": 1856,
+    "output_tokens": 82
+  }
+}

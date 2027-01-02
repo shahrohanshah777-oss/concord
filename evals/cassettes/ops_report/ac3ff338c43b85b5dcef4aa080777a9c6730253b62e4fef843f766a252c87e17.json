@@ -1,0 +1,36 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Verify the deal ID and check if the deal was recently moved or deleted.",
+            "kind": "none"
+          },
+          "affected_deals": [],
+          "affected_entries": [],
+          "cause": "retries-exhausted",
+          "evidence": [
+            {
+              "quote": "There is no deal a4341c76-1b4c-4952-8eae-b6b231a0850e.",
+              "step": 12
+            },
+            {
+              "quote": "No audit records match.",
+              "step": 13
+            }
+          ],
+          "explanation": "The deal does not exist in Concord's database, and there are no relevant entries in the DLQ or audit logs."
+        }
+      ],
+      "escalation_reason": "The results show no evidence of any issues with the deal. The operator should verify the deal ID and check if the deal was recently moved or deleted.",
+      "outcome": "diagnosed",
+      "summary": "The deal a4341c76-1b4c-4952-8eae-b6b231a0850e does not exist in Concord's database, and there are no entries in the DLQ or audit logs indicating any issues with this deal. The operator should check if the deal ID is correct and if the deal was recently deleted or moved to another state."
+    },
+    "input_tokens": 1932,
+    "output_tokens": 325
+  }
+}

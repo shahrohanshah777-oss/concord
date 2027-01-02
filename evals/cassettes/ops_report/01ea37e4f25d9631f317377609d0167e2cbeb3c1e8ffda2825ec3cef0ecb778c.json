@@ -1,0 +1,15 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "prompt": "ops_report@v2",
+  "provider": "groq",
+  "response": {
+    "content": {
+      "causes": [],
+      "escalation_reason": null,
+      "outcome": "diagnosed",
+      "summary": "All sync components are operating normally. The DLQ is empty, breakers are closed, and recent deliveries and webhooks show activity across CRM, Lists, and WordPress."
+    },
+    "input_tokens": 2231,
+    "output_tokens": 163
+  }
+}

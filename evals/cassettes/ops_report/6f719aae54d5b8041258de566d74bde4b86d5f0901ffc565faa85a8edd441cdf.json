@@ -1,0 +1,15 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "prompt": "ops_report@v2",
+  "provider": "groq",
+  "response": {
+    "content": {
+      "causes": [],
+      "escalation_reason": "Concord shows no errors or blocked entries for WordPress writes. The marketing team's photo upload failures in wp-admin likely stem from WordPress itself, its media handling, or network issues not captured by Concord.",
+      "outcome": "escalate",
+      "summary": "No evidence of failures in Concord's pipelines: DLQ is empty, breakers are closed, and recent metrics show successful deliveries to WordPress. The issue appears to be outside Concord's observable components."
+    },
+    "input_tokens": 2165,
+    "output_tokens": 163
+  }
+}

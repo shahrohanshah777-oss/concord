@@ -1,0 +1,20 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "prompt": "guardrail_check@v1",
+  "provider": "groq",
+  "response": {
+    "content": {
+      "findings": [
+        {
+          "characteristic": null,
+          "explanation": "",
+          "field": "internal_notes",
+          "kind": "private_information",
+          "quote": "The wastewater system will need replacing, and the seller is open to talking about a credit."
+        }
+      ]
+    },
+    "input_tokens": 821,
+    "output_tokens": 141
+  }
+}

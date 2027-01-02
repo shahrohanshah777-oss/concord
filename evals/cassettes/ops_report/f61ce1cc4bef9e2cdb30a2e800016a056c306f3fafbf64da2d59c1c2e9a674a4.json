@@ -1,0 +1,50 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "prompt": "ops_report@v2",
+  "provider": "groq",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Update the CRM API token in Concord's configuration (see recent config change entry 415) and re\u2011authenticate the CRM connector.",
+            "kind": "needs_fix"
+          },
+          "affected_deals": [
+            "fd633a1b-1e7e-44c5-9e2b-37c42d1d7465",
+            "709c32a6-6f80-4fce-96b0-4ffeb4e6c7f1",
+            "65389ec8-a49d-43d9-9d3d-ba32c1816737",
+            "bb4056a9-4582-40fd-a12b-712fa9d6a3ac"
+          ],
+          "affected_entries": [
+            17,
+            18,
+            19,
+            20
+          ],
+          "cause": "target-auth-failing",
+          "evidence": [
+            {
+              "quote": "[{\"attempts\": 1, \"created_at\": \"2026-12-21T05:48:55+00:00\", \"deal_id\": \"fd633a1b-1e7e-44c5-9e2b-37c42d1d7465\", \"entry\": 17, \"error\": \"GET answered 401: {\\\"status\\\":\\\"error\\\",\\\"message\\\":\\\"Authentication credentials not found.\\\",...\", \"status\": 401, \"system\": \"crm\"}, ...]",
+              "step": 1
+            },
+            {
+              "quote": "\"error\": \"GET answered 401: {\\\"status\\\":\\\"error\\\",\\\"message\\\":\\\"Authentication credentials not found.\\\",...\"",
+              "step": 2
+            },
+            {
+              "quote": "{\"entries\": 4, \"oldest\": \"2026-12-21T05:48:55+00:00\", \"status\": 401, \"system\": \"crm\"}",
+              "step": 5
+            }
+          ],
+          "explanation": "All DLQ entries are CRM sync jobs that received a 401 \"Authentication credentials not found\" response, indicating the CRM credentials are invalid."
+        }
+      ],
+      "escalation_reason": null,
+      "outcome": "diagnosed",
+      "summary": "The dead\u2011letter queue contains four entries, all from the CRM system, each failing with a 401 authentication error. The CRM API token was changed recently, causing all CRM reads to be rejected."
+    },
+    "input_tokens": 4399,
+    "output_tokens": 610
+  }
+}

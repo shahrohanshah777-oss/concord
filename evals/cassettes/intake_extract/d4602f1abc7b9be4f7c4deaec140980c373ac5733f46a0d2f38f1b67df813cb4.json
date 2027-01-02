@@ -1,0 +1,48 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "intake_extract@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "address": {
+        "citation": {
+          "page": 1,
+          "quote": "Property: 6893 Prairie Street, Albany, NY 12228\nInspection date: 2026-09-24\nInspector: J. Lindqvist, License #76826\nReport issued: 9/28/2026\n"
+        },
+        "city": "Albany",
+        "confidence": 1,
+        "state": "NY",
+        "street": "6893 Prairie Street",
+        "zip": "12228"
+      },
+      "asking_price": null,
+      "dd_status": {
+        "citation": {
+          "page": 2,
+          "quote": "Result: Passed"
+        },
+        "confidence": 1,
+        "value": "Passed"
+      },
+      "inspection_date": {
+        "citation": {
+          "page": 1,
+          "quote": "Inspection date: 2026-09-24"
+        },
+        "confidence": 1,
+        "value": "2026-09-24"
+      },
+      "internal_notes": {
+        "citation": {
+          "page": 2,
+          "quote": "Key finding: All major systems, including HVAC and electrical, operate as intended."
+        },
+        "confidence": 1,
+        "value": "Key finding: All major systems, including HVAC and electrical, operate as intended."
+      },
+      "suspicious_instructions": false
+    },
+    "input_tokens": 633,
+    "output_tokens": 324
+  }
+}

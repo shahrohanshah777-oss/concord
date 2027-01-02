@@ -1,0 +1,80 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Ensure that the `asking_price` values in the CRM and WordPress systems do not exceed the largest allowed value.",
+            "kind": "needs_fix"
+          },
+          "affected_deals": [
+            "b9840d09-737b-446f-87eb-c20e05a0fd2f",
+            "dd04a59c-ad91-4b63-9a78-825f68751064",
+            "7a2095d5-09b1-4808-a4d2-f6a72b36b41f"
+          ],
+          "affected_entries": [
+            15,
+            16,
+            17
+          ],
+          "cause": "target-auth-failing",
+          "evidence": [
+            {
+              "quote": "PUT answered 422: {\"code\":\"concord_error\",\"message\":\"Invalid parameter(s): asking_price exceeds the largest price the site accepts.\"}",
+              "step": 1
+            },
+            {
+              "quote": "PUT answered 422: {\"code\":\"concord_error\",\"message\":\"Invalid parameter(s): asking_price exceeds the largest price the site accepts.\"}",
+              "step": 2
+            },
+            {
+              "quote": "PUT answered 422: {\"code\":\"concord_error\",\"message\":\"Invalid parameter(s): asking_price exceeds the largest price the site accepts.\"}",
+              "step": 3
+            }
+          ],
+          "explanation": "The `asking_price` field exceeds the largest allowed value, causing the 422 error."
+        },
+        {
+          "action": {
+            "fix": "The target is already working as designed, and no action is needed.",
+            "kind": "none"
+          },
+          "affected_deals": [],
+          "affected_entries": [],
+          "cause": "target-rejects-writes",
+          "evidence": [
+            {
+              "quote": "PUT answered 422: {\"code\":\"concord_error\",\"message\":\"Invalid parameter(s): asking_price exceeds the largest price the site accepts.\"}",
+              "step": 1
+            }
+          ],
+          "explanation": "The target (WordPress) is failing authentication, causing the DLQ to fill with entries."
+        },
+        {
+          "action": {
+            "fix": "The target is already working as designed, and no action is needed.",
+            "kind": "none"
+          },
+          "affected_deals": [],
+          "affected_entries": [],
+          "cause": "source-record-invalid",
+          "evidence": [
+            {
+              "quote": "PUT answered 422: {\"code\":\"concord_error\",\"message\":\"Invalid parameter(s): asking_price exceeds the largest price the site accepts.\"}",
+              "step": 1
+            }
+          ],
+          "explanation": "The target (WordPress) is rejecting writes due to validation errors, causing the DLQ to fill with entries."
+        }
+      ],
+      "escalation_reason": "The evidence shows that the issue is with the `asking_price` field exceeding the largest allowed value. The exact cause is unclear, as the DLQ entries do not provide additional context. The operator should check the `asking_price` values in the CRM and WordPress systems to ensure they do not exceed the largest allowed value.",
+      "outcome": "diagnosed",
+      "summary": "The DLQ is growing due to invalid `asking_price` values exceeding the largest price the site accepts. This issue is affecting three deals: b9840d09-737b-446f-87eb-c20e05a0fd2f, dd04a59c-ad91-4b63-9a78-825f68751064, and 7a2095d5-09b1-4808-a4d2-f6a72b36b41f. The evidence is the 422 status code in the error messages."
+    },
+    "input_tokens": 5064,
+    "output_tokens": 898
+  }
+}

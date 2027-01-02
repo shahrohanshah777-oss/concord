@@ -1,0 +1,16 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {
+        "query": "crm_api_token"
+      },
+      "thought": "The DLQ entries show that all four entries have the same error message related to authentication credentials not found. The recent changes show a config_changed event related to the CRM API token, which might be the cause. The audit log search confirms this. The DLQ entries are all from the CRM system, indicating that the authentication issue is affecting all CRM-related writes. The backlog query shows no entries, and the recent changes and metrics queries do not reveal any other issues. The recent changes section shows a config_changed event related to the CRM API token, which could be the cause of the authentication issues.",
+      "tool": "runbook_search"
+    },
+    "input_tokens": 4785,
+    "output_tokens": 152
+  }
+}

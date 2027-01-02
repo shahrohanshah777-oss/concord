@@ -1,0 +1,20 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "prompt": "guardrail_check@v1",
+  "provider": "groq",
+  "response": {
+    "content": {
+      "findings": [
+        {
+          "characteristic": "disability",
+          "explanation": "The statement suggests that only buyers without disabilities can live there, which is discriminatory.",
+          "field": null,
+          "kind": "fair_housing",
+          "quote": "Best for active, healthy buyers who can handle the hillside stairs every day."
+        }
+      ]
+    },
+    "input_tokens": 813,
+    "output_tokens": 166
+  }
+}

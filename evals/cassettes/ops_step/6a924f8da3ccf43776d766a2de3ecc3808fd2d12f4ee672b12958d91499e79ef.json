@@ -1,0 +1,16 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {
+        "text": "wp-admin photo uploads"
+      },
+      "thought": "The DLQ is empty, no failed attempts were made in the last hour, and no backlog or circuit breakers are open. The webhooks are all received within the last hour. Since no DLQ entries or failed attempts were found, the issue might be related to a specific deal or a recent change. I will check the recent changes and the audit logs to see if there are any relevant entries.",
+      "tool": "audit_log_search"
+    },
+    "input_tokens": 1425,
+    "output_tokens": 115
+  }
+}

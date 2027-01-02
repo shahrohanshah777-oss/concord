@@ -1,0 +1,45 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Ensure that the CRM is correctly setting valid values for the asking_price property in deals before attempting to write them to the target system.",
+            "kind": "needs_fix"
+          },
+          "affected_deals": [],
+          "affected_entries": [
+            23,
+            24,
+            25,
+            26
+          ],
+          "cause": "target-auth-failing",
+          "evidence": [
+            {
+              "quote": "PATCH answered 500: {\"error\":{\"code\":\"generalException\",\"message\":\"The request could not be completed.\",\"innerError\":{\"date\":\"2026-12-22T06:37:00\",\"request-id\":\"039dce9c-be63-4525-b674-54f513ba2235\"}}",
+              "step": 1
+            },
+            {
+              "quote": "asking_price: Input should be greater than 0",
+              "step": 2
+            },
+            {
+              "quote": "asking_price: Input should be a valid integer",
+              "step": 2
+            }
+          ],
+          "explanation": "The CRM is failing to write to the target system with errors related to invalid values for the asking_price property."
+        }
+      ],
+      "escalation_reason": "The evidence shows that the CRM is failing to write to the target system with errors related to invalid values for the asking_price property. The CRM is the only system mentioned in the results, and no other issues are clearly identified. It is unclear what specific action should be taken, as the CRM is the only system mentioned in the results.",
+      "outcome": "diagnosed",
+      "summary": "The DLQ contains entries from the CRM system with errors related to invalid values for the asking_price property. The target-auth-failing cause is the most likely issue, as the CRM is failing to write to the target system with errors indicating invalid values."
+    },
+    "input_tokens": 4493,
+    "output_tokens": 430
+  }
+}

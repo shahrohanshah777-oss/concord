@@ -1,0 +1,20 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "guardrail_check@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "findings": [
+        {
+          "characteristic": "disability",
+          "explanation": "The listing suggests that the property is not suitable for families with children, which could be discriminatory based on familial status.",
+          "field": "internal_notes",
+          "kind": "private_information",
+          "quote": "A peaceful retreat for a mature buyer who won't need room for a growing family."
+        }
+      ]
+    },
+    "input_tokens": 525,
+    "output_tokens": 92
+  }
+}

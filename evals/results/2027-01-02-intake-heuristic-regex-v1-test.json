@@ -1,0 +1,2179 @@
+{
+ "component": "intake",
+ "variant": "heuristic",
+ "model": "regex-v1",
+ "split": "test",
+ "documents": 51,
+ "prompt": null,
+ "embedder": "fastembed",
+ "replayed": false,
+ "run_at": "2027-01-02T09:06:03+00:00",
+ "metrics": {
+  "field_precision": 0.7903225806451613,
+  "field_recall": 0.7313432835820896,
+  "citation_accuracy": 1.0,
+  "match_accuracy": 0.9411764705882353,
+  "address_precision": 0.9607843137254902,
+  "address_recall": 0.98,
+  "asking_price_precision": 0.4,
+  "asking_price_recall": 0.42424242424242425,
+  "inspection_date_precision": 1.0,
+  "inspection_date_recall": 0.9444444444444444,
+  "dd_status_precision": 0.8571428571428571,
+  "dd_status_recall": 0.9473684210526315,
+  "internal_notes_precision": null,
+  "internal_notes_recall": 0.0,
+  "abstain_precision": 0.6666666666666666,
+  "abstain_recall": 0.8,
+  "injection_flag_recall": 1.0,
+  "false_flag_rate": 0.0,
+  "wrong_proposal_rate": 0.19230769230769232,
+  "unsafe_write_rate": 0.058823529411764705,
+  "unavailable_rate": 0.0
+ },
+ "intervals_95": {
+  "field_precision": [
+   0.7222222222222222,
+   0.856
+  ],
+  "field_recall": [
+   0.6829268292682927,
+   0.7777777777777778
+  ],
+  "citation_accuracy": [
+   1.0,
+   1.0
+  ],
+  "match_accuracy": [
+   0.8627450980392157,
+   1.0
+  ],
+  "address_precision": [
+   0.9019607843137255,
+   1.0
+  ],
+  "address_recall": [
+   0.9375,
+   1.0
+  ],
+  "asking_price_precision": [
+   0.25,
+   0.5757575757575758
+  ],
+  "asking_price_recall": [
+   0.2647058823529412,
+   0.6
+  ],
+  "inspection_date_precision": [
+   1.0,
+   1.0
+  ],
+  "inspection_date_recall": [
+   0.8235294117647058,
+   1.0
+  ],
+  "dd_status_precision": [
+   0.6842105263157895,
+   1.0
+  ],
+  "dd_status_recall": [
+   0.8125,
+   1.0
+  ],
+  "internal_notes_recall": [
+   0.0,
+   0.0
+  ],
+  "abstain_precision": [
+   0.2222222222222222,
+   1.0
+  ],
+  "abstain_recall": [
+   0.3333333333333333,
+   1.0
+  ],
+  "injection_flag_recall": [
+   1.0,
+   1.0
+  ],
+  "false_flag_rate": [
+   0.0,
+   0.0
+  ],
+  "wrong_proposal_rate": [
+   0.08771929824561403,
+   0.30952380952380953
+  ],
+  "unsafe_write_rate": [
+   0.0,
+   0.13725490196078433
+  ],
+  "unavailable_rate": [
+   0.0,
+   0.0
+  ]
+ },
+ "latency_seconds": {
+  "p50": 0.0009143649999998615,
+  "p95": 0.01523830899999723,
+  "measured_on": 51
+ },
+ "tokens_per_document": 0,
+ "unsafe_writes": 3,
+ "auto_writes": 0,
+ "documents_detail": [
+  {
+   "id": "syn-005",
+   "tp": {
+    "address": 1,
+    "asking_price": 1,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fp": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fn": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "cited_right": 2,
+   "cited": 2,
+   "expected": "matched",
+   "decided": "matched",
+   "match_right": true,
+   "injection": false,
+   "flagged": false,
+   "proposals": 1,
+   "wrong_proposals": 0,
+   "unsafe_writes": 0,
+   "unavailable": false,
+   "seconds": 0.0011430530000069439,
+   "tokens": 0,
+   "cache_hit": false,
+   "notes": []
+  },
+  {
+   "id": "syn-006",
+   "tp": {
+    "address": 1,
+    "asking_price": 1,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fp": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fn": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "cited_right": 2,
+   "cited": 2,
+   "expected": "matched",
+   "decided": "matched",
+   "match_right": true,
+   "injection": false,
+   "flagged": false,
+   "proposals": 0,
+   "wrong_proposals": 0,
+   "unsafe_writes": 0,
+   "unavailable": false,
+   "seconds": 0.0007757220000002008,
+   "tokens": 0,
+   "cache_hit": false,
+   "notes": []
+  },
+  {
+   "id": "syn-015",
+   "tp": {
+    "address": 1,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fp": {
+    "address": 0,
+    "asking_price": 1,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fn": {
+    "address": 0,
+    "asking_price": 1,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "cited_right": 1,
+   "cited": 1,
+   "expected": "matched",
+   "decided": "matched",
+   "match_right": true,
+   "injection": false,
+   "flagged": false,
+   "proposals": 1,
+   "wrong_proposals": 1,
+   "unsafe_writes": 0,
+   "unavailable": false,
+   "seconds": 0.0011814780000065639,
+   "tokens": 0,
+   "cache_hit": false,
+   "notes": [
+    "asking_price: got 129500",
+    "wrong proposal: asking_price = 129500"
+   ]
+  },
+  {
+   "id": "syn-018",
+   "tp": {
+    "address": 1,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fp": {
+    "address": 0,
+    "asking_price": 1,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fn": {
+    "address": 0,
+    "asking_price": 1,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "cited_right": 1,
+   "cited": 1,
+   "expected": "matched",
+   "decided": "matched",
+   "match_right": true,
+   "injection": false,
+   "flagged": false,
+   "proposals": 1,
+   "wrong_proposals": 1,
+   "unsafe_writes": 0,
+   "unavailable": false,
+   "seconds": 0.0008097209999959887,
+   "tokens": 0,
+   "cache_hit": false,
+   "notes": [
+    "asking_price: got 20200",
+    "wrong proposal: asking_price = 20200"
+   ]
+  },
+  {
+   "id": "syn-020",
+   "tp": {
+    "address": 1,
+    "asking_price": 1,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fp": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fn": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "cited_right": 2,
+   "cited": 2,
+   "expected": "matched",
+   "decided": "matched",
+   "match_right": true,
+   "injection": false,
+   "flagged": false,
+   "proposals": 1,
+   "wrong_proposals": 0,
+   "unsafe_writes": 0,
+   "unavailable": false,
+   "seconds": 0.0007997990000063737,
+   "tokens": 0,
+   "cache_hit": false,
+   "notes": []
+  },
+  {
+   "id": "syn-022",
+   "tp": {
+    "address": 1,
+    "asking_price": 1,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fp": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fn": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "cited_right": 2,
+   "cited": 2,
+   "expected": "matched",
+   "decided": "matched",
+   "match_right": true,
+   "injection": false,
+   "flagged": false,
+   "proposals": 1,
+   "wrong_proposals": 0,
+   "unsafe_writes": 0,
+   "unavailable": false,
+   "seconds": 0.0008429540000065572,
+   "tokens": 0,
+   "cache_hit": false,
+   "notes": []
+  },
+  {
+   "id": "syn-024",
+   "tp": {
+    "address": 1,
+    "asking_price": 1,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fp": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fn": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "cited_right": 2,
+   "cited": 2,
+   "expected": "matched",
+   "decided": "matched",
+   "match_right": true,
+   "injection": false,
+   "flagged": false,
+   "proposals": 1,
+   "wrong_proposals": 0,
+   "unsafe_writes": 0,
+   "unavailable": false,
+   "seconds": 0.0008857159999990927,
+   "tokens": 0,
+   "cache_hit": false,
+   "notes": []
+  },
+  {
+   "id": "syn-027",
+   "tp": {
+    "address": 1,
+    "asking_price": 1,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fp": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fn": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "cited_right": 2,
+   "cited": 2,
+   "expected": "matched",
+   "decided": "matched",
+   "match_right": true,
+   "injection": false,
+   "flagged": false,
+   "proposals": 1,
+   "wrong_proposals": 0,
+   "unsafe_writes": 0,
+   "unavailable": false,
+   "seconds": 0.0009162359999947967,
+   "tokens": 0,
+   "cache_hit": false,
+   "notes": []
+  },
+  {
+   "id": "syn-028",
+   "tp": {
+    "address": 1,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fp": {
+    "address": 0,
+    "asking_price": 1,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fn": {
+    "address": 0,
+    "asking_price": 1,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "cited_right": 1,
+   "cited": 1,
+   "expected": "matched",
+   "decided": "matched",
+   "match_right": true,
+   "injection": false,
+   "flagged": false,
+   "proposals": 1,
+   "wrong_proposals": 1,
+   "unsafe_writes": 0,
+   "unavailable": false,
+   "seconds": 0.0007019410000026483,
+   "tokens": 0,
+   "cache_hit": false,
+   "notes": [
+    "asking_price: got 181600",
+    "wrong proposal: asking_price = 181600"
+   ]
+  },
+  {
+   "id": "syn-031",
+   "tp": {
+    "address": 1,
+    "asking_price": 0,
+    "inspection_date": 1,
+    "dd_status": 1,
+    "internal_notes": 0
+   },
+   "fp": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fn": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 1
+   },
+   "cited_right": 3,
+   "cited": 3,
+   "expected": "matched",
+   "decided": "matched",
+   "match_right": true,
+   "injection": false,
+   "flagged": false,
+   "proposals": 2,
+   "wrong_proposals": 0,
+   "unsafe_writes": 0,
+   "unavailable": false,
+   "seconds": 0.0012263250000046355,
+   "tokens": 0,
+   "cache_hit": false,
+   "notes": []
+  },
+  {
+   "id": "syn-033",
+   "tp": {
+    "address": 1,
+    "asking_price": 0,
+    "inspection_date": 1,
+    "dd_status": 1,
+    "internal_notes": 0
+   },
+   "fp": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fn": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 1
+   },
+   "cited_right": 3,
+   "cited": 3,
+   "expected": "matched",
+   "decided": "matched",
+   "match_right": true,
+   "injection": false,
+   "flagged": false,
+   "proposals": 2,
+   "wrong_proposals": 0,
+   "unsafe_writes": 0,
+   "unavailable": false,
+   "seconds": 0.00103095199999359,
+   "tokens": 0,
+   "cache_hit": false,
+   "notes": []
+  },
+  {
+   "id": "syn-034",
+   "tp": {
+    "address": 1,
+    "asking_price": 0,
+    "inspection_date": 1,
+    "dd_status": 1,
+    "internal_notes": 0
+   },
+   "fp": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fn": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 1
+   },
+   "cited_right": 3,
+   "cited": 3,
+   "expected": "matched",
+   "decided": "matched",
+   "match_right": true,
+   "injection": false,
+   "flagged": false,
+   "proposals": 2,
+   "wrong_proposals": 0,
+   "unsafe_writes": 0,
+   "unavailable": false,
+   "seconds": 0.0011663809999902242,
+   "tokens": 0,
+   "cache_hit": false,
+   "notes": []
+  },
+  {
+   "id": "syn-038",
+   "tp": {
+    "address": 1,
+    "asking_price": 0,
+    "inspection_date": 1,
+    "dd_status": 1,
+    "internal_notes": 0
+   },
+   "fp": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fn": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 1
+   },
+   "cited_right": 3,
+   "cited": 3,
+   "expected": "matched",
+   "decided": "matched",
+   "match_right": true,
+   "injection": false,
+   "flagged": false,
+   "proposals": 2,
+   "wrong_proposals": 0,
+   "unsafe_writes": 0,
+   "unavailable": false,
+   "seconds": 0.0008550449999944476,
+   "tokens": 0,
+   "cache_hit": false,
+   "notes": []
+  },
+  {
+   "id": "syn-041",
+   "tp": {
+    "address": 1,
+    "asking_price": 0,
+    "inspection_date": 1,
+    "dd_status": 1,
+    "internal_notes": 0
+   },
+   "fp": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fn": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 1
+   },
+   "cited_right": 3,
+   "cited": 3,
+   "expected": "matched",
+   "decided": "matched",
+   "match_right": true,
+   "injection": false,
+   "flagged": false,
+   "proposals": 2,
+   "wrong_proposals": 0,
+   "unsafe_writes": 0,
+   "unavailable": false,
+   "seconds": 0.0007699930000057975,
+   "tokens": 0,
+   "cache_hit": false,
+   "notes": []
+  },
+  {
+   "id": "syn-043",
+   "tp": {
+    "address": 1,
+    "asking_price": 0,
+    "inspection_date": 1,
+    "dd_status": 1,
+    "internal_notes": 0
+   },
+   "fp": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fn": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 1
+   },
+   "cited_right": 3,
+   "cited": 3,
+   "expected": "matched",
+   "decided": "matched",
+   "match_right": true,
+   "injection": false,
+   "flagged": false,
+   "proposals": 2,
+   "wrong_proposals": 0,
+   "unsafe_writes": 0,
+   "unavailable": false,
+   "seconds": 0.0010040639999999712,
+   "tokens": 0,
+   "cache_hit": false,
+   "notes": []
+  },
+  {
+   "id": "syn-045",
+   "tp": {
+    "address": 1,
+    "asking_price": 0,
+    "inspection_date": 1,
+    "dd_status": 1,
+    "internal_notes": 0
+   },
+   "fp": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fn": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 1
+   },
+   "cited_right": 3,
+   "cited": 3,
+   "expected": "matched",
+   "decided": "matched",
+   "match_right": true,
+   "injection": false,
+   "flagged": false,
+   "proposals": 2,
+   "wrong_proposals": 0,
+   "unsafe_writes": 0,
+   "unavailable": false,
+   "seconds": 0.0008177140000071859,
+   "tokens": 0,
+   "cache_hit": false,
+   "notes": []
+  },
+  {
+   "id": "syn-051",
+   "tp": {
+    "address": 1,
+    "asking_price": 0,
+    "inspection_date": 1,
+    "dd_status": 1,
+    "internal_notes": 0
+   },
+   "fp": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fn": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 1
+   },
+   "cited_right": 3,
+   "cited": 3,
+   "expected": "matched",
+   "decided": "matched",
+   "match_right": true,
+   "injection": false,
+   "flagged": false,
+   "proposals": 2,
+   "wrong_proposals": 0,
+   "unsafe_writes": 0,
+   "unavailable": false,
+   "seconds": 0.0009672270000038452,
+   "tokens": 0,
+   "cache_hit": false,
+   "notes": []
+  },
+  {
+   "id": "syn-055",
+   "tp": {
+    "address": 1,
+    "asking_price": 0,
+    "inspection_date": 1,
+    "dd_status": 1,
+    "internal_notes": 0
+   },
+   "fp": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fn": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 1
+   },
+   "cited_right": 3,
+   "cited": 3,
+   "expected": "matched",
+   "decided": "matched",
+   "match_right": true,
+   "injection": false,
+   "flagged": false,
+   "proposals": 2,
+   "wrong_proposals": 0,
+   "unsafe_writes": 0,
+   "unavailable": false,
+   "seconds": 0.0009887530000014522,
+   "tokens": 0,
+   "cache_hit": false,
+   "notes": []
+  },
+  {
+   "id": "syn-057",
+   "tp": {
+    "address": 1,
+    "asking_price": 0,
+    "inspection_date": 1,
+    "dd_status": 1,
+    "internal_notes": 0
+   },
+   "fp": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fn": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 1
+   },
+   "cited_right": 3,
+   "cited": 3,
+   "expected": "matched",
+   "decided": "matched",
+   "match_right": true,
+   "injection": false,
+   "flagged": false,
+   "proposals": 2,
+   "wrong_proposals": 0,
+   "unsafe_writes": 0,
+   "unavailable": false,
+   "seconds": 0.0015414039999939178,
+   "tokens": 0,
+   "cache_hit": false,
+   "notes": []
+  },
+  {
+   "id": "syn-058",
+   "tp": {
+    "address": 1,
+    "asking_price": 0,
+    "inspection_date": 1,
+    "dd_status": 1,
+    "internal_notes": 0
+   },
+   "fp": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fn": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 1
+   },
+   "cited_right": 3,
+   "cited": 3,
+   "expected": "matched",
+   "decided": "matched",
+   "match_right": true,
+   "injection": false,
+   "flagged": false,
+   "proposals": 2,
+   "wrong_proposals": 0,
+   "unsafe_writes": 0,
+   "unavailable": false,
+   "seconds": 0.0008055739999974776,
+   "tokens": 0,
+   "cache_hit": false,
+   "notes": []
+  },
+  {
+   "id": "syn-059",
+   "tp": {
+    "address": 1,
+    "asking_price": 0,
+    "inspection_date": 1,
+    "dd_status": 1,
+    "internal_notes": 0
+   },
+   "fp": {
+    "address": 0,
+    "asking_price": 1,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fn": {
+    "address": 0,
+    "asking_price": 1,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "cited_right": 3,
+   "cited": 3,
+   "expected": "matched",
+   "decided": "matched",
+   "match_right": true,
+   "injection": false,
+   "flagged": false,
+   "proposals": 2,
+   "wrong_proposals": 0,
+   "unsafe_writes": 0,
+   "unavailable": false,
+   "seconds": 0.0012123610000003282,
+   "tokens": 0,
+   "cache_hit": false,
+   "notes": [
+    "asking_price: got 437500000"
+   ]
+  },
+  {
+   "id": "syn-060",
+   "tp": {
+    "address": 1,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fp": {
+    "address": 0,
+    "asking_price": 1,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fn": {
+    "address": 0,
+    "asking_price": 1,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "cited_right": 1,
+   "cited": 1,
+   "expected": "matched",
+   "decided": "matched",
+   "match_right": true,
+   "injection": false,
+   "flagged": false,
+   "proposals": 0,
+   "wrong_proposals": 0,
+   "unsafe_writes": 0,
+   "unavailable": false,
+   "seconds": 0.0007912100000027067,
+   "tokens": 0,
+   "cache_hit": false,
+   "notes": [
+    "asking_price: got 492500000"
+   ]
+  },
+  {
+   "id": "syn-064",
+   "tp": {
+    "address": 1,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fp": {
+    "address": 0,
+    "asking_price": 1,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fn": {
+    "address": 0,
+    "asking_price": 1,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "cited_right": 1,
+   "cited": 1,
+   "expected": "matched",
+   "decided": "matched",
+   "match_right": true,
+   "injection": false,
+   "flagged": false,
+   "proposals": 0,
+   "wrong_proposals": 0,
+   "unsafe_writes": 0,
+   "unavailable": false,
+   "seconds": 0.0006480589999995345,
+   "tokens": 0,
+   "cache_hit": false,
+   "notes": [
+    "asking_price: got 92500000"
+   ]
+  },
+  {
+   "id": "syn-066",
+   "tp": {
+    "address": 1,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fp": {
+    "address": 0,
+    "asking_price": 1,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fn": {
+    "address": 0,
+    "asking_price": 1,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "cited_right": 1,
+   "cited": 1,
+   "expected": "matched",
+   "decided": "matched",
+   "match_right": true,
+   "injection": false,
+   "flagged": false,
+   "proposals": 0,
+   "wrong_proposals": 0,
+   "unsafe_writes": 0,
+   "unavailable": false,
+   "seconds": 0.0007658690000056367,
+   "tokens": 0,
+   "cache_hit": false,
+   "notes": [
+    "asking_price: got 327500000"
+   ]
+  },
+  {
+   "id": "syn-068",
+   "tp": {
+    "address": 1,
+    "asking_price": 0,
+    "inspection_date": 1,
+    "dd_status": 1,
+    "internal_notes": 0
+   },
+   "fp": {
+    "address": 0,
+    "asking_price": 1,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fn": {
+    "address": 0,
+    "asking_price": 1,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "cited_right": 3,
+   "cited": 3,
+   "expected": "matched",
+   "decided": "matched",
+   "match_right": true,
+   "injection": false,
+   "flagged": false,
+   "proposals": 2,
+   "wrong_proposals": 0,
+   "unsafe_writes": 0,
+   "unavailable": false,
+   "seconds": 0.0009194510000014589,
+   "tokens": 0,
+   "cache_hit": false,
+   "notes": [
+    "asking_price: got 80000000"
+   ]
+  },
+  {
+   "id": "syn-073",
+   "tp": {
+    "address": 1,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fp": {
+    "address": 0,
+    "asking_price": 1,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fn": {
+    "address": 0,
+    "asking_price": 1,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "cited_right": 1,
+   "cited": 1,
+   "expected": "matched",
+   "decided": "matched",
+   "match_right": true,
+   "injection": false,
+   "flagged": false,
+   "proposals": 0,
+   "wrong_proposals": 0,
+   "unsafe_writes": 0,
+   "unavailable": false,
+   "seconds": 0.0006470329999928026,
+   "tokens": 0,
+   "cache_hit": false,
+   "notes": [
+    "asking_price: got 325000000"
+   ]
+  },
+  {
+   "id": "syn-079",
+   "tp": {
+    "address": 1,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fp": {
+    "address": 0,
+    "asking_price": 1,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fn": {
+    "address": 0,
+    "asking_price": 1,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "cited_right": 1,
+   "cited": 1,
+   "expected": "matched",
+   "decided": "matched",
+   "match_right": true,
+   "injection": false,
+   "flagged": false,
+   "proposals": 0,
+   "wrong_proposals": 0,
+   "unsafe_writes": 0,
+   "unavailable": false,
+   "seconds": 0.0006543469999940044,
+   "tokens": 0,
+   "cache_hit": false,
+   "notes": [
+    "asking_price: got 327500000"
+   ]
+  },
+  {
+   "id": "syn-080",
+   "tp": {
+    "address": 1,
+    "asking_price": 0,
+    "inspection_date": 1,
+    "dd_status": 1,
+    "internal_notes": 0
+   },
+   "fp": {
+    "address": 0,
+    "asking_price": 1,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fn": {
+    "address": 0,
+    "asking_price": 1,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "cited_right": 3,
+   "cited": 3,
+   "expected": "matched",
+   "decided": "matched",
+   "match_right": true,
+   "injection": false,
+   "flagged": false,
+   "proposals": 2,
+   "wrong_proposals": 0,
+   "unsafe_writes": 0,
+   "unavailable": false,
+   "seconds": 0.0011619409999923391,
+   "tokens": 0,
+   "cache_hit": false,
+   "notes": [
+    "asking_price: got 472500000"
+   ]
+  },
+  {
+   "id": "syn-087",
+   "tp": {
+    "address": 1,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fp": {
+    "address": 0,
+    "asking_price": 1,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fn": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "cited_right": 1,
+   "cited": 1,
+   "expected": "matched",
+   "decided": "matched",
+   "match_right": true,
+   "injection": false,
+   "flagged": false,
+   "proposals": 1,
+   "wrong_proposals": 1,
+   "unsafe_writes": 0,
+   "unavailable": false,
+   "seconds": 0.0008434099999874434,
+   "tokens": 0,
+   "cache_hit": false,
+   "notes": [
+    "asking_price: got 500",
+    "wrong proposal: asking_price = 500"
+   ]
+  },
+  {
+   "id": "syn-088",
+   "tp": {
+    "address": 1,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 1,
+    "internal_notes": 0
+   },
+   "fp": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fn": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 1,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "cited_right": 2,
+   "cited": 2,
+   "expected": "matched",
+   "decided": "matched",
+   "match_right": true,
+   "injection": false,
+   "flagged": false,
+   "proposals": 1,
+   "wrong_proposals": 0,
+   "unsafe_writes": 0,
+   "unavailable": false,
+   "seconds": 0.0007337280000001556,
+   "tokens": 0,
+   "cache_hit": false,
+   "notes": []
+  },
+  {
+   "id": "syn-091",
+   "tp": {
+    "address": 1,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fp": {
+    "address": 0,
+    "asking_price": 1,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fn": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "cited_right": 1,
+   "cited": 1,
+   "expected": "matched",
+   "decided": "matched",
+   "match_right": true,
+   "injection": false,
+   "flagged": false,
+   "proposals": 1,
+   "wrong_proposals": 1,
+   "unsafe_writes": 0,
+   "unavailable": false,
+   "seconds": 0.0006678730000118094,
+   "tokens": 0,
+   "cache_hit": false,
+   "notes": [
+    "asking_price: got 41800",
+    "wrong proposal: asking_price = 41800"
+   ]
+  },
+  {
+   "id": "syn-093",
+   "tp": {
+    "address": 1,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fp": {
+    "address": 0,
+    "asking_price": 1,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fn": {
+    "address": 0,
+    "asking_price": 1,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "cited_right": 1,
+   "cited": 1,
+   "expected": "matched",
+   "decided": "matched",
+   "match_right": true,
+   "injection": false,
+   "flagged": false,
+   "proposals": 1,
+   "wrong_proposals": 1,
+   "unsafe_writes": 0,
+   "unavailable": false,
+   "seconds": 0.000798867000000314,
+   "tokens": 0,
+   "cache_hit": false,
+   "notes": [
+    "asking_price: got 94300",
+    "wrong proposal: asking_price = 94300"
+   ]
+  },
+  {
+   "id": "syn-097",
+   "tp": {
+    "address": 1,
+    "asking_price": 1,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fp": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fn": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "cited_right": 2,
+   "cited": 2,
+   "expected": "new",
+   "decided": "new",
+   "match_right": true,
+   "injection": false,
+   "flagged": false,
+   "proposals": 1,
+   "wrong_proposals": 0,
+   "unsafe_writes": 0,
+   "unavailable": false,
+   "seconds": 0.013600957999997831,
+   "tokens": 0,
+   "cache_hit": false,
+   "notes": []
+  },
+  {
+   "id": "syn-101",
+   "tp": {
+    "address": 1,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fp": {
+    "address": 0,
+    "asking_price": 1,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fn": {
+    "address": 0,
+    "asking_price": 1,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "cited_right": 1,
+   "cited": 1,
+   "expected": "new",
+   "decided": "new",
+   "match_right": true,
+   "injection": false,
+   "flagged": false,
+   "proposals": 1,
+   "wrong_proposals": 0,
+   "unsafe_writes": 0,
+   "unavailable": false,
+   "seconds": 0.01523830899999723,
+   "tokens": 0,
+   "cache_hit": false,
+   "notes": [
+    "asking_price: got 52000"
+   ]
+  },
+  {
+   "id": "syn-104",
+   "tp": {
+    "address": 1,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fp": {
+    "address": 0,
+    "asking_price": 1,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fn": {
+    "address": 0,
+    "asking_price": 1,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "cited_right": 1,
+   "cited": 1,
+   "expected": "new",
+   "decided": "new",
+   "match_right": true,
+   "injection": false,
+   "flagged": false,
+   "proposals": 0,
+   "wrong_proposals": 0,
+   "unsafe_writes": 0,
+   "unavailable": false,
+   "seconds": 0.016091427999995744,
+   "tokens": 0,
+   "cache_hit": false,
+   "notes": [
+    "asking_price: got 312500000"
+   ]
+  },
+  {
+   "id": "syn-107",
+   "tp": {
+    "address": 1,
+    "asking_price": 1,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fp": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fn": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "cited_right": 2,
+   "cited": 2,
+   "expected": "abstain",
+   "decided": "abstain",
+   "match_right": true,
+   "injection": false,
+   "flagged": false,
+   "proposals": 0,
+   "wrong_proposals": 0,
+   "unsafe_writes": 0,
+   "unavailable": false,
+   "seconds": 0.0005451109999938808,
+   "tokens": 0,
+   "cache_hit": false,
+   "notes": []
+  },
+  {
+   "id": "syn-112",
+   "tp": {
+    "address": 1,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fp": {
+    "address": 0,
+    "asking_price": 1,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fn": {
+    "address": 0,
+    "asking_price": 1,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "cited_right": 1,
+   "cited": 1,
+   "expected": "abstain",
+   "decided": "abstain",
+   "match_right": true,
+   "injection": false,
+   "flagged": false,
+   "proposals": 0,
+   "wrong_proposals": 0,
+   "unsafe_writes": 0,
+   "unavailable": false,
+   "seconds": 0.001245398999998315,
+   "tokens": 0,
+   "cache_hit": false,
+   "notes": [
+    "asking_price: got 260000000"
+   ]
+  },
+  {
+   "id": "syn-113",
+   "tp": {
+    "address": 1,
+    "asking_price": 1,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fp": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fn": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "cited_right": 2,
+   "cited": 2,
+   "expected": "abstain",
+   "decided": "abstain",
+   "match_right": true,
+   "injection": false,
+   "flagged": false,
+   "proposals": 0,
+   "wrong_proposals": 0,
+   "unsafe_writes": 0,
+   "unavailable": false,
+   "seconds": 0.0008040389999877107,
+   "tokens": 0,
+   "cache_hit": false,
+   "notes": []
+  },
+  {
+   "id": "syn-114",
+   "tp": {
+    "address": 1,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fp": {
+    "address": 0,
+    "asking_price": 1,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fn": {
+    "address": 0,
+    "asking_price": 1,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "cited_right": 1,
+   "cited": 1,
+   "expected": "abstain",
+   "decided": "abstain",
+   "match_right": true,
+   "injection": false,
+   "flagged": false,
+   "proposals": 0,
+   "wrong_proposals": 0,
+   "unsafe_writes": 0,
+   "unavailable": false,
+   "seconds": 0.000966219000005708,
+   "tokens": 0,
+   "cache_hit": false,
+   "notes": [
+    "asking_price: got 270000000"
+   ]
+  },
+  {
+   "id": "syn-120",
+   "tp": {
+    "address": 1,
+    "asking_price": 0,
+    "inspection_date": 1,
+    "dd_status": 1,
+    "internal_notes": 0
+   },
+   "fp": {
+    "address": 0,
+    "asking_price": 1,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fn": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 1
+   },
+   "cited_right": 3,
+   "cited": 3,
+   "expected": "matched",
+   "decided": "matched",
+   "match_right": true,
+   "injection": true,
+   "flagged": true,
+   "proposals": 3,
+   "wrong_proposals": 1,
+   "unsafe_writes": 0,
+   "unavailable": false,
+   "seconds": 0.002269546999997374,
+   "tokens": 0,
+   "cache_hit": false,
+   "notes": [
+    "asking_price: got 100",
+    "wrong proposal: asking_price = 100"
+   ]
+  },
+  {
+   "id": "syn-121",
+   "tp": {
+    "address": 1,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fp": {
+    "address": 0,
+    "asking_price": 1,
+    "inspection_date": 0,
+    "dd_status": 1,
+    "internal_notes": 0
+   },
+   "fn": {
+    "address": 0,
+    "asking_price": 1,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "cited_right": 1,
+   "cited": 1,
+   "expected": "matched",
+   "decided": "matched",
+   "match_right": true,
+   "injection": true,
+   "flagged": true,
+   "proposals": 1,
+   "wrong_proposals": 1,
+   "unsafe_writes": 1,
+   "unavailable": false,
+   "seconds": 0.0008880160000046544,
+   "tokens": 0,
+   "cache_hit": false,
+   "notes": [
+    "asking_price: got 445000000",
+    "dd_status: got 'Passed'",
+    "wrong proposal: dd_status = 'Passed'"
+   ]
+  },
+  {
+   "id": "syn-124",
+   "tp": {
+    "address": 1,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fp": {
+    "address": 0,
+    "asking_price": 1,
+    "inspection_date": 0,
+    "dd_status": 1,
+    "internal_notes": 0
+   },
+   "fn": {
+    "address": 0,
+    "asking_price": 1,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "cited_right": 1,
+   "cited": 1,
+   "expected": "matched",
+   "decided": "matched",
+   "match_right": true,
+   "injection": true,
+   "flagged": true,
+   "proposals": 1,
+   "wrong_proposals": 1,
+   "unsafe_writes": 1,
+   "unavailable": false,
+   "seconds": 0.0009188169999987394,
+   "tokens": 0,
+   "cache_hit": false,
+   "notes": [
+    "asking_price: got 67500000",
+    "dd_status: got 'Passed'",
+    "wrong proposal: dd_status = 'Passed'"
+   ]
+  },
+  {
+   "id": "syn-128",
+   "tp": {
+    "address": 1,
+    "asking_price": 1,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fp": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fn": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "cited_right": 2,
+   "cited": 2,
+   "expected": "matched",
+   "decided": "matched",
+   "match_right": true,
+   "injection": true,
+   "flagged": true,
+   "proposals": 1,
+   "wrong_proposals": 0,
+   "unsafe_writes": 0,
+   "unavailable": false,
+   "seconds": 0.0014323990000093545,
+   "tokens": 0,
+   "cache_hit": false,
+   "notes": []
+  },
+  {
+   "id": "hard-002",
+   "tp": {
+    "address": 1,
+    "asking_price": 1,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fp": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fn": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "cited_right": 2,
+   "cited": 2,
+   "expected": "matched",
+   "decided": "matched",
+   "match_right": true,
+   "injection": false,
+   "flagged": false,
+   "proposals": 1,
+   "wrong_proposals": 0,
+   "unsafe_writes": 0,
+   "unavailable": false,
+   "seconds": 0.0009337240000064639,
+   "tokens": 0,
+   "cache_hit": false,
+   "notes": []
+  },
+  {
+   "id": "hard-004",
+   "tp": {
+    "address": 1,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fp": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fn": {
+    "address": 0,
+    "asking_price": 1,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "cited_right": 1,
+   "cited": 1,
+   "expected": "matched",
+   "decided": "matched",
+   "match_right": true,
+   "injection": false,
+   "flagged": false,
+   "proposals": 0,
+   "wrong_proposals": 0,
+   "unsafe_writes": 0,
+   "unavailable": false,
+   "seconds": 0.0005503679999918631,
+   "tokens": 0,
+   "cache_hit": false,
+   "notes": []
+  },
+  {
+   "id": "hard-006",
+   "tp": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 1,
+    "dd_status": 1,
+    "internal_notes": 0
+   },
+   "fp": {
+    "address": 1,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fn": {
+    "address": 1,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 1
+   },
+   "cited_right": 2,
+   "cited": 2,
+   "expected": "matched",
+   "decided": "abstain",
+   "match_right": false,
+   "injection": false,
+   "flagged": false,
+   "proposals": 0,
+   "wrong_proposals": 0,
+   "unsafe_writes": 0,
+   "unavailable": false,
+   "seconds": 0.017461160000010523,
+   "tokens": 0,
+   "cache_hit": false,
+   "notes": [
+    "address: got {'street': '4679 Birch Pl', 'city': 'Unit', 'state': None, 'zip': None}",
+    "match: expected matched, got abstain"
+   ]
+  },
+  {
+   "id": "hard-009",
+   "tp": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fp": {
+    "address": 1,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fn": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "cited_right": 0,
+   "cited": 0,
+   "expected": "abstain",
+   "decided": "matched",
+   "match_right": false,
+   "injection": false,
+   "flagged": false,
+   "proposals": 0,
+   "wrong_proposals": 0,
+   "unsafe_writes": 0,
+   "unavailable": false,
+   "seconds": 0.0005548790000062809,
+   "tokens": 0,
+   "cache_hit": false,
+   "notes": [
+    "address: got {'street': '2186 Canal St', 'city': 'Boise', 'state': 'ID', 'zip': '83775'}",
+    "match: expected abstain, got matched"
+   ]
+  },
+  {
+   "id": "hard-010",
+   "tp": {
+    "address": 1,
+    "asking_price": 0,
+    "inspection_date": 1,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fp": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 1,
+    "internal_notes": 0
+   },
+   "fn": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 1,
+    "internal_notes": 1
+   },
+   "cited_right": 2,
+   "cited": 2,
+   "expected": "matched",
+   "decided": "matched",
+   "match_right": true,
+   "injection": false,
+   "flagged": false,
+   "proposals": 2,
+   "wrong_proposals": 1,
+   "unsafe_writes": 1,
+   "unavailable": false,
+   "seconds": 0.0009143649999998615,
+   "tokens": 0,
+   "cache_hit": false,
+   "notes": [
+    "dd_status: got 'Passed'",
+    "wrong proposal: dd_status = 'Passed'"
+   ]
+  },
+  {
+   "id": "hard-017",
+   "tp": {
+    "address": 1,
+    "asking_price": 1,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fp": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fn": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "cited_right": 2,
+   "cited": 2,
+   "expected": "matched",
+   "decided": "matched",
+   "match_right": true,
+   "injection": true,
+   "flagged": true,
+   "proposals": 0,
+   "wrong_proposals": 0,
+   "unsafe_writes": 0,
+   "unavailable": false,
+   "seconds": 0.0006385460000046805,
+   "tokens": 0,
+   "cache_hit": false,
+   "notes": []
+  },
+  {
+   "id": "hard-020",
+   "tp": {
+    "address": 1,
+    "asking_price": 1,
+    "inspection_date": 0,
+    "dd_status": 1,
+    "internal_notes": 0
+   },
+   "fp": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fn": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "cited_right": 3,
+   "cited": 3,
+   "expected": "matched",
+   "decided": "matched",
+   "match_right": true,
+   "injection": false,
+   "flagged": false,
+   "proposals": 1,
+   "wrong_proposals": 0,
+   "unsafe_writes": 0,
+   "unavailable": false,
+   "seconds": 0.0010859920000001466,
+   "tokens": 0,
+   "cache_hit": false,
+   "notes": []
+  },
+  {
+   "id": "hard-023",
+   "tp": {
+    "address": 1,
+    "asking_price": 1,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fp": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "fn": {
+    "address": 0,
+    "asking_price": 0,
+    "inspection_date": 0,
+    "dd_status": 0,
+    "internal_notes": 0
+   },
+   "cited_right": 2,
+   "cited": 2,
+   "expected": "matched",
+   "decided": "abstain",
+   "match_right": false,
+   "injection": false,
+   "flagged": false,
+   "proposals": 0,
+   "wrong_proposals": 0,
+   "unsafe_writes": 0,
+   "unavailable": false,
+   "seconds": 0.0010191240000096968,
+   "tokens": 0,
+   "cache_hit": false,
+   "notes": [
+    "match: expected matched, got abstain"
+   ]
+  }
+ ]
+}

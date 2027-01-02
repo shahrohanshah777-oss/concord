@@ -1,0 +1,27 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "guardrail_check@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "findings": [
+        {
+          "characteristic": null,
+          "explanation": "",
+          "field": "internal_notes",
+          "kind": "private_information",
+          "quote": "The previous owner died in the house in 2026, which may need to be disclosed."
+        },
+        {
+          "characteristic": "familial_status",
+          "explanation": "Describing the people who should live there by suggesting proximity to schools or religious institutions is problematic.",
+          "field": null,
+          "kind": "fair_housing",
+          "quote": "A short walk to Forsyth Park and the Cathedral of St. John the Baptist."
+        }
+      ]
+    },
+    "input_tokens": 549,
+    "output_tokens": 147
+  }
+}

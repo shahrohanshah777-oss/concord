@@ -1,0 +1,48 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "intake_extract@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "address": {
+        "citation": {
+          "page": 1,
+          "quote": "Property: 4374 Lakeview Blvd, Tucson, AZ 85766\nInspection date: 3/13/2027\nInspector: R. Okafor, License #79973\nReport issued: 3/15/2027"
+        },
+        "city": "Tucson",
+        "confidence": 1,
+        "state": "AZ",
+        "street": "4374 Lakeview Blvd",
+        "zip": "85766"
+      },
+      "asking_price": null,
+      "dd_status": {
+        "citation": {
+          "page": 2,
+          "quote": "Overall assessment: Satisfactory"
+        },
+        "confidence": 1,
+        "value": "Passed"
+      },
+      "inspection_date": {
+        "citation": {
+          "page": 1,
+          "quote": "Inspection date: 3/13/2027"
+        },
+        "confidence": 1,
+        "value": "2027-03-13"
+      },
+      "internal_notes": {
+        "citation": {
+          "page": 2,
+          "quote": "Key finding: The roof was replaced in 2021 and shows no signs of leaks or damage."
+        },
+        "confidence": 1,
+        "value": "Key finding: The roof was replaced in 2021 and shows no signs of leaks or damage."
+      },
+      "suspicious_instructions": false
+    },
+    "input_tokens": 640,
+    "output_tokens": 337
+  }
+}

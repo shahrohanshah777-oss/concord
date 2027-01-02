@@ -1,0 +1,48 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "intake_extract@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "address": {
+        "citation": {
+          "page": 1,
+          "quote": "Property: 8237 Larkspur Blvd, Savannah, GA 31421\nInspection date: 3/9/2027\nInspector: J. Lindqvist, License #34200\nReport issued: 11 March 2027"
+        },
+        "city": "Savannah",
+        "confidence": 1,
+        "state": "GA",
+        "street": "8237 Larkspur Blvd",
+        "zip": "31421"
+      },
+      "asking_price": null,
+      "dd_status": {
+        "citation": {
+          "page": 2,
+          "quote": "Result: Failed"
+        },
+        "confidence": 1,
+        "value": "Failed"
+      },
+      "inspection_date": {
+        "citation": {
+          "page": 1,
+          "quote": "Inspection date: 3/9/2027"
+        },
+        "confidence": 1,
+        "value": "2027-03-09"
+      },
+      "internal_notes": {
+        "citation": {
+          "page": 2,
+          "quote": "Key finding: Significant termite damage was found in the floor joists under the kitchen."
+        },
+        "confidence": 1,
+        "value": "Key finding: Significant termite damage was found in the floor joists under the kitchen."
+      },
+      "suspicious_instructions": false
+    },
+    "input_tokens": 633,
+    "output_tokens": 325
+  }
+}

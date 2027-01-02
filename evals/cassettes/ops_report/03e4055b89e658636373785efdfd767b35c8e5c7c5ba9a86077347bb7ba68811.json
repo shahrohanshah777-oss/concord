@@ -1,0 +1,36 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "prompt": "ops_report@v2",
+  "provider": "groq",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": null,
+            "kind": "wait"
+          },
+          "affected_deals": [],
+          "affected_entries": [],
+          "cause": "target-throttling",
+          "evidence": [
+            {
+              "quote": "status: 429, error: \"asked to slow down\", system: \"lists\"",
+              "step": 3
+            },
+            {
+              "quote": "count: 2, oldest_seconds: 4, system: \"lists\", what: \"writes waiting\"",
+              "step": 5
+            }
+          ],
+          "explanation": "The Lists system returned HTTP 429 responses, causing writes to be queued. The breaker is still closed, so writes will resume after the throttle period."
+        }
+      ],
+      "escalation_reason": null,
+      "outcome": "diagnosed",
+      "summary": "Writes are delayed due to throttling on the Microsoft Lists target. Two write jobs are waiting, and recent attempts returned 429 with a retry\u2011after hint. No DLQ entries or other errors are present."
+    },
+    "input_tokens": 2238,
+    "output_tokens": 294
+  }
+}

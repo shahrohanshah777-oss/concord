@@ -1,0 +1,76 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "prompt": "ops_report@v2",
+  "provider": "groq",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": null,
+            "kind": "replay"
+          },
+          "affected_deals": [
+            "e93f1414-c227-49f9-8daa-9fcc13a7a17d"
+          ],
+          "affected_entries": [
+            8
+          ],
+          "cause": "retries-exhausted",
+          "evidence": [
+            {
+              "quote": "\"attempts\": 8, \"error\": \"PATCH answered 500: {\\\"error\\\":{\\\"code\\\":\\\"generalException\\\",\\\"message\\\":\\\"The request could not be completed.\\\"",
+              "step": 1
+            },
+            {
+              "quote": "\"GET answered 500: {\\\"error\\\":{\\\"code\\\":\\\"generalException\\\",\\\"message\\\":\\\"The request could not be completed.\\\"",
+              "step": 2
+            }
+          ],
+          "explanation": "Entry\u202f8 for deal\u202fe93f1414\u2011c227\u201149f9\u20118daa\u20119fcc13a7a17d failed eight times with 500 errors from the Lists system; the Lists breaker is now closed and recent writes succeed, so the entry can be replayed."
+        },
+        {
+          "action": {
+            "fix": "Correct the ZIP code in the CRM record for each affected deal (use a 5\u2011digit ZIP). After fixing, replay or let the system retry the pending writes.",
+            "kind": "needs_fix"
+          },
+          "affected_deals": [
+            "682bb9ab-8068-41ec-a03b-3cedb4368bbc",
+            "a5c30a2d-82cd-41dd-86dc-668b2b109ac1",
+            "e5c174b1-130c-4f41-9037-24bc54bf9932"
+          ],
+          "affected_entries": [
+            9,
+            10,
+            11
+          ],
+          "cause": "source-record-invalid",
+          "evidence": [
+            {
+              "quote": "\"status\": 422, \"system\": \"wordpress\"",
+              "step": 1
+            },
+            {
+              "quote": "\"PUT answered 422: {\\\"code\\\":\\\"concord_error\\\",\\\"message\\\":\\\"Invalid parameter(s): zip must be a 5-digit ZIP code.\\\"}",
+              "step": 3
+            },
+            {
+              "quote": "\"PUT answered 422: {\\\"code\\\":\\\"concord_error\\\",\\\"message\\\":\\\"Invalid parameter(s): zip must be a 5-digit ZIP code.\\\"}",
+              "step": 4
+            },
+            {
+              "quote": "\"status\": 422, \"system\": \"wordpress\"",
+              "step": 5
+            }
+          ],
+          "explanation": "Entries\u202f9\u201111 for three deals were rejected by WordPress with 422 errors stating the ZIP must be a 5\u2011digit code, indicating the source CRM record contains an invalid ZIP value."
+        }
+      ],
+      "escalation_reason": null,
+      "outcome": "diagnosed",
+      "summary": "The dead\u2011letter queue contains four entries. One is a retries\u2011exhausted failure against Microsoft Lists (500 errors after eight attempts). The other three are source\u2011record\u2011invalid failures against WordPress due to an invalid ZIP code (422 errors)."
+    },
+    "input_tokens": 4421,
+    "output_tokens": 960
+  }
+}

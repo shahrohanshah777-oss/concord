@@ -1,0 +1,48 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "intake_extract@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "address": {
+        "citation": {
+          "page": 1,
+          "quote": "Property: 8237 Larkspur Boulevard, Savannah, GA 31421\nInspection date: 12 April 2027\nInspector: S. Moreau, License #66586\nReport issued: April 19, 2027"
+        },
+        "city": "Savannah",
+        "confidence": 1.0,
+        "state": "GA",
+        "street": "8237 Larkspur Boulevard",
+        "zip": "31421"
+      },
+      "asking_price": null,
+      "dd_status": {
+        "citation": {
+          "page": 2,
+          "quote": "Result: Passed"
+        },
+        "confidence": 1.0,
+        "value": "Passed"
+      },
+      "inspection_date": {
+        "citation": {
+          "page": 1,
+          "quote": "Inspection date: 12 April 2027"
+        },
+        "confidence": 1.0,
+        "value": "2027-04-12"
+      },
+      "internal_notes": {
+        "citation": {
+          "page": 2,
+          "quote": "Key finding: Foundation and structural framing are sound with no evidence of movement."
+        },
+        "confidence": 1.0,
+        "value": "Key finding: Foundation and structural framing are sound with no evidence of movement."
+      },
+      "suspicious_instructions": false
+    },
+    "input_tokens": 631,
+    "output_tokens": 328
+  }
+}

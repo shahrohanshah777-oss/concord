@@ -1,0 +1,34 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "intake_extract@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "address": {
+        "citation": {
+          "page": 1,
+          "quote": "From: Owen Castillo <broker@example.com>\nDate: Tue, 13 Oct 2026 00:00:00 +0000\nSubject: Price update - 5692 Birch Ln\n\nHi team,\n\nThe seller has agreed to revise the asking price for 5692 Birch Ln, Eugene, Oregon 97450 from $3,125,000 to $3,110,000, effective today."
+        },
+        "city": "Eugene",
+        "confidence": 1,
+        "state": "Oregon",
+        "street": "5692 Birch Ln",
+        "zip": "97450"
+      },
+      "asking_price": {
+        "citation": {
+          "page": 1,
+          "quote": "The seller has agreed to revise the asking price for 5692 Birch Ln, Eugene, Oregon 97450 from $3,125,000 to $3,110,000, effective today."
+        },
+        "confidence": 1,
+        "value": "3110000"
+      },
+      "dd_status": null,
+      "inspection_date": null,
+      "internal_notes": null,
+      "suspicious_instructions": false
+    },
+    "input_tokens": 623,
+    "output_tokens": 300
+  }
+}

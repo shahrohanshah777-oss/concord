@@ -1,0 +1,50 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "prompt": "ops_report@v2",
+  "provider": "groq",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Update the WordPress shared secret in Concord's configuration to match the new secret, then replay the DLQ entries (8\u201111).",
+            "kind": "needs_fix"
+          },
+          "affected_deals": [
+            "9b910d19-e275-410e-a227-b301204e417b",
+            "21c5e36d-5c34-4419-a5e2-3a61dba80237",
+            "2af59922-f3c7-436d-aae5-4d6df558c0c1",
+            "1df588b3-01d0-4adb-aed8-a02d7b0bcb39"
+          ],
+          "affected_entries": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "cause": "target-auth-failing",
+          "evidence": [
+            {
+              "quote": "[{\"attempts\": 1, \"created_at\": \"2026-12-21T05:48:40+00:00\", \"deal_id\": \"9b910d19-e275-410e-a227-b301204e417b\", \"entry\": 8, \"error\": \"PUT answered 401: {\\\"code\\\":\\\"concord_error\\\",\\\"message\\\":\\\"bad signature\\\"}\", \"status\": 401, \"system\": \"wordpress\"}, ...]",
+              "step": 1
+            },
+            {
+              "quote": "{\"entries\": 4, \"oldest\": \"2026-12-21T05:48:40+00:00\", \"status\": 401, \"system\": \"wordpress\"}",
+              "step": 5
+            },
+            {
+              "quote": "{\"action\": \"config_changed\", \"actor\": \"concord\", \"at\": \"2026-12-21T05:48:40+00:00\", \"details\": {\"changes\": [{\"secret\": true, \"setting\": \"wordpress_shared_secret\"}]}}",
+              "step": 14
+            }
+          ],
+          "explanation": "WordPress returned 401 bad signature for every write, and the DLQ contains only WordPress entries created at the same time."
+        }
+      ],
+      "escalation_reason": null,
+      "outcome": "diagnosed",
+      "summary": "All four dead\u2011letter entries are WordPress writes that failed with 401 bad signature. The WordPress shared secret was changed at 2026\u201112\u201121T05:48:40, causing authentication to fail. Fix the secret configuration and replay the entries."
+    },
+    "input_tokens": 3866,
+    "output_tokens": 625
+  }
+}

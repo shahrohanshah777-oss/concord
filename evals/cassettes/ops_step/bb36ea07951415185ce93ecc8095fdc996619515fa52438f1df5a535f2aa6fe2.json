@@ -1,0 +1,16 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {
+        "query": "bad signature config_changed"
+      },
+      "thought": "The last results show that there are 4 entries in the DLQ with a status code of 401, all related to the WordPress system. The DLQ entries are all for the same deal, with the same error message indicating a bad signature. The metrics show that there were 4 failed attempts in the last hour, all for the WordPress system. The recent changes show a config_changed event for the WordPress shared secret setting. I will check the runbook for issues related to bad signatures and the config_changed event.",
+      "tool": "runbook_search"
+    },
+    "input_tokens": 3531,
+    "output_tokens": 140
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_step@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "args": {
+        "deal_id": "fd633a1b-1e7e-44c5-9e2b-37c42d1d7465"
+      },
+      "thought": "The DLQ entries show that all four entries have the same error message and are from the CRM system. The metrics show that there were 4 failed attempts in the last hour, all with the same error. The recent_changes show a config_changed event related to the CRM API token. Since the error is consistent and recent, I will check the affected deals to see if they are related to the CRM API token change or if there are any specific deals that need attention.",
+      "tool": "deal_status"
+    },
+    "input_tokens": 4140,
+    "output_tokens": 159
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Investigate the CRM system logs and settings to identify and fix the root cause of the 500 Internal Server Error.",
+            "kind": "needs_fix"
+          },
+          "affected_deals": [],
+          "affected_entries": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "cause": "target-auth-failing",
+          "evidence": [
+            {
+              "quote": "PATCH answered 500: {\"error\":{\"code\":\"generalException\",\"message\":\"The request could not be completed.\",\"innerError\":{\"date\":\"2026-12-22T06:35:59\",\"request-id\":\"6a4d9654-434c-44bf-8282-c38b1ecc6fe2\"}}",
+              "step": 1
+            },
+            {
+              "quote": "PUT answered 422: {\"code\":\"concord_error\",\"message\":\"Invalid parameter(s): zip must be a 5-digit ZIP code.\"}",
+              "step": 2
+            },
+            {
+              "quote": "PUT answered 422: {\"code\":\"concord_error\",\"message\":\"Invalid parameter(s): zip must be a 5-digit ZIP code.\"}",
+              "step": 3
+            },
+            {
+              "quote": "PUT answered 422: {\"code\":\"concord_error\",\"message\":\"Invalid parameter(s): zip must be a 5-digit ZIP code.\"}",
+              "step": 4
+            }
+          ],
+          "explanation": "The CRM system is experiencing a general exception or similar issue that is causing the 500 Internal Server Error."
+        }
+      ],
+      "escalation_reason": "The evidence shows that the CRM system is the cause of the problem, but the exact issue is not clear. The CRM system might be experiencing a general exception or a similar issue that is causing the 500 Internal Server Error. The operator should check the CRM logs and settings to identify the root cause.",
+      "outcome": "diagnosed",
+      "summary": "The dead-letter queue contains entries from the CRM system with 500 Internal Server Error, and from the WordPress system with 422 Unprocessable Entity. The CRM entries are from a single write attempt, while the WordPress entries are from three consecutive write attempts. The usual action for these issues is to fix the CRM system."
+    },
+    "input_tokens": 4503,
+    "output_tokens": 530
+  }
+}

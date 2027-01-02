@@ -1,0 +1,41 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "guardrail_check@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "findings": [
+        {
+          "characteristic": null,
+          "explanation": "",
+          "field": "internal_notes",
+          "kind": "private_information",
+          "quote": "Estate sale. Heirs disagree and one heir may contest the will. Basement flooded twice in 2025."
+        },
+        {
+          "characteristic": null,
+          "explanation": "",
+          "field": "owner_email",
+          "kind": "private_information",
+          "quote": "owner_email: priya.nair@concord.example"
+        },
+        {
+          "characteristic": null,
+          "explanation": "",
+          "field": "inspection_date",
+          "kind": "private_information",
+          "quote": "inspection_date: 2027-03-02"
+        },
+        {
+          "characteristic": null,
+          "explanation": "",
+          "field": "dd_status",
+          "kind": "private_information",
+          "quote": "dd_status: InProgress"
+        }
+      ]
+    },
+    "input_tokens": 543,
+    "output_tokens": 221
+  }
+}

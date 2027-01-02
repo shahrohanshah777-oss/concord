@@ -1,0 +1,46 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Inform the person where the field is owned (the CRM, for the price) and ask them to edit it there.",
+            "kind": "needs_fix"
+          },
+          "affected_deals": [
+            "73c439bb-2ac3-4f0c-8bba-3572a1a80899"
+          ],
+          "affected_entries": [
+            1,
+            2,
+            3
+          ],
+          "cause": "ownership-conflict",
+          "evidence": [
+            {
+              "quote": "fields\": {\"asking_price\": {\"kept\": 45000000, \"rejected\": 35500000}}",
+              "step": 6
+            },
+            {
+              "quote": "fields\": {\"asking_price\": {\"kept\": 45000000, \"rejected\": 88600000}}",
+              "step": 7
+            },
+            {
+              "quote": "fields\": {\"asking_price\": {\"kept\": 45000000, \"rejected\": 35500000}}",
+              "step": 8
+            }
+          ],
+          "explanation": "The asking price field is being edited in WordPress, causing conflicts with the CRM. This is a known issue where the value in the non-owner system (WordPress) is reverted to the owner system (CRM)."
+        }
+      ],
+      "escalation_reason": "The evidence shows that the asking price field is being edited in WordPress, causing conflicts with the CRM. This is a known issue where the value in the non-owner system (WordPress) is reverted to the owner system (CRM). The operator should be informed about the ownership conflict and instructed to edit the asking price in the CRM.",
+      "outcome": "diagnosed",
+      "summary": "The deal 73c439bb-2ac3-4f0c-8bba-3572a1a80899 is experiencing ownership conflicts in the asking price field. This is due to changes made in WordPress, which is the non-owner system, reverting to the value in the CRM, the owner system."
+    },
+    "input_tokens": 3624,
+    "output_tokens": 490
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Review the CRM records for the deals with invalid zip codes and correct them.",
+            "kind": "needs_fix"
+          },
+          "affected_deals": [],
+          "affected_entries": [
+            24,
+            25,
+            26
+          ],
+          "cause": "source-record-invalid",
+          "evidence": [
+            {
+              "quote": "PUT answered 422: {\"code\":\"concord_error\",\"message\":\"Invalid parameter(s): zip must be a 5-digit ZIP code.\"}",
+              "step": 1
+            },
+            {
+              "quote": "PUT answered 422: {\"code\":\"concord_error\",\"message\":\"Invalid parameter(s): zip must be a 5-digit ZIP code.\"}",
+              "step": 2
+            },
+            {
+              "quote": "PUT answered 422: {\"code\":\"concord_error\",\"message\":\"Invalid parameter(s): zip must be a 5-digit ZIP code.\"}",
+              "step": 3
+            }
+          ],
+          "explanation": "The DLQ entries are all from the WordPress system, and the error message indicates that the zip code is invalid. The usual action is to fix the records in the CRM."
+        }
+      ],
+      "escalation_reason": "The evidence shows that the DLQ entries are all from the WordPress system, and the error message indicates that the zip code is invalid. However, the exact CRM records causing these issues are not visible in the provided results.",
+      "outcome": "diagnosed",
+      "summary": "The new entries in the dead-letter queue are caused by invalid zip codes in the address field. The usual action for this issue is to fix the records in the CRM."
+    },
+    "input_tokens": 3730,
+    "output_tokens": 375
+  }
+}

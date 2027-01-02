@@ -1,0 +1,76 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "prompt": "ops_report@v2",
+  "provider": "groq",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Correct the asking_price values in the CRM (ensure >0 and integer) and re\u2011trigger the sync.",
+            "kind": "needs_fix"
+          },
+          "affected_deals": [
+            "a64d15ed-681f-4bb3-b603-28069f2389b3",
+            "e83e0bc8-74c5-4115-b394-63d1bf742131",
+            "5806058d-44e5-469f-9558-f761d06f7608"
+          ],
+          "affected_entries": [
+            24,
+            25,
+            26
+          ],
+          "cause": "source-record-invalid",
+          "evidence": [
+            {
+              "quote": "error: \"asking_price: Input should be greater than 0\"",
+              "step": 3
+            },
+            {
+              "quote": "error: \"asking_price: Input should be a valid integer\"",
+              "step": 4
+            },
+            {
+              "quote": "\"asking_price\": \"450000.555\"",
+              "step": 4
+            }
+          ],
+          "explanation": "CRM sync jobs failed because the asking_price field is either zero or not a valid integer, causing validation errors."
+        },
+        {
+          "action": {
+            "fix": null,
+            "kind": "replay"
+          },
+          "affected_deals": [
+            "3c6f287d-5335-44b2-85ca-ef0b72cb978b"
+          ],
+          "affected_entries": [
+            23
+          ],
+          "cause": "retries-exhausted",
+          "evidence": [
+            {
+              "quote": "\"entry\": 23, \"error\": \"PATCH answered 500: {\\\"error\\\":{\\\"code\\\":\\\"generalException\\\"",
+              "step": 1
+            },
+            {
+              "quote": "GET answered 500: {\"error\":{\"code\":\"generalException\"",
+              "step": 2
+            },
+            {
+              "quote": "\"entries\": 1, \"oldest\": \"2026-12-22T06:37:00+00:00\", \"status\": 500, \"system\": \"lists\"",
+              "step": 5
+            }
+          ],
+          "explanation": "A Lists write has failed eight times with 500 generalException errors, after which it was moved to the DLQ."
+        }
+      ],
+      "escalation_reason": null,
+      "outcome": "diagnosed",
+      "summary": "The DLQ contains three records from the CRM with invalid asking_price values and one record from Microsoft Lists that has exhausted its retry attempts after repeated 500 errors. Fix the CRM data and consider replaying the Lists entry once the service is stable."
+    },
+    "input_tokens": 4404,
+    "output_tokens": 762
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "The photo uploads in wp-admin are likely working as designed. The operator should check the CRM and WordPress integration logs for any errors or issues related to the photo uploads.",
+            "kind": "none"
+          },
+          "affected_deals": [],
+          "affected_entries": [],
+          "cause": "transient-errors",
+          "evidence": [
+            {
+              "quote": "{",
+              "step": 4
+            },
+            {
+              "quote": "{",
+              "step": 5
+            },
+            {
+              "quote": "{",
+              "step": 6
+            },
+            {
+              "quote": "{",
+              "step": 7
+            },
+            {
+              "quote": "{",
+              "step": 8
+            },
+            {
+              "quote": "{",
+              "step": 9
+            },
+            {
+              "quote": "{",
+              "step": 10
+            },
+            {
+              "quote": "{",
+              "step": 11
+            },
+            {
+              "quote": "{",
+              "step": 12
+            },
+            {
+              "quote": "}",
+              "step": 13
+            },
+            {
+              "quote": "No audit records match the search for wp-admin photo uploads.",
+              "step": 12
+            },
+            {
+              "quote": "No audit records match the search for wp-admin photo uploads failed.",
+              "step": 13
+            }
+          ],
+          "explanation": "The DLQ is empty, indicating no failed writes to the CRM or WordPress systems. The metrics show no backlog or failed attempts, suggesting that the writes are being processed successfully."
+        }
+      ],
+      "escalation_reason": "It is unclear what is causing the photo uploads to fail in wp-admin. The results show no evidence of any problems related to the question. The operator should check the CRM and WordPress integration logs for any errors or issues.",
+      "outcome": "diagnosed",
+      "summary": "The DLQ is empty and there are no relevant metrics or audit logs indicating any issues with the photo uploads in wp-admin."
+    },
+    "input_tokens": 1785,
+    "output_tokens": 419
+  }
+}

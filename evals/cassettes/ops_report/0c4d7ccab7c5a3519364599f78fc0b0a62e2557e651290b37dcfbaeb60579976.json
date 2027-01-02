@@ -1,0 +1,56 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "No specific action is needed as the system is functioning as designed.",
+            "kind": "none"
+          },
+          "affected_deals": [],
+          "affected_entries": [],
+          "cause": "transient-errors",
+          "evidence": [
+            {
+              "quote": "Retry-After: 30",
+              "step": 3
+            },
+            {
+              "quote": "count: 42, system: 'crm', what: 'job done'",
+              "step": 4
+            },
+            {
+              "quote": "count: 36, system: 'lists', what: 'job done'",
+              "step": 4
+            },
+            {
+              "quote": "count: 20, system: 'wordpress', what: 'job done'",
+              "step": 4
+            },
+            {
+              "quote": "count: 11, system: 'crm', what: 'write delivered'",
+              "step": 4
+            },
+            {
+              "quote": "count: 18, system: 'lists', what: 'write delivered'",
+              "step": 4
+            },
+            {
+              "quote": "count: 20, system: 'wordpress', what: 'write delivered'",
+              "step": 4
+            }
+          ],
+          "explanation": "The DLQ is empty, indicating no stuck writes are currently being processed. The metrics show that all writes are being delivered successfully, with no writes waiting in the outbox or being throttled."
+        }
+      ],
+      "escalation_reason": "The results show no evidence of any issues related to the problem. The operator should check if there are any recent changes to the systems or if there are any other potential causes not covered by the provided data.",
+      "outcome": "diagnosed",
+      "summary": "The DLQ is empty and no metrics indicate any issues with writes. The CRM, Lists, and WordPress systems are all functioning as expected."
+    },
+    "input_tokens": 1922,
+    "output_tokens": 434
+  }
+}

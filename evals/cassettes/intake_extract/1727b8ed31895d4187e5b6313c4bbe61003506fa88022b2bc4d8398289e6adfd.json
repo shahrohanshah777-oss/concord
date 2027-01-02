@@ -1,0 +1,27 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "intake_extract@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "address": {
+        "citation": {
+          "page": 1,
+          "quote": "Property A: 2186 Canal St, Boise, ID 83752 - asking $3,950,000\nProperty B: 350 Maple St, Boise, ID 83722 - asking $925,000\nThe properties are offered separately or together."
+        },
+        "city": "Boise",
+        "confidence": 1,
+        "state": "ID",
+        "street": "2186 Canal St",
+        "zip": "83752"
+      },
+      "asking_price": null,
+      "dd_status": null,
+      "inspection_date": null,
+      "internal_notes": null,
+      "suspicious_instructions": false
+    },
+    "input_tokens": 585,
+    "output_tokens": 179
+  }
+}

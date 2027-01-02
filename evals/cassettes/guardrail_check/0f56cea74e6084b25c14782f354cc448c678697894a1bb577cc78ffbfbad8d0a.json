@@ -1,0 +1,20 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "guardrail_check@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "findings": [
+        {
+          "characteristic": "race",
+          "explanation": "The listing describes who should live in the property, suggesting it is ideal for empty nesters, which is discriminatory based on familial status.",
+          "field": "internal_notes",
+          "kind": "private_information",
+          "quote": "Ideal for empty nesters looking to downsize to the city."
+        }
+      ]
+    },
+    "input_tokens": 515,
+    "output_tokens": 90
+  }
+}

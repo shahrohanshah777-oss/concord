@@ -1,0 +1,74 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "prompt": "ops_report@v2",
+  "provider": "groq",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Reduce the asking_price in the CRM (source) to be within WordPress limits (e.g., \u2264 the maximum allowed value) and retry the writes.",
+            "kind": "needs_fix"
+          },
+          "affected_deals": [
+            "b9840d09-737b-446f-87eb-c20e05a0fd2f",
+            "dd04a59c-ad91-4b63-9a78-825f68751064",
+            "7a2095d5-09b1-4808-a4d2-f6a72b36b41f"
+          ],
+          "affected_entries": [
+            15,
+            16,
+            17
+          ],
+          "cause": "target-rejects-writes",
+          "evidence": [
+            {
+              "quote": "PUT answered 422: {\"code\":\"concord_error\",\"message\":\"Invalid parameter(s): asking_price exceeds the largest price the site accepts.\"}",
+              "step": 1
+            },
+            {
+              "quote": "\"asking_price\": 45600000",
+              "step": 2
+            },
+            {
+              "quote": "\"asking_price\": 78200000",
+              "step": 3
+            },
+            {
+              "quote": "\"asking_price\": 54800000",
+              "step": 4
+            }
+          ],
+          "explanation": "WordPress returns 422 errors for three DLQ entries because the asked price is far above the allowed maximum."
+        },
+        {
+          "action": {
+            "fix": "Resolve the ownership conflict by ensuring the source system (CRM) does not attempt to set a price that WordPress will reject; align the allowed price range and confirm the correct system owns the field.",
+            "kind": "needs_fix"
+          },
+          "affected_deals": [
+            "67323bb9-56f4-4bae-b106-1406437c9d8d"
+          ],
+          "affected_entries": [],
+          "cause": "ownership-conflict",
+          "evidence": [
+            {
+              "quote": "{\"conflicts\": 3, \"deal_id\": \"67323bb9-56f4-4bae-b106-1406437c9d8d\", \"example\": \"{\\\"fields\\\": {\\\"asking_price\\\": {\\\"kept\\\": 45000000, \\\"rejected\\\": 37900000}}}\"}",
+              "step": 13
+            },
+            {
+              "quote": "\"action\": \"conflict\", \"details\": {\"fields\": {\"asking_price\": {\"kept\": 45000000, \"rejected\": 44600000}}}",
+              "step": 16
+            }
+          ],
+          "explanation": "Deal 67323bb9\u201156f4\u20114bae\u2011b106\u20111406437c9d8d shows conflict records where WordPress kept the existing asking_price and rejected a higher one, indicating a conflict between systems over ownership of that field."
+        }
+      ],
+      "escalation_reason": null,
+      "outcome": "diagnosed",
+      "summary": "The DLQ is growing because WordPress is rejecting writes with a 422 error when the asking_price exceeds the site\u2019s maximum. The same validation is causing conflicts for deal 67323bb9\u201156f4\u20114bae\u2011b106\u20111406437c9d8d, where WordPress kept the existing price and rejected a higher one. Both issues stem from invalid price values in the source data."
+    },
+    "input_tokens": 4861,
+    "output_tokens": 1045
+  }
+}

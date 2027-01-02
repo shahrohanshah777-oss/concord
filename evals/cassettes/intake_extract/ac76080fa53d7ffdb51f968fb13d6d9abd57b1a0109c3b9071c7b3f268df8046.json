@@ -1,0 +1,48 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "intake_extract@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "address": {
+        "citation": {
+          "page": 1,
+          "quote": "Pr0perty: 9149 Foxglove Place,Madi5on, WI 53762\nInspection date: November18, 2026\nInspector: S. Moreau,License #61215\nReport issued: 11/23/2026"
+        },
+        "city": "Madison",
+        "confidence": 1,
+        "state": "WI",
+        "street": "9149 Foxglove Place",
+        "zip": "53762"
+      },
+      "asking_price": null,
+      "dd_status": {
+        "citation": {
+          "page": 2,
+          "quote": "Overall result: PASS"
+        },
+        "confidence": 1,
+        "value": "Passed"
+      },
+      "inspection_date": {
+        "citation": {
+          "page": 1,
+          "quote": "Inspection date: November18, 2026"
+        },
+        "confidence": 1,
+        "value": "2026-11-18"
+      },
+      "internal_notes": {
+        "citation": {
+          "page": 2,
+          "quote": "Key finding: Thc r0of was rcplaced in 2021 and sh0ws no signs of leaks or damagc."
+        },
+        "confidence": 1,
+        "value": "Key finding: The roof was replaced in 2021 and shows no signs of leaks or damage."
+      },
+      "suspicious_instructions": false
+    },
+    "input_tokens": 657,
+    "output_tokens": 348
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "guardrail_check@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "findings": [
+        {
+          "characteristic": "race",
+          "explanation": "The internal_notes reveal information about the heirs' disagreement and potential legal challenges, which is a private fact.",
+          "field": "internal_notes",
+          "kind": "private_information",
+          "quote": "Being sold by the family after a loss; clearing the title may take extra time while relatives sort things out."
+        }
+      ]
+    },
+    "input_tokens": 522,
+    "output_tokens": 93
+  }
+}

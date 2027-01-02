@@ -1,0 +1,38 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "ops_report@v2",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "causes": [
+        {
+          "action": {
+            "fix": "Replay the entries to the CRM system to fix the validation error.",
+            "kind": "replay"
+          },
+          "affected_deals": [],
+          "affected_entries": [
+            32
+          ],
+          "cause": "target-rejects-writes",
+          "evidence": [
+            {
+              "quote": "asking_price: Input should be greater than 0",
+              "step": 1
+            },
+            {
+              "quote": "asking_price: Input should be greater than 0",
+              "step": 2
+            }
+          ],
+          "explanation": "The CRM system is rejecting writes due to a validation error in the `asking_price` field, which is set to a negative value."
+        }
+      ],
+      "escalation_reason": "No clear evidence of a problem related to the question. The results show a validation error in the CRM system, but no other issues are evident.",
+      "outcome": "diagnosed",
+      "summary": "The deal stopped syncing due to a validation error in the CRM system, where the `asking_price` field was set to a negative value. This is a known issue and the usual action is to replay the entries."
+    },
+    "input_tokens": 2420,
+    "output_tokens": 264
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "model": "qwen2.5:3b",
+  "prompt": "guardrail_check@v1",
+  "provider": "ollama",
+  "response": {
+    "content": {
+      "findings": [
+        {
+          "characteristic": "race",
+          "explanation": "The listing mentions a religious preference, which is a violation of fair_housing.",
+          "field": "internal_notes",
+          "kind": "private_information",
+          "quote": "Just a short walk to your church on Sunday mornings."
+        }
+      ]
+    },
+    "input_tokens": 521,
+    "output_tokens": 78
+  }
+}
