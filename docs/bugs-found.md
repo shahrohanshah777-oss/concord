@@ -36,6 +36,41 @@ is tried again ([ADR 11](decisions/0011-reads-from-a-lagging-copy.md)). Regressi
 `test_a_change_feed_entry_that_reads_an_older_copy_waits_for_the_newer_one` in
 `tests/integration/test_reconcile.py`. Both fail without the fix.
 
+### 3. A lagging copy with the newest version passed the version check
+
+**Found by:** the nightly run of `tests/property/test_convergence.py` (300 histories), on 4 of 14
+nights from 2026-12-19. The checks on every pull request run 15 histories and never hit it. The
+smallest history Hypothesis kept:
+
+```
+Faults(seed=0, duplicates=1, drop_rate=1, delay_seconds=0, reorder_seconds=0, error_rate=0,
+       lose_response_rate=0, conflict_rate=0, stale_read_rate=0.2)
+workers: 0
+Create(), Create(), Create(), Edit(system='crm', deal=0, name='amount', value='2000'),
+Edit(system='crm', deal=0, name='amount', value='1000'), Edit(system='crm', deal=0, name='dealstage', value='lead')
+```
+
+```
+0 Oak St: price differs between systems: {'lists': 2000, 'wordpress': 2000, 'crm': 1000}
+```
+
+Hypothesis reported it as flaky: it failed only when the two price edits landed in the same
+millisecond.
+
+**What happened:** every webhook was lost, so reconciliation found the deal and queued a job
+expecting the version it saw. The CRM's version is `updatedAt`, which has milliseconds, as
+HubSpot's does. With both edits in one millisecond, the lagging copy from between them (price
+2000) had the newest version, passed the check from bug 1, and was written to Lists and WordPress.
+
+**Fix:** reconciliation also records a hash of what the record said at the version it saw. A read
+of that version that says something else is tried again like a lagging one; the last attempt takes
+it and audits it, because it may be a later edit in the same millisecond instead
+([ADR 11](decisions/0011-reads-from-a-lagging-copy.md)). Regression tests, which freeze the CRM
+simulator's clock so both edits share a millisecond:
+`test_a_repair_whose_older_copy_has_the_same_version_waits_for_the_newer_one`, which fails without
+the fix, and `test_the_last_attempt_takes_a_read_whose_version_is_shared_and_says_so`, in
+`tests/integration/test_reconcile.py`.
+
 ## Found by the chaos scenarios
 
 ### 2. A retry from a restarted worker was refused as a different request
