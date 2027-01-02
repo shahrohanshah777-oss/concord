@@ -2,6 +2,7 @@
 
 import asyncio
 import json
+import logging
 import sys
 from collections.abc import Awaitable, Callable
 from functools import partial
@@ -216,13 +217,25 @@ def proposals_reject(
 def ask(
     question: Annotated[str, typer.Argument(help="Such as: why is the DLQ growing?")],
     by: By,
+    verbose: Annotated[
+        bool, typer.Option("--verbose", "-v", help="Also log every model call and retry.")
+    ] = False,
 ) -> None:
     """Ask the ops agent. It only reads; replaying or discarding needs your confirmation."""
     settings = AiSettings()
     if not settings.llm_enabled:
         typer.echo(UNAVAILABLE + " (LLM_ENABLED is false)")
         raise typer.Exit(1)
-    structlog.configure(logger_factory=lambda *_: structlog.PrintLogger(sys.stderr))
+    # The model calls are traced in Postgres either way; on the terminal, only problems by default.
+    structlog.configure(
+        wrapper_class=structlog.make_filtering_bound_logger(
+            logging.INFO if verbose else logging.WARNING
+        ),
+        logger_factory=lambda *_: structlog.PrintLogger(sys.stderr),
+    )
+    typer.echo(
+        "Investigating: this reads the DLQ, metrics and runbook, then asks a model.", err=True
+    )
     try:
         found = _with_database(partial(_investigate, settings, question))
     except LlmUnavailableError as error:

@@ -72,7 +72,8 @@ async def edit_prices(stack: Stack, ids: list[str]) -> None:
     ]
     response = await stack.crm.post("/_chaos/human-edits", json={"edits": edits})
     response.raise_for_status()
-    stack.say(f"  edited the asking price of {len(ids)} deals in the CRM")
+    deals = "1 deal" if len(ids) == 1 else f"{len(ids)} deals"
+    stack.say(f"  edited the asking price of {deals} in the CRM")
 
 
 async def quiet(stack: Stack, within: float = 120) -> bool:
