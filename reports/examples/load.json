@@ -1,0 +1,222 @@
+{
+  "started_at": "2026-12-27T07:06:12+00:00",
+  "faults": "none",
+  "machine": {
+    "cpu": "AMD Ryzen 5 7530U with Radeon Graphics",
+    "cpus_available": 4,
+    "memory_gib": 5.8,
+    "system": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39"
+  },
+  "seconds_per_rate": 60,
+  "deals": 50,
+  "end_to_end": [
+    {
+      "offered_edits_per_second": 2,
+      "edits": 120,
+      "webhooks": 120,
+      "synced": 120,
+      "not_synced": 0,
+      "synced_per_second": 1.98,
+      "drain_seconds_after_load": 0.0,
+      "lag_seconds": {
+        "p50": 0.38,
+        "p95": 0.5,
+        "p99": 0.53,
+        "max": 0.56
+      },
+      "lag_seconds_by_target": {
+        "lists": {
+          "p50": 0.28,
+          "p95": 0.44,
+          "p99": 0.49,
+          "max": 0.49
+        },
+        "wordpress": {
+          "p50": 0.38,
+          "p95": 0.5,
+          "p99": 0.53,
+          "max": 0.56
+        }
+      }
+    },
+    {
+      "offered_edits_per_second": 4,
+      "edits": 240,
+      "webhooks": 239,
+      "synced": 239,
+      "not_synced": 0,
+      "synced_per_second": 3.93,
+      "drain_seconds_after_load": 1.0,
+      "lag_seconds": {
+        "p50": 0.5,
+        "p95": 0.72,
+        "p99": 0.81,
+        "max": 1.01
+      },
+      "lag_seconds_by_target": {
+        "lists": {
+          "p50": 0.44,
+          "p95": 0.65,
+          "p99": 0.78,
+          "max": 0.95
+        },
+        "wordpress": {
+          "p50": 0.5,
+          "p95": 0.72,
+          "p99": 0.81,
+          "max": 1.01
+        }
+      }
+    },
+    {
+      "offered_edits_per_second": 6,
+      "edits": 360,
+      "webhooks": 360,
+      "synced": 360,
+      "not_synced": 0,
+      "synced_per_second": 5.91,
+      "drain_seconds_after_load": 10.0,
+      "lag_seconds": {
+        "p50": 6.32,
+        "p95": 14.69,
+        "p99": 17.24,
+        "max": 19.31
+      },
+      "lag_seconds_by_target": {
+        "lists": {
+          "p50": 6.27,
+          "p95": 14.35,
+          "p99": 17.13,
+          "max": 19.31
+        },
+        "wordpress": {
+          "p50": 5.65,
+          "p95": 13.41,
+          "p99": 16.31,
+          "max": 17.19
+        }
+      }
+    },
+    {
+      "offered_edits_per_second": 8,
+      "edits": 480,
+      "webhooks": 478,
+      "synced": 478,
+      "not_synced": 0,
+      "synced_per_second": 7.87,
+      "drain_seconds_after_load": 23.1,
+      "lag_seconds": {
+        "p50": 15.46,
+        "p95": 39.86,
+        "p99": 49.86,
+        "max": 55.95
+      },
+      "lag_seconds_by_target": {
+        "lists": {
+          "p50": 15.42,
+          "p95": 39.86,
+          "p99": 49.86,
+          "max": 55.84
+        },
+        "wordpress": {
+          "p50": 13.65,
+          "p95": 38.91,
+          "p99": 49.09,
+          "max": 55.95
+        }
+      }
+    },
+    {
+      "offered_edits_per_second": 10,
+      "edits": 600,
+      "webhooks": 600,
+      "synced": 381,
+      "not_synced": 219,
+      "synced_per_second": 6.27,
+      "drain_seconds_after_load": 900,
+      "lag_seconds": {
+        "p50": 11.96,
+        "p95": 435.62,
+        "p99": 803.45,
+        "max": 835.43
+      },
+      "lag_seconds_by_target": {
+        "lists": {
+          "p50": 11.67,
+          "p95": 409.62,
+          "p99": 803.45,
+          "max": 835.43
+        },
+        "wordpress": {
+          "p50": 19.13,
+          "p95": 426.1,
+          "p99": 463.62,
+          "max": 514.43
+        }
+      }
+    }
+  ],
+  "ingress": [
+    {
+      "offered_webhooks_per_second": 100,
+      "stored_per_second": 100.7,
+      "failures": 0,
+      "answer_ms": {
+        "p50": 257.5,
+        "p95": 476.2,
+        "p99": 495.6
+      },
+      "locust": {
+        "requests": 5996,
+        "failures": 0,
+        "requests_per_second": 100.7,
+        "response_ms": {
+          "p50": 340.0,
+          "p95": 480.0,
+          "p99": 560.0
+        }
+      }
+    },
+    {
+      "offered_webhooks_per_second": 200,
+      "stored_per_second": 200.1,
+      "failures": 0,
+      "answer_ms": {
+        "p50": 378.5,
+        "p95": 898.3,
+        "p99": 980.6
+      },
+      "locust": {
+        "requests": 11983,
+        "failures": 0,
+        "requests_per_second": 200.1,
+        "response_ms": {
+          "p50": 460.0,
+          "p95": 770.0,
+          "p99": 890.0
+        }
+      }
+    },
+    {
+      "offered_webhooks_per_second": 400,
+      "stored_per_second": 304.2,
+      "failures": 1698,
+      "answer_ms": {
+        "p50": 644.8,
+        "p95": 3668.5,
+        "p99": 4733.7
+      },
+      "locust": {
+        "requests": 18277,
+        "failures": 1698,
+        "requests_per_second": 304.2,
+        "response_ms": {
+          "p50": 830.0,
+          "p95": 2500.0,
+          "p99": 2600.0
+        }
+      }
+    }
+  ],
+  "ingress_backlog_drain_seconds": 8.1
+}
