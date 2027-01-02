@@ -636,7 +636,7 @@
       },
       "gridPos": {
         "h": 7,
-        "w": 12,
+        "w": 8,
         "x": 0,
         "y": 23
       },
@@ -686,8 +686,8 @@
       },
       "gridPos": {
         "h": 7,
-        "w": 12,
-        "x": 12,
+        "w": 8,
+        "x": 8,
         "y": 23
       },
       "fieldConfig": {
@@ -726,9 +726,59 @@
       ]
     },
     {
+      "type": "timeseries",
+      "title": "Webhook answer time",
+      "description": "p95 from a webhook reaching the ingress to its answer, checks and storing included.",
+      "id": 14,
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 8,
+        "x": 16,
+        "y": 23
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "custom": {
+            "lineWidth": 1,
+            "fillOpacity": 10,
+            "stacking": {
+              "mode": "none"
+            }
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "histogram_quantile(0.95, sum by (le, source) (rate(concord_webhook_seconds_bucket[1m])))",
+          "legendFormat": "{{source}} p95"
+        }
+      ]
+    },
+    {
       "type": "row",
       "title": "AI layer: optional, and the sync core never waits for it",
-      "id": 14,
+      "id": 15,
       "collapsed": false,
       "gridPos": {
         "h": 1,
@@ -742,7 +792,7 @@
       "type": "timeseries",
       "title": "Model calls",
       "description": "Per second, by provider and outcome: ok, invalid (failed validation), error, unavailable, cached.",
-      "id": 15,
+      "id": 16,
       "datasource": {
         "type": "prometheus",
         "uid": "prometheus"
@@ -801,7 +851,7 @@
       "type": "timeseries",
       "title": "Tokens",
       "description": "Tokens per second, as if they cost money.",
-      "id": 16,
+      "id": 17,
       "datasource": {
         "type": "prometheus",
         "uid": "prometheus"
@@ -851,7 +901,7 @@
       "type": "timeseries",
       "title": "Model latency",
       "description": "p95 time to an answer, including retries, and the listing guardrail's p95 in the publish path.",
-      "id": 17,
+      "id": 18,
       "datasource": {
         "type": "prometheus",
         "uid": "prometheus"
@@ -910,7 +960,7 @@
       "type": "timeseries",
       "title": "Documents read",
       "description": "Intake outcomes, including abstentions, and values dropped before anyone saw them.",
-      "id": 18,
+      "id": 19,
       "datasource": {
         "type": "prometheus",
         "uid": "prometheus"
@@ -969,7 +1019,7 @@
       "type": "timeseries",
       "title": "Proposals decided",
       "description": "Approved and rejected by people. The approval rate is a quality signal over time.",
-      "id": 19,
+      "id": 20,
       "datasource": {
         "type": "prometheus",
         "uid": "prometheus"
@@ -1028,7 +1078,7 @@
       "type": "timeseries",
       "title": "Listing checks",
       "description": "Verdicts on public copy, by outcome and by what decided.",
-      "id": 20,
+      "id": 21,
       "datasource": {
         "type": "prometheus",
         "uid": "prometheus"
