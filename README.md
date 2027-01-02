@@ -1,28 +1,89 @@
 # Concord
 
+[![CI](https://github.com/shahrohanshah777-oss/concord/actions/workflows/ci.yml/badge.svg)](https://github.com/shahrohanshah777-oss/concord/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 Concord keeps one business object, a property deal, consistent across a CRM, Microsoft Lists and
-WordPress. It is built around the ways webhook integrations fail in practice: events that arrive
-twice, out of order, late or not at all, and targets that throttle or go down.
+WordPress. Webhook integrations fail in ordinary ways: events arrive twice, out of order, late or
+not at all, and targets throttle or go down. Concord is built so that all three systems still end
+up with the right values, and a property-based test checks that against an independent oracle. On
+top sit three language-model components (document intake, an ops agent and a listing guardrail)
+that propose and never act alone, each with an eval on a sealed test split. With every model off,
+the sync core works exactly the same.
 
-> **Status: early development.** Deals sync between the CRM simulator, the Microsoft Lists simulator
-> and a real WordPress site, and a nightly reconciliation repairs what the webhooks missed. Three AI
-> components are in: one reads property documents and proposes changes for people to approve, an
-> ops agent investigates incidents and proposes what to do, and a guardrail checks public listing
-> copy before visitors see it. The dashboards and the load test are still to come. Design decisions are recorded in
-> [docs/decisions](docs/decisions).
+```mermaid
+flowchart LR
+    CRM[CRM simulator] -- signed webhooks --> I
+    L[Microsoft Lists simulator] -- notifications --> I
+    WP[WordPress + plugin] -- signed webhooks --> I
+    I[Ingress<br/>verify, dedupe, store] --> Q[(Postgres<br/>inbox, jobs, outbox,<br/>DLQ, audit)]
+    Q --> W[Workers<br/>fetch current record,<br/>plan by ownership]
+    W --> Q
+    Q --> D[Dispatcher<br/>rate limits, breakers,<br/>retries, DLQ]
+    D --> CRM & L & WP
+    R[Nightly reconciler] --> Q
+    AI[AI layer: intake, ops agent,<br/>listing guardrail] -. proposals .-> P[People approve] --> Q
+```
 
-## What the tests show
+## Results
+
+Every number here comes from a script in the repo; the command is next to it.
+
+### Reliability
 
 | Check | Result | Reproduce |
 |---|---|---|
-| Random histories of edits in all three systems, with every fault at once, against an [independent oracle](docs/decisions/0012-convergence-test.md) | 300 histories, 1,582 changes by people, 0 divergences (12 minutes) | `HYPOTHESIS_PROFILE=nightly make test-property` |
-| [Chaos scenarios](docs/chaos-scenarios.md), one test each | 19 of 19 pass, and 4 of 4 with every language model down | `make test-chaos`, or `CHAOS_FULL=1 make test-chaos` for full durations |
-| [Eval gate](evals/gate.py): every gated eval replayed from its recordings, compared with `main` | Runs in CI on every push and pull request | `uv run python -m evals.gate --base origin/main` |
-| Bugs the tests found, with the fixes | [docs/bugs-found.md](docs/bugs-found.md) | |
+| Random histories of edits in all three systems, with every fault at once, against an [independent oracle](docs/decisions/0012-convergence-test.md) | 300 histories, 1,582 changes by people, **0 divergences** (12 minutes) | `HYPOTHESIS_PROFILE=nightly make test-property` |
+| [Chaos scenarios](docs/chaos-scenarios.md), [one test each](tests/chaos/test_scenarios.py) | **19 of 19 pass**, and [4 of 4](tests/chaos/test_degradation.py) with every language model down | `make test-chaos`, or `CHAOS_FULL=1 make test-chaos` for full durations |
+| Duplicate records created | **0**: the oracle checks every history for duplicates and orphans, and scenario 1 delivers one webhook 50 times for one write per target | `make test-property`, `make test-chaos` |
+| Bugs the tests found, with the fixes | **[docs/bugs-found.md](docs/bugs-found.md)** | |
+| [Eval gate](evals/gate.py): every gated eval replayed from its recordings and compared with `main` | Runs in CI on every push and pull request | `uv run python -m evals.gate --base origin/main` |
 
 The tests need the stack: run `make up` first.
 
-### Document intake
+### Load
+
+Measured with `make load` and `make load faults=1` ([how](docs/decisions/0017-load-test.md)): 50
+listed deals, Locust users each changing an asking price in the CRM once a second for 60 seconds per
+rate, and the lag read from Postgres, from receiving the webhook to the later of Lists and WordPress
+confirming the change. On an AMD Ryzen 5 7530U laptop, WSL2 with 4 vCPUs and 5.8 GiB, with the load
+generator on the same machine. Full results: [without faults](reports/examples/load.json),
+[with faults](reports/examples/load-faults.json).
+
+| Edits per second | Lag p50 / p95 / p99, no faults | Lag p50 / p95 / p99, 10% faults | Backlog after the load, no faults / faults |
+|---:|---|---|---|
+| 2 | 0.38 / 0.50 / 0.53 s | 0.42 / 1.59 / 2.74 s | none / 1 s |
+| 4 | 0.50 / 0.72 / 0.81 s | 0.69 / 4.06 / 7.44 s | 1 s / 3 s |
+| 6 | 6.3 / 14.7 / 17.2 s | 10.4 / 20.3 / 27.0 s | 10 s / 5 s |
+| 8 | 15.5 / 39.9 / 49.9 s | 14.1 / 39.7 / 49.4 s | 23 s / 24 s |
+
+Every edit reached both targets, apart from one at 6 edits a second with faults that hadn't when
+the run moved on; catching that kind of gap is what nightly reconciliation is for. Past 4 edits a second, work
+queues and the lag grows with the backlog. The likely ceiling is the CRM's documented rate limit,
+100 requests per 10 seconds, which Concord keeps to: every edit costs at least one read of the deal.
+That is an inference from the numbers, not yet measured.
+
+**At 10 edits a second, the result isn't stable yet.** In two of four runs without faults, a few
+writes to Lists took 12 to 14 minutes to arrive (p99 803 s and 738 s); in the other two p99 was 38 s
+and 86 s, and with faults 100 s. The cause hasn't been found: its shape, a handful of writes arriving
+long after the rest, fits writes backing off repeatedly, and finding it is the next piece of work.
+
+The ingress alone, with the worker stopped, answered signed webhooks in these times (from its own
+`concord_webhook_seconds`):
+
+| Webhooks offered per second | Stored per second | Answer p50 / p99 | Refused: storing took over 2.5 s, so 503 |
+|---:|---:|---|---:|
+| 100 | 100.7 | 258 / 496 ms | 0 |
+| 200 | 200.1 | 379 / 981 ms | 0 |
+| 400 | 304.2 | 645 / 4,734 ms | 1,698 of 18,277 |
+
+The ingress answers 503 rather than queue without bound, and the CRM sends again. These times also
+vary between runs: the same 100 a second took a p50 of 548 ms with 43 refusals in a later run that
+followed the edit rates, with thousands of jobs queued in Postgres.
+
+### AI components
+
+#### Document intake
 
 Property documents become proposed changes, each citing the page and words it came from, checked
 in code, and written only after a person approves them ([how](docs/decisions/0014-document-intake-proposes-people-decide.md)).
@@ -42,7 +103,7 @@ explains the misses. The test split (51 documents) is sealed and hasn't been run
 documents and truth is `7475ba1f8fa3376ec774cb3245830890cc82c1e9dabc9da56bb1611369ddddc8`; check it
 with `uv run python -m evals.datasets.intake.splits --hash`. Groq hasn't been run yet.
 
-### Ops agent
+#### Ops agent
 
 `concord ask "why is the DLQ growing?"` investigates with read-only tools and proposes a replay, a
 discard, a fix or nothing; a replay or discard happens only if the person at the CLI agrees
@@ -72,7 +133,7 @@ solved from what the tools return. The test split (16 incidents, three with seve
 been run. Its SHA-256 is `6df73eacec36e66e4aad476f751fa0a528c28d177e5b05fe8f27452749617813`; check it
 with `uv run python -m evals.datasets.ops.generate --hash`.
 
-### Listing guardrail
+#### Listing guardrail
 
 Marketing's public description of a listing is checked before visitors see it: for leaks of private
 facts (internal notes, due-diligence findings, the inspection date, the owner's email) and for
@@ -136,6 +197,90 @@ records a conflict ([why](docs/decisions/0003-single-writer-ownership.md)).
 | `photo_urls` | WordPress | Microsoft Lists |
 | `published` | Derived from `stage` | WordPress |
 
+## How it stays correct
+
+Each mechanism has code, tests and a short decision record.
+
+- **Postgres is the queue.** A webhook is stored and its job queued in one transaction, so it can't
+  be acknowledged and then lost; workers claim jobs with `FOR UPDATE SKIP LOCKED`
+  ([ADR 1](docs/decisions/0001-postgres-as-the-queue.md)).
+- **Verify, store, then answer.** HMAC signatures with a 5-minute window, Graph's validation
+  handshake and `clientState`, and a unique `(source, event_id)` that drops duplicates on arrival
+  ([ADR 5](docs/decisions/0005-webhook-ingress.md)).
+- **Webhooks are hints.** A job reads the record's current state from its source, so order mostly
+  doesn't matter, and a version check drops anything older than what was applied
+  ([ADR 2](docs/decisions/0002-fetch-then-apply.md), [ADR 11](docs/decisions/0011-reads-from-a-lagging-copy.md)).
+- **One owner per field.** A change made anywhere else is a conflict: the owner's value is written
+  back and the conflict audited ([ADR 3](docs/decisions/0003-single-writer-ownership.md)).
+- **One job per record at a time,** enforced by a unique index; saves to a deal lock its row,
+  and every write carries all the fields Concord writes, so an old retry can't undo a newer write ([ADR 6](docs/decisions/0006-one-writer-per-record.md)).
+- **Echoes are recognised** by comparing a fetched state with what Concord last wrote, so systems
+  don't ping-pong ([ADR 4](docs/decisions/0004-echo-suppression.md)).
+- **A transactional outbox** holds planned writes, saved with the version they answer. Each write
+  is idempotent: an `Idempotency-Key` for WordPress, a lookup by Concord's deal id before any create
+  in the CRM and Lists ([ADR 7](docs/decisions/0007-wordpress-api.md)).
+- **Failures are told apart.** A bad request goes to the dead-letter queue at once; a busy target
+  is waited for (`Retry-After`, token buckets at its documented limits); an outage opens a circuit
+  breaker, and its writes wait instead of burning retries. Retries back off exponentially with full
+  jitter ([ADR 8](docs/decisions/0008-delivery-failures.md)).
+- **Reconciliation** reads all three systems every night and repairs drift through the same
+  outbox, which is what catches webhooks that were lost outright. It refuses to act on a mass
+  disappearance ([ADR 9](docs/decisions/0009-reconciliation.md)).
+- **The Lists subscription** is renewed before it expires, by asking Graph about it rather than
+  remembering it ([ADR 10](docs/decisions/0010-lists-subscription.md)).
+- **Crash safety.** A worker that dies holding a job loses it to another after a visibility
+  timeout; on SIGTERM it hands its job back.
+- **Language models are unreliable dependencies** with timeouts, retries, rate limits, breakers,
+  budgets, a cache and fallback from Groq to a local model to "later". What they produce is a
+  proposal, checked in code against cited text and ownership, and written only after a person
+  approves it ([ADR 13](docs/decisions/0013-language-models-as-unreliable-dependencies.md),
+  [14](docs/decisions/0014-document-intake-proposes-people-decide.md),
+  [15](docs/decisions/0015-the-ops-agent-reads-people-act.md),
+  [16](docs/decisions/0016-the-listing-guardrail-holds-copy-back.md)).
+
+## Limitations, and what would change in production
+
+- **Neither simulator has been compared with the real service.** The contract tests run against
+  the simulators and the real plugin; running them against HubSpot and Graph is Phase 12, not done.
+- **Throughput is a laptop's.** Postgres as the queue is right at this scale and keeps enqueueing
+  transactional. Far beyond it, the queue would move to a managed broker with the outbox kept, and
+  deals would be partitioned across queues so that workers scale out.
+- **One region, one database.** No replication or failover; a Postgres outage pauses sync, which
+  then resumes without loss (chaos scenario 7), but nothing serves while it is down.
+- **Secrets are static.** `make secrets` writes them once to `.env`. Production would keep them in
+  a secret manager, rotate them, and accept two webhook secrets during a rotation.
+- **The AI evals are small.** 16 to 51 cases per split give wide intervals; the numbers say which
+  design is ahead only when the intervals don't overlap. Most intake documents are synthetic.
+- **The fair-housing check is assistive, not legal advice,** and its rules haven't been checked
+  against HUD's text yet.
+- **Approval is a CLI.** A real team would want the proposals queue in a web UI with sign-in, and
+  an audit of who approved what tied to their identity rather than a `--by` name.
+
+## Watching it
+
+`make obs` starts Prometheus and Grafana, with [alert rules](ops/prometheus/alerts.yml) that each
+link to their section of the [runbook](docs/runbook.md), and this dashboard at
+<http://localhost:3000>:
+
+![The Grafana dashboard after a Lists outage](docs/dashboard.png)
+
+`make demo` runs the [terminal demo](ops/demo.sh) in about three minutes once the images are
+built: the CRM sends every webhook five times, Microsoft Lists fails 60% of requests for a minute,
+the ops agent is asked why the DLQ grew, and an offering memo is read into proposals that a person
+approves.
+
+![The terminal demo](docs/demo.gif)
+
+**In this recording the ops agent gets it wrong.** It calls the cause `target-unreachable` and
+proposes waiting, though Lists had already recovered and a replay was the right call. Of four runs
+of the demo on Groq, one proposed the replay, two proposed waiting, and one found Groq's free tier
+out of tokens for the minute and said it was unavailable. The agent doesn't reliably tell a target
+that failed and recovered from one that is still down, and the eval couldn't have shown it: its
+unreachable incidents are all WordPress and its exhausted retries all Lists, so the system named
+gives the answer away. A Lists outage that recovered and a WordPress one that didn't are the next
+incidents to add. Whatever it proposes, nothing is replayed or discarded without
+the `y` typed at the prompt, and the DLQ entry waits for a person either way.
+
 ## Quickstart
 
 You need Docker with Compose, and `make`. Running the tests also needs
@@ -144,9 +289,12 @@ You need Docker with Compose, and `make`. Running the tests also needs
 ```sh
 make secrets   # create .env with random local secrets
 make up        # build and start the stack, then wait until it is healthy
-make seed      # create six sample deals in the CRM
+make demo      # chaos, the ops agent and a document; adds the AI layer and the dashboard
 make down
 ```
+
+The first `make demo` downloads a 2 GB local model. With a free Groq key in `.env` as
+`GROQ_API_KEY`, the AI layer asks Groq first. Without the demo, `make seed` creates six sample deals.
 
 A few seconds after `make seed`, the three deals that are for sale are public at
 <http://localhost:8080/properties/>. To edit their descriptions, log in at
@@ -213,7 +361,7 @@ with it.
 To scan for secrets and lint on every commit, install the hooks with
 `uv run pre-commit install`.
 
-## Idle memory
+## Memory
 
 `make ram` averages 5 samples after a 60-second settle. This is the middle of three fresh starts,
 which were within 4 MiB of each other, on a Ryzen 5 7530U laptop with Docker Engine 29.7 in WSL2. The
@@ -239,6 +387,10 @@ site.
 had unloaded the model: the intake worker uses 359 MiB, most of it the embedding model, and Ollama
 484 MiB. While it answers, Ollama holds `qwen2.5:3b` and uses about 2.6 GiB (`docker stats` during
 the eval). That is one run on a stack that had been up for a while, not the three fresh starts above.
+
+`make obs` adds Grafana (171 MiB) and Prometheus (36 MiB), measured the same way once, on a stack
+that had just run the demo; its other containers read 659 MiB together then, against 544 on a
+fresh start.
 
 ## License
 
