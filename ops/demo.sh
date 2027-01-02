@@ -49,7 +49,11 @@ concord dlq list
 
 step "3. Ask the ops agent why; a replay or discard it proposes needs a yes"
 # The answer to its question, typed by the person watching. `yes` stands in for them here.
-yes y | concord_ai ask "Why is the DLQ growing?" --by demo || true
+# The agent sends about 16,000 tokens in a minute and Groq's free tier allows 8,000, so a person at
+# the terminal waits up to 90 s for Groq instead of falling back to the much slower local model.
+show 'concord ask "Why is the DLQ growing?" --by demo'
+yes y | $compose exec -T -e LLM_PATIENCE_SECONDS=90 intake \
+    concord ask "Why is the DLQ growing?" --by demo || true
 sleep 5
 concord dlq list
 
