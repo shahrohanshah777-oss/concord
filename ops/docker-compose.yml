@@ -70,6 +70,11 @@ services:
       <<: *concord-environment
       # Set by `make up-ai` only: then the AI worker runs, and listing checks wait for its model.
       LLM_ENABLED: ${CONCORD_AI:-false}
+      # The defaults, unless a shell variable says otherwise: `make demo` shortens them, so that a
+      # write that keeps failing reaches the DLQ within the demo.
+      RETRY_BASE_SECONDS: ${RETRY_BASE_SECONDS:-1}
+      RETRY_LONGEST_SECONDS: ${RETRY_LONGEST_SECONDS:-300}
+      RETRY_MAX_ATTEMPTS: ${RETRY_MAX_ATTEMPTS:-8}
     stop_grace_period: 30s # longer than SHUTDOWN_SECONDS, so it can hand back unfinished work
     restart: unless-stopped
     depends_on:
